@@ -4,14 +4,23 @@
 #include <random>
 #include <string>
 #include <cstdlib>
+#include <limits>
 
 void clear_screen(){
 //pour nettoyer la console
 #ifdef _WIN32
     std::system("cls");
-#else
-    // Assume POSIX
+#else //POSIX
     std::system("clear");
+#endif
+}
+
+void suspendre() {
+    //pour "appuyer sur n'importe quel bouton pour continuer"
+#ifdef _WIN32
+    std::system("pause");
+#else //POSIX
+    std::system("read");
 #endif
 }
 
@@ -108,6 +117,7 @@ class Borne {
 public:
     Cartes cartes_joueur_1;
     Cartes cartes_joueur_2;
+    std::string nomGagnant{ "Erreur" };
     int nb_cartes{ 3 };// nombre de cartes qu’il faut poser sur
                        //cette borne(3 par défaut, ou 4 si Combat de Boue)
 
@@ -118,7 +128,10 @@ public:
 
     void printBorne() const {
         std::cout << "----------------INFO BORNE-------------------" << std::endl;
-        if (isComplete()) std::cout << "ATTENTION: BORNE REVENDIQUEE. MODE CONSULTATION UNIQUEMENT";
+        if (isComplete()) {
+            std::cout << "ATTENTION: BORNE REVENDIQUEE\nMODE CONSULTATION UNIQUEMENT";
+            std::cout << "\nLE GAGNANT DE CETTE BORNE EST " << nomGagnant << "\n";
+        }
         else std::cout << "Nombre de cartes que chaque joueur doit jouer sur cette borne: " << nb_cartes;
         std::cout << "\nCartes posees sur cette borne de Joueur 1: \n";
         for (int i = 0; i < cartes_joueur_1.getCarteCount(); i++) {
@@ -135,6 +148,9 @@ public:
         std::cout << "---------------------------------------------" << std::endl;
     }
 
+    void setnomGagnant(std::string nom) {
+        nomGagnant = nom;
+    }
     int sommeSuite(Cartes& cartes) const {
         //Calculer la somme de puissance d'une suite de 3 ou 4 cartes 
         int somme{ 0 };
@@ -357,10 +373,12 @@ public:
 
                 if (gagnantBorne != nullptr) {
                     gagnantBorne->score++;
+                    plateau.bornes[currentBorne].setnomGagnant(gagnantBorne->nom);
                     plateau.bornes[currentBorne].printBorne();
                     std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
                     std::cout << gagnantBorne->nom << " a gagne cette borne!" << std::endl;
                     std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
+                    suspendre();
                     /*for (Borne& borne : bornes) {
                         borne.cartes.clear();
                     }*/
