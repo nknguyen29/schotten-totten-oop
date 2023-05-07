@@ -27,7 +27,7 @@
     <ClCompile Include="Borne.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="ListeCartes.cpp">
+    <ClCompile Include="Combinaison.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Plateau.cpp">
@@ -50,7 +50,7 @@
     <ClInclude Include="Borne.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="ListeCartes.h">
+    <ClInclude Include="Combinaison.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Plateau.h">

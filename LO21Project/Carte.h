@@ -18,8 +18,6 @@ namespace SchottenTotten {
         Couleur couleur;
         Carte(Puissance p, Couleur c) : puissance(p), couleur(c) {}
         void print() const;
-
-        void swapCartes(Carte& carte);
     };
 }
 

@@ -4,12 +4,12 @@
 
 namespace SchottenTotten {
 	void Partie::dealCartes() {
-		while (joueur1.cartes.getCarteCount() < 6 && pioche.size() > 0) {
-			joueur1.cartes.addCarte(pioche.back());
+		while (joueur1.cartes.size() < 6 && pioche.size() > 0) {
+			joueur1.cartes.push_back(&pioche.back());
 			pioche.pop_back();
 		}
-		while (joueur2.cartes.getCarteCount() < 6 && pioche.size() > 0) {
-			joueur2.cartes.addCarte(pioche.back());
+		while (joueur2.cartes.size() < 6 && pioche.size() > 0) {
+			joueur2.cartes.push_back(&pioche.back());
 			pioche.pop_back();
 		}
 	}
@@ -20,10 +20,10 @@ namespace SchottenTotten {
 			//  changer plus tard.
 			return;
 		}
-		Carte carte = joueur.cartes.getCarte(carteIndex);
-		if (joueur.nom == "Joueur 1") borne.cartes_joueur_1.addCarte(carte);
-		else borne.cartes_joueur_2.addCarte(carte);
-		joueur.cartes.removeCarte(carteIndex);
+		const Carte& carte = *joueur.cartes[carteIndex];
+		if (joueur.nom == "Joueur 1") borne.combinaison_j1.cartes.push_back(&carte);
+		else borne.combinaison_j2.cartes.push_back(&carte);
+		joueur.cartes.erase(joueur.cartes.begin() + carteIndex); // remove carte
 	}
 
 	int Partie::chooseBorne() {
@@ -63,16 +63,16 @@ namespace SchottenTotten {
 
 			currentBorne = chooseBorne();
 
-			std::cout << "Nombre de cartes sur vos mains " << joueur1.cartes.getCarteCount() << std::endl;
+			std::cout << "Nombre de cartes sur vos mains " << joueur1.cartes.size() << std::endl;
 			std::cout << "Cartes: " << std::endl;
-			joueur1.cartes.printCartes();
+			joueur1.printCartes();
 
 			int carteIndex = 0;
 			do {
 				std::cout << "Choisissez une carte pour jouer:  ";
 				std::cin >> carteIndex;
 				carteIndex--; //car c'est un array qui commence par 0 et pas par 1.
-			} while (carteIndex < 0 || carteIndex >= joueur1.cartes.getCarteCount());
+			} while (carteIndex < 0 || carteIndex >= joueur1.cartes.size());
 
 			playCarte(joueur1, plateau.bornes[currentBorne], carteIndex);
 
