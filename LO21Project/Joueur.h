@@ -2,11 +2,12 @@
 #include <string>
 #include "Cartes.h"
 
-class Joueur {
-public:
-    std::string nom;
-    Cartes cartes;
-    int score{ 0 };
-};
-
+namespace SchottenTotten {
+    class Joueur {
+    public:
+        std::string nom;
+        Cartes cartes;
+        int score{ 0 };
+    };
+}
 
