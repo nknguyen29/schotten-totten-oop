@@ -11,7 +11,7 @@ namespace SchottenTotten {
 		//Calculer la somme de puissance d'une suite de 3 ou 4 cartes 
 		int somme{ 0 };
 		for (int i = 0; i < cartes.size(); i++) {
-			somme += cartes[i+1]->puissance;
+			somme += cartes[i]->puissance;
 		}
 		return somme;
 	}
@@ -27,7 +27,7 @@ namespace SchottenTotten {
 	bool Combinaison::memePuissance() const {
 		//vrifier si 3 ou 4 cartes sont de mme puissance
 		for (int i = 0; i < cartes.size() - 1; i++) {
-			if (cartes[i+1]->puissance != cartes[i+1]->puissance) return false;
+			if (cartes[i]->puissance != cartes[i+1]->puissance) return false;
 		}
 		return true;
 	}

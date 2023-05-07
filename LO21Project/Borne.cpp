@@ -37,17 +37,20 @@ namespace SchottenTotten {
 	int Borne::quiGagne() {
 		//en utilisant evaluer(), dterminer qui a gagn cette borne.
 		std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
-		std::cout << "Le type des cartes du joueur 1 sur cette borne est " << combinaison_j1.evaluer() << "\n";
-		std::cout << "Le type des cartes du joueur 2 sur cette borne est " << combinaison_j2.evaluer() << "\n";
+		TypeCombinaison combi1{ combinaison_j1.evaluer() };
+		TypeCombinaison combi2{ combinaison_j2.evaluer() };
+		std::cout << "Le type des cartes du joueur 1 sur cette borne est " << combi1 << "\n";
+		std::cout << "Le type des cartes du joueur 2 sur cette borne est " << combi2 << "\n";
 		int resultat = 0;
-		if (combinaison_j2.evaluer() == combinaison_j2.evaluer()) {
+		if (combi1 == combi2) {
 			// si cartes_joueur_1 et cartes_joueur_2 sont de meme type (suite, brelan, somme...)
-			// alors on vrifie leur sommes
+			std::cout << "2 joueurs ont le meme type de combinaison.\n ";
+			// alors on verifie leur sommes
 			resultat = combinaison_j2.sommeSuite() > combinaison_j2.sommeSuite() ? 1 : 2;
 			// si somme des puissances de cartes_joueur_1 > cartes_joueur_2 alors renvoie 1, sinon 2.
 		}
 		else
-			resultat = combinaison_j1.evaluer() > combinaison_j2.evaluer() ? 1 : 2;
+			resultat = combi1 > combi2 ? 1 : 2;
 		return resultat;
 	}
 }
