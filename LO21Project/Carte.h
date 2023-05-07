@@ -16,10 +16,7 @@ namespace SchottenTotten {
     public:
         Puissance puissance;
         Couleur couleur;
-        Carte(Puissance p, Couleur c) {
-            puissance = p;
-            couleur = c; // TODO Check how it was done
-        }
+        Carte(Puissance p, Couleur c) : puissance(p), couleur(c) {}
         void print() const;
 
         void swapCartes(Carte& carte);

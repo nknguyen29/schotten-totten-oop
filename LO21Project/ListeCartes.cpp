@@ -1,28 +1,28 @@
-#include "Cartes.h"
+#include "ListeCartes.h"
 #include <iostream>
 
 namespace SchottenTotten {
-	void Cartes::addCarte(Carte carte) {
+	void ListeCartes::addCarte(Carte carte) {
 		cartes.push_back(carte);
 	}
 
-	size_t Cartes::getCarteCount() const {
+	size_t ListeCartes::getCarteCount() const {
 		return cartes.size();
 	}
 
-	Carte Cartes::getCarte(int index) const {
+	Carte ListeCartes::getCarte(int index) const {
 		return cartes[index];
 	}
 
-	Carte& Cartes::setCarte(int index) {
+	Carte& ListeCartes::setCarte(int index) {
 		return cartes[index];
 	}
 
-	void Cartes::removeCarte(int index) {
+	void ListeCartes::removeCarte(int index) {
 		cartes.erase(cartes.begin() + index);
 	}
 
-	void Cartes::printCartes() {
+	void ListeCartes::printCartes() {
 		for (int i = 0; i < cartes.size(); i++) {
 			std::cout << i + 1 << ". ";
 			cartes[i].print();

@@ -3,7 +3,7 @@
 #include <vector>
 
 namespace SchottenTotten {
-	class Cartes {
+	class ListeCartes {
 	private:
 		std::vector<Carte> cartes;
 

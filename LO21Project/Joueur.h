@@ -1,12 +1,12 @@
 #pragma once
 #include <string>
-#include "Cartes.h"
+#include "ListeCartes.h"
 
 namespace SchottenTotten {
     class Joueur {
     public:
         std::string nom;
-        Cartes cartes;
+        ListeCartes cartes;
         int score{ 0 };
     };
 }

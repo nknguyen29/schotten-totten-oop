@@ -45,7 +45,7 @@ namespace SchottenTotten {
 		return currentBorne;
 	}
 
-	void Partie::Jouer() {
+	void Partie::jouer() {
 		pioche.shufflePioche();
 		dealCartes();
 		int currentJoueur{ 1 };
@@ -84,7 +84,7 @@ namespace SchottenTotten {
 
 				if (gagnantBorne != nullptr) {
 					gagnantBorne->score++;
-					plateau.bornes[currentBorne].setnomGagnant(gagnantBorne->nom);
+					plateau.bornes[currentBorne].setNomGagnant(gagnantBorne->nom);
 					plateau.bornes[currentBorne].printBorne();
 					std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
 					std::cout << gagnantBorne->nom << " a gagne cette borne!" << std::endl;

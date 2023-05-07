@@ -5,6 +5,6 @@ using namespace SchottenTotten;
 int main()
 {
     Partie partie;
-    partie.Jouer();
+    partie.jouer();
     return 0;
 }

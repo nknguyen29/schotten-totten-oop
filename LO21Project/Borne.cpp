@@ -34,10 +34,10 @@ namespace SchottenTotten {
 		std::cout << "---------------------------------------------" << std::endl;
 	}
 
-	void Borne::setnomGagnant(std::string nom) {
+	void Borne::setNomGagnant(std::string nom) {
 		nomGagnant = nom;
 	}
-	int Borne::sommeSuite(Cartes& cartes) const {
+	int Borne::sommeSuite(ListeCartes& cartes) const {
 		//Calculer la somme de puissance d'une suite de 3 ou 4 cartes 
 		int somme{ 0 };
 		for (int i = 0; i < nb_cartes; i++) {
@@ -46,7 +46,7 @@ namespace SchottenTotten {
 		return somme;
 	}
 
-	bool Borne::memeCouleur(Cartes& cartes) const {
+	bool Borne::memeCouleur(ListeCartes& cartes) const {
 		//vrifier si 3 ou 4 cartes sont de mme couleur
 		for (int i = 0; i < nb_cartes - 1; i++) {
 			if (cartes.getCarte(i).couleur != cartes.getCarte(i + 1).couleur) return false;
@@ -54,7 +54,7 @@ namespace SchottenTotten {
 		return true;
 	}
 
-	bool Borne::memePuissance(Cartes& cartes) const {
+	bool Borne::memePuissance(ListeCartes& cartes) const {
 		//vrifier si 3 ou 4 cartes sont de mme puissance
 		for (int i = 0; i < nb_cartes - 1; i++) {
 			if (cartes.getCarte(i).puissance != cartes.getCarte(i + 1).puissance) return false;
@@ -62,7 +62,7 @@ namespace SchottenTotten {
 		return true;
 	}
 
-	bool Borne::isSuite(Cartes& cartes) const {
+	bool Borne::isSuite(ListeCartes& cartes) const {
 		//vrifier si 3 ou 4 cartes constituent une suite
 		for (int i = 0; i < nb_cartes - 1; i++) {
 			if (cartes.getCarte(i).puissance + 1 != cartes.getCarte(i + 1).puissance) return false;
@@ -70,7 +70,7 @@ namespace SchottenTotten {
 		return true;
 	}
 
-	void Borne::trierCartes(Cartes& cartes) {
+	void Borne::trierCartes(ListeCartes& cartes) {
 		//Trier 3 ou 4 cartes et retourner le type (brelan, suite...)
 		int puiss0{ cartes.getCarte(0).puissance };
 		int puiss1{ cartes.getCarte(1).puissance };
@@ -91,7 +91,7 @@ namespace SchottenTotten {
 		else perror("Erreur fatale, nb_cartes pas == 3 ou 4");
 	}
 
-	CombinaisonCarte Borne::evaluer(Cartes& cartes) {
+	CombinaisonCarte Borne::evaluer(ListeCartes& cartes) {
 		//Trier 3 ou 4 cartes et retourner le type (brelan, suite...)
 		if (cartes.getCarteCount() != 3 && cartes.getCarteCount() != 4) perror("Erreur Fatale. Pas une borne?");
 
