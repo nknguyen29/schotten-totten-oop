@@ -4,26 +4,22 @@
 namespace SchottenTotten {
 	bool Borne::isComplete() const {
 		//vrifier si cette borne est revendique
-		return combinaison_j1.getSize() == nb_cartes && combinaison_j2.getSize() == nb_cartes;
+		return combinaison_j1.getSize() == nbMaxiCartes && combinaison_j2.getSize() == nbMaxiCartes;
 	}
 
 void Borne::printBorne() const {
 		std::cout << "----------------INFO BORNE-------------------" << std::endl;
 		if (isComplete()) {
 			std::cout << "ATTENTION: BORNE REVENDIQUEE\nMODE CONSULTATION UNIQUEMENT";
-			std::cout << "\nLE GAGNANT DE CETTE BORNE EST " << nom_gagnant << "\n";
+			std::cout << "\nLE GAGNANT DE CETTE BORNE EST JOUEUR " << getNumGagnant() << "\n";
 		}
-		else std::cout << "Nombre de cartes que chaque joueur doit jouer sur cette borne: " << nb_cartes;
+		else std::cout << "Nombre de cartes que chaque joueur doit jouer sur cette borne: " << nbMaxiCartes;
 		std::cout << "\nCartes posees sur cette borne de Joueur 1: \n";
 		combinaison_j1.print();
 
 		std::cout << "\nCartes posees sur cette borne de Joueur 2: \n";
 		combinaison_j2.print();
 		std::cout << "---------------------------------------------" << std::endl;
-	}
-
-	void Borne::setNomGagnant(std::string nom) {
-		nom_gagnant = nom;
 	}
 
 	int Borne::quiGagne() {

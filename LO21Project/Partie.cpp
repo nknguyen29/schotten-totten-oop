@@ -15,15 +15,24 @@ namespace SchottenTotten {
 	}
 
 	void Partie::playCarte(Joueur& joueur, Borne& borne, int carteIndex) {
+		//D'abord on voit si un joueur peut jouer sur cette borne
 		if (borne.isComplete() == true) {
 			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			return;
 		}
-		Carte carte = joueur.getCarte(carteIndex);
-		if (joueur.getNom() == "Joueur 1") borne.getCombi1().addCarte(carte);
+		if (   (joueur.getNumJoueur() == 1 && borne.getSizeCombi1() == borne.getNbMaxiCartes()) \
+			|| (joueur.getNumJoueur() == 2 && borne.getSizeCombi2() == borne.getNbMaxiCartes()) ) {
+			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
+			//  changer plus tard.
+			suspendre();
+			return;
+		}
+
+		const Carte& carte  = *joueur.getCarte(carteIndex);
+		if (joueur.getNumJoueur() == 1) borne.getCombi1().addCarte(carte);
 		else borne.getCombi2().addCarte(carte);
-		joueur.removeCarte(carteIndex); // remove carte
+		joueur.removeCarte(carteIndex);
 	}
 
 	int Partie::chooseBorne() {
@@ -66,7 +75,7 @@ namespace SchottenTotten {
 			//printAll();
 			//
 			std::cout << "Pioche : " << pioche.getSize() << " cartes restantes." << std::endl;
-			std::cout << "C'est le tour du " << joueur1.getNom() << std::endl;
+			std::cout << "C'est le tour du joueur " << joueur1.getNumJoueur() << std::endl;
 
 			currentBorne = chooseBorne();
 
@@ -91,10 +100,10 @@ namespace SchottenTotten {
 
 				if (gagnantBorne != nullptr) {
 					gagnantBorne->augScore();
-					plateau.getBorne(currentBorne).setNomGagnant(gagnantBorne->getNom());
+					plateau.getBorne(currentBorne).setNumGagnant(gagnantBorne->getNumJoueur());
 					plateau.getBorne(currentBorne).printBorne();
 					std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
-					std::cout << plateau.getBorne(currentBorne).getNomGagnant() << " a gagne cette borne!" << std::endl;
+					std::cout << "Joueur " << plateau.getBorne(currentBorne).getNumGagnant() << " a gagne cette borne!" << std::endl;
 					std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
 					suspendre();
 
@@ -112,8 +121,8 @@ namespace SchottenTotten {
 
 		std::cout << "----------------------------------------" << std::endl;
 		std::cout << "Final Scores: " << std::endl;
-		std::cout << joueur1.getNom() << ": " << joueur1.getScore() << std::endl;
-		std::cout << joueur2.getNom() << ": " << joueur2.getScore() << std::endl;
+		std::cout << "Joueur " << joueur1.getNumJoueur() << ": " << joueur1.getScore() << std::endl;
+		std::cout << "Joueur " << joueur2.getNumJoueur() << ": " << joueur2.getScore() << std::endl;
 		//pioche.shufflePioche();
 	}
 

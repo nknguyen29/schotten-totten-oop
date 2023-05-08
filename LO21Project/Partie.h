@@ -5,8 +5,8 @@
 
 namespace SchottenTotten {
 	class Partie {
-		Joueur joueur1 = { "Joueur 1" };
-		Joueur joueur2 = { "Joueur 2" };
+		Joueur joueur1 = { 1 };
+		Joueur joueur2 = { 2 };
 		Plateau plateau;
 		Pioche pioche;
 	public:

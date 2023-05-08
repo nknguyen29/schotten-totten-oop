@@ -8,8 +8,8 @@ namespace SchottenTotten {
 	};
 	std::ostream& operator<< (std::ostream& strm, TypeCombinaison combi);
 
-	class Combinaison { // Héritage: class Combinaison est un héritage de class Cartes.
-		std::vector<Carte> cartes;
+	class Combinaison { 
+		std::vector<const Carte*> cartes;
 		bool isComplete { false }; // TODO pour chaque méthode de cette classe, il faudrait d'abord faire la vérification s'il s'agit bien d'une combinaison complète
 	public:
 		int sommeSuite() const;
@@ -19,7 +19,10 @@ namespace SchottenTotten {
 		void trierCartes();
 		TypeCombinaison evaluer();
 
-		void addCarte(Carte carte) { cartes.push_back(carte); }
+		void addCarte(const Carte& carte) { 
+			if (cartes.size() <= 4) cartes.push_back(&carte);
+			else perror("Erreur fatale: combinaison > 4.");
+		}
 
 		size_t getSize() const { return cartes.size(); }
 		void print() const;
