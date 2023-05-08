@@ -5,13 +5,12 @@
 namespace SchottenTotten {
     Pioche::Pioche() {
         const size_t taillePioche = 54; // taille de la pioche du jeu classique
-        initialPioche = new const Carte*[taillePioche];
+        initialPioche = new const Carte * [taillePioche];
         int i = 0;
         for (int puissance = UN; puissance <= NEUF; puissance++) {
             for (int couleur = VERT; couleur <= BRUN; couleur++) {
                 Carte* carte = new Carte(static_cast<Puissance>(puissance), static_cast<Couleur>(couleur));
                 pioche.push_back(carte);
-                
                 initialPioche[i] = carte;
                 ++i;
             }
@@ -33,8 +32,5 @@ namespace SchottenTotten {
     }
     void Pioche::pop_back() {
         pioche.pop_back();
-    }
-    size_t Pioche::size() {
-        return pioche.size();
     }
 }

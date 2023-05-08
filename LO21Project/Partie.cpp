@@ -1,15 +1,15 @@
 #include "Partie.h"
 #include <iostream>
-#include <algorithm>
+#include <iomanip>
 
 namespace SchottenTotten {
 	void Partie::dealCartes() {
-		while (joueur1.cartes.size() < 6 && pioche.size() > 0) {
-			joueur1.cartes.push_back(&pioche.back());
+		while (joueur1.getSize() < 6 && pioche.getSize() > 0) {
+			joueur1.addCarte(pioche.back());
 			pioche.pop_back();
 		}
-		while (joueur2.cartes.size() < 6 && pioche.size() > 0) {
-			joueur2.cartes.push_back(&pioche.back());
+		while (joueur2.getSize() < 6 && pioche.getSize() > 0) {
+			joueur2.addCarte(pioche.back());
 			pioche.pop_back();
 		}
 	}
@@ -20,10 +20,10 @@ namespace SchottenTotten {
 			//  changer plus tard.
 			return;
 		}
-		const Carte& carte = *joueur.cartes[carteIndex];
-		if (joueur.nom == "Joueur 1") borne.combinaison_j1.cartes.push_back(&carte);
-		else borne.combinaison_j2.cartes.push_back(&carte);
-		joueur.cartes.erase(joueur.cartes.begin() + carteIndex); // remove carte
+		Carte carte = joueur.getCarte(carteIndex);
+		if (joueur.getNom() == "Joueur 1") borne.getCombi1().addCarte(carte);
+		else borne.getCombi2().addCarte(carte);
+		joueur.removeCarte(carteIndex); // remove carte
 	}
 
 	int Partie::chooseBorne() {
@@ -37,7 +37,7 @@ namespace SchottenTotten {
 			currentBorne = daccord;
 			std::cout << "\n|          Borne choisie: " << currentBorne << std::endl;
 			currentBorne -= 1; // car currentBorne est un array qui commence par 0 et pas par 1.
-			plateau.bornes[currentBorne].printBorne();
+			plateau.getBorne(currentBorne).printBorne();
 			std::cout << "Si vous etes d'accord avec cette borne, veuillez tapez 99\n";
 			std::cout << "sinon tapez la borne que vous voulez consulter : ";
 			std::cin >> daccord;
@@ -45,25 +45,32 @@ namespace SchottenTotten {
 		return currentBorne;
 	}
 
+	bool Partie::allBorneComplete() {
+		for (int i = 0; i < 9; i++) {
+			if (!plateau.getBorne(i).isComplete()) return false;
+		}
+		return true;
+	}
 	void Partie::jouer() {
 		pioche.shufflePioche();
 		dealCartes();
 		int currentJoueur{ 1 };
 		int currentBorne{ 0 };
-		auto isCompleteLambda = [](Borne& borne) { return borne.isComplete(); };
 
-		while (pioche.size() > 0 || !std::all_of(std::begin(plateau.bornes),
-			std::end(plateau.bornes), 
-			isCompleteLambda)) {
+		while (pioche.getSize() > 0 || !allBorneComplete()) {
 
 			clear_screen();
 			std::cout << "=================================================================\n";
 			std::cout << "Bienvenue au Schotten-Totten!\n";
-			std::cout << "C'est le tour du " << joueur1.nom << std::endl;
+			//
+			//printAll();
+			//
+			std::cout << "Pioche : " << pioche.getSize() << " cartes restantes." << std::endl;
+			std::cout << "C'est le tour du " << joueur1.getNom() << std::endl;
 
 			currentBorne = chooseBorne();
 
-			std::cout << "Nombre de cartes sur vos mains " << joueur1.cartes.size() << std::endl;
+			std::cout << "Nombre de cartes sur vos mains " << joueur1.getSize() << std::endl;
 			std::cout << "Cartes: " << std::endl;
 			joueur1.printCartes();
 
@@ -72,27 +79,25 @@ namespace SchottenTotten {
 				std::cout << "Choisissez une carte pour jouer:  ";
 				std::cin >> carteIndex;
 				carteIndex--; //car c'est un array qui commence par 0 et pas par 1.
-			} while (carteIndex < 0 || carteIndex >= joueur1.cartes.size());
+			} while (carteIndex < 0 || carteIndex >= joueur1.getSize());
 
-			playCarte(joueur1, plateau.bornes[currentBorne], carteIndex);
+			playCarte(joueur1, plateau.getBorne(currentBorne), carteIndex);
 
-			if (plateau.bornes[currentBorne].isComplete()) {
+			if (plateau.getBorne(currentBorne).isComplete()) {
 				Joueur* gagnantBorne = nullptr;
-				if (plateau.bornes[currentBorne].quiGagne() == currentJoueur)  gagnantBorne = &joueur1;
+				if (plateau.getBorne(currentBorne).quiGagne() == currentJoueur)  gagnantBorne = &joueur1;
 				// car joueur 1 est le premier qui joue.
 				else gagnantBorne = &joueur2;
 
 				if (gagnantBorne != nullptr) {
-					gagnantBorne->score++;
-					plateau.bornes[currentBorne].setNomGagnant(gagnantBorne->nom);
-					plateau.bornes[currentBorne].printBorne();
+					gagnantBorne->augScore();
+					plateau.getBorne(currentBorne).setNomGagnant(gagnantBorne->getNom());
+					plateau.getBorne(currentBorne).printBorne();
 					std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
-					std::cout << gagnantBorne->nom << " a gagne cette borne!" << std::endl;
+					std::cout << plateau.getBorne(currentBorne).getNomGagnant() << " a gagne cette borne!" << std::endl;
 					std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
 					suspendre();
-					/*for (Borne& borne : bornes) {
-						borne.cartes.clear();
-					}*/
+
 				}
 			}
 
@@ -107,8 +112,8 @@ namespace SchottenTotten {
 
 		std::cout << "----------------------------------------" << std::endl;
 		std::cout << "Final Scores: " << std::endl;
-		std::cout << joueur1.nom << ": " << joueur1.score << std::endl;
-		std::cout << joueur2.nom << ": " << joueur2.score << std::endl;
+		std::cout << joueur1.getNom() << ": " << joueur1.getScore() << std::endl;
+		std::cout << joueur2.getNom() << ": " << joueur2.getScore() << std::endl;
 		//pioche.shufflePioche();
 	}
 
@@ -128,5 +133,25 @@ namespace SchottenTotten {
 #else //POSIX
 		std::system("read");
 #endif
+	}
+
+	template<typename T> void printLine(T t, const int& largeur)
+	{
+		char separator = ' ';
+		std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
+	}
+	void Partie::printAll() {
+		int largeur = 10;
+		printLine("       ", largeur);
+		printLine("BORNE 1", largeur);
+		printLine("BORNE 2", largeur);
+		printLine("BORNE 3", largeur);
+		printLine("BORNE 4", largeur);
+		printLine("BORNE 5", largeur);
+		printLine("BORNE 6", largeur);
+		printLine("BORNE 7", largeur);
+		printLine("BORNE 8", largeur);
+		printLine("BORNE 9", largeur);
+		std::cout << std::endl;
 	}
 }

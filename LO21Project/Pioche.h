@@ -6,7 +6,7 @@ namespace SchottenTotten {
     class Pioche {
     private:
         const Carte** initialPioche; // liste des cartes à supprimer, car les cartes sont en composition avec les pioche et doivent être supprimées
-        std::vector<const Carte*> pioche;
+        std::vector<Carte*> pioche;
 
     public:
         Pioche();
@@ -15,6 +15,6 @@ namespace SchottenTotten {
         void shufflePioche();
         const Carte& back();
         void pop_back();
-        size_t size();
+        size_t getSize() { return pioche.size(); }
     };
 }

@@ -4,10 +4,10 @@
 namespace SchottenTotten {
 	bool Borne::isComplete() const {
 		//vrifier si cette borne est revendique
-		return combinaison_j1.cartes.size() == nb_cartes && combinaison_j2.cartes.size() == nb_cartes;
+		return combinaison_j1.getSize() == nb_cartes && combinaison_j2.getSize() == nb_cartes;
 	}
 
-	void Borne::printBorne() const {
+void Borne::printBorne() const {
 		std::cout << "----------------INFO BORNE-------------------" << std::endl;
 		if (isComplete()) {
 			std::cout << "ATTENTION: BORNE REVENDIQUEE\nMODE CONSULTATION UNIQUEMENT";
@@ -15,24 +15,16 @@ namespace SchottenTotten {
 		}
 		else std::cout << "Nombre de cartes que chaque joueur doit jouer sur cette borne: " << nb_cartes;
 		std::cout << "\nCartes posees sur cette borne de Joueur 1: \n";
-		for (int i = 0; i < combinaison_j1.cartes.size(); i++) {
-			const Carte& carte = *combinaison_j1.cartes[i];
-			std::cout << i + 1 << ". ";
-			carte.print();
-		}
+		combinaison_j1.print();
+
 		std::cout << "\nCartes posees sur cette borne de Joueur 2: \n";
-		for (int i = 0; i < combinaison_j2.cartes.size(); i++) {
-			const Carte& carte = *combinaison_j2.cartes[i];
-			std::cout << i + 1 << ". ";
-			carte.print();
-		}
+		combinaison_j2.print();
 		std::cout << "---------------------------------------------" << std::endl;
 	}
 
 	void Borne::setNomGagnant(std::string nom) {
 		nom_gagnant = nom;
 	}
-	
 
 	int Borne::quiGagne() {
 		//en utilisant evaluer(), dterminer qui a gagn cette borne.
@@ -52,5 +44,6 @@ namespace SchottenTotten {
 		else
 			resultat = combi1 > combi2 ? 1 : 2;
 		return resultat;
+		
 	}
 }

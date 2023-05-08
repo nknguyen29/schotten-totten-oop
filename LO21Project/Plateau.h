@@ -3,9 +3,10 @@
 
 namespace SchottenTotten {
     class Plateau {
-    public:
         Borne bornes[9];
+    public:
         int printPlateau();
+        Borne& getBorne(int i) { return bornes[i]; }
     };
 }
 

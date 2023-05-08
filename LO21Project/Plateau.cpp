@@ -1,6 +1,7 @@
 #include "Plateau.h"
 #include <iostream>
 
+
 namespace SchottenTotten {
     int Plateau::printPlateau() {
         int currentBorne{ 0 };
@@ -16,4 +17,6 @@ namespace SchottenTotten {
         }
         return currentBorne;
     }
+
+	
 }
