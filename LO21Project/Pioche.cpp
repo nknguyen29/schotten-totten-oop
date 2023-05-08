@@ -16,7 +16,6 @@ namespace SchottenTotten {
             }
         }
     }
-
     Pioche::~Pioche() {
         delete[] initialPioche;
     }
@@ -33,4 +32,5 @@ namespace SchottenTotten {
     void Pioche::pop_back() {
         pioche.pop_back();
     }
+
 }

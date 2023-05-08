@@ -28,11 +28,27 @@ namespace SchottenTotten {
 			suspendre();
 			return;
 		}
-
+		
+		// algo naif : Les cartes tactiques sont tjrs en bas des cartes clans
+		// du coup si l'utilisateur veut acceder a un element qui a un index > que cartes.size()
+		// ça veut dire qu'il veut utiliser des cartes tactiques.
+		if (carteIndex >= joueur.getSizeClan() && carteIndex <= joueur.getSize()) {
+			playCarteTactique(joueur, borne, carteIndex - joueur.getSizeClan());
+		}
+		
 		const Carte& carte  = *joueur.getCarte(carteIndex);
 		if (joueur.getNumJoueur() == 1) borne.getCombi1().addCarte(carte);
 		else borne.getCombi2().addCarte(carte);
 		joueur.removeCarte(carteIndex);
+	}
+
+	void Partie::playCarteTactique(Joueur& joueur, Borne& borne, int carteIndex) {
+		std::cout << "Vous voulez jouer une carte tactique. \n";
+		std::cout << "Malheuresement cette fonctionnalite n'a pas encore ete implementee. \n";
+		std::cout << "Coming soon\n";
+		suspendre();
+		//joueur.removeCarteTactique(carteIndex);
+		return;
 	}
 
 	int Partie::chooseBorne() {
@@ -53,7 +69,19 @@ namespace SchottenTotten {
 		}
 		return currentBorne;
 	}
-
+	void Partie::askCarteTactique() {
+		int tactiqueOui{ 2 }; //default: attends input de l'utilisateur.
+		while (tactiqueOui < 0 || tactiqueOui >1) {
+			std::cout << "Est-ce que vous voulez tirer une carte de la pioche Tactique?\n";
+			std::cout << "Tapez 1 si oui, 0 sinon: ";
+			std::cin >> tactiqueOui;
+		}
+		if (tactiqueOui == 1) {
+			// on ajoute a joueur1 tout le temps, car on fait std::swap joueur1 et 2 a chaque tour.
+			joueur1.addCarte(piocheTactique.back());
+			piocheTactique.pop_back();
+		}
+	}
 	bool Partie::allBorneComplete() {
 		for (int i = 0; i < 9; i++) {
 			if (!plateau.getBorne(i).isComplete()) return false;
@@ -62,6 +90,8 @@ namespace SchottenTotten {
 	}
 	void Partie::jouer() {
 		pioche.shufflePioche();
+		piocheTactique.shufflePioche();
+		
 		dealCartes();
 		int currentJoueur{ 1 };
 		int currentBorne{ 0 };
@@ -75,6 +105,7 @@ namespace SchottenTotten {
 			//printAll();
 			//
 			std::cout << "Pioche : " << pioche.getSize() << " cartes restantes." << std::endl;
+			std::cout << "Pioche de Cartes Tactiques : " << piocheTactique.getSize() << " cartes restantes." << std::endl;
 			std::cout << "C'est le tour du joueur " << joueur1.getNumJoueur() << std::endl;
 
 			currentBorne = chooseBorne();
@@ -110,9 +141,8 @@ namespace SchottenTotten {
 				}
 			}
 
-			for (int i = 0; i < 2; i++) {
-				dealCartes();
-			}
+			askCarteTactique();
+			dealCartes();
 
 			/// changer le joueur
 			std::swap(joueur1, joueur2);

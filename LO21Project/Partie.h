@@ -2,6 +2,7 @@
 #include "Joueur.h"
 #include "Plateau.h"
 #include "Pioche.h"
+#include "PiocheTactique.h"
 
 namespace SchottenTotten {
 	class Partie {
@@ -9,9 +10,13 @@ namespace SchottenTotten {
 		Joueur joueur2 = { 2 };
 		Plateau plateau;
 		Pioche pioche;
+		PiocheTactique piocheTactique;
+
 	public:
 		void dealCartes();
 		void playCarte(Joueur& joueur, Borne& borne, int carteIndex);
+		void playCarteTactique(Joueur& joueur, Borne& borne, int carteIndex);
+		void askCarteTactique(); //demander si le joueur veut tirer une carte tactique ou pas
 		int chooseBorne();
 		bool allBorneComplete();
 

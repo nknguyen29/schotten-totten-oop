@@ -39,6 +39,12 @@
     <ClCompile Include="Partie.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="CarteTactique.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PiocheTactique.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Carte.h">
@@ -60,6 +66,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Partie.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CarteTactique.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PiocheTactique.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

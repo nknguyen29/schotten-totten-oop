@@ -130,20 +130,24 @@
   <ItemGroup>
     <ClCompile Include="Borne.cpp" />
     <ClCompile Include="Carte.cpp" />
+    <ClCompile Include="CarteTactique.cpp" />
     <ClCompile Include="Combinaison.cpp" />
     <ClCompile Include="Joueur.cpp" />
     <ClCompile Include="LO21Project.cpp" />
     <ClCompile Include="Partie.cpp" />
     <ClCompile Include="Pioche.cpp" />
+    <ClCompile Include="PiocheTactique.cpp" />
     <ClCompile Include="Plateau.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Borne.h" />
     <ClInclude Include="Carte.h" />
+    <ClInclude Include="CarteTactique.h" />
     <ClInclude Include="Combinaison.h" />
     <ClInclude Include="Joueur.h" />
     <ClInclude Include="Partie.h" />
     <ClInclude Include="Pioche.h" />
+    <ClInclude Include="PiocheTactique.h" />
     <ClInclude Include="Plateau.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
