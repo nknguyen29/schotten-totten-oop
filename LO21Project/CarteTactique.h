@@ -3,7 +3,7 @@
 
 namespace SchottenTotten {
     enum NomTactique {
-        JOKER1, JOKER2, ESPION, PORTEBOUCLIER, COLINMAILLLARD, COMBATDEBOUE, CHASSEUR, STRATEGE, BANSHEE, TRAITE
+        JOKER1, JOKER2, ESPION, PORTEBOUCLIER, COLINMAILLLARD, COMBATDEBOUE, CHASSEUR, STRATEGE, BANSHEE, TRAITRE
     };
     std::ostream& operator<< (std::ostream& strm, NomTactique tac);
 

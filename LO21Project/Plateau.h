@@ -5,8 +5,10 @@ namespace SchottenTotten {
     class Plateau {
         Borne bornes[9];
     public:
-        int printPlateau();
+        int choisirBorne();
         Borne& getBorne(int i) { return bornes[i]; }
+        const CarteClan& getCarte(int indexJoueur, int indexBorne, int indexCarte);
+        void removeCarte(int indexJoueur, int indexBorne, int indexCarte);
     };
 }
 

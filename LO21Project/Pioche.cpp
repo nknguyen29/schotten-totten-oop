@@ -20,6 +20,10 @@ namespace SchottenTotten {
         delete[] initialPioche;
     }
 
+    void Pioche::addToPioche(const CarteClan& carte) {
+        pioche.push_back(&carte);
+    }
+
     void Pioche::shufflePioche() {
         static std::random_device rd;
         static std::mt19937 rng(rd());

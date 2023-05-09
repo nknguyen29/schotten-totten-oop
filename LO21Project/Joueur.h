@@ -22,15 +22,9 @@ namespace SchottenTotten {
         int getNbCartesTactiqueJouees() const { return nbCartesTactiqueJouees; }
         void augNbCartesTactiqueJouees() { nbCartesTactiqueJouees += 1; }
 
-        void addCarte(const CarteClan& carte) {
-            if (getSize() <= 6) cartesClan.push_back(&carte);
-            else perror("Erreur fatale: cartes dun utilisateur > 6.");
-        }
+        void addCarte(const CarteClan& carte) {cartesClan.push_back(&carte);}
 
-        void addCarte(const CarteTactique& carte) {
-            if (getSize() <= 6) cartesTactique.push_back(&carte);
-            else perror("Erreur fatale: cartes dun utilisateur > 6.");
-        }
+        void addCarte(const CarteTactique& carte) {cartesTactique.push_back(&carte);}
 
         auto getCarteClan(int index) const { return cartesClan[index]; }
         auto getCarteTactique(int index) const { return cartesTactique[index]; }

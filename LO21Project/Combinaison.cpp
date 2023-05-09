@@ -55,6 +55,9 @@ namespace SchottenTotten {
 		if (cartes.size() <= 4) cartes.push_back(&carte);
 		else perror("Erreur fatale: combinaison > 4.");
 	}
+	const CarteClan& Combinaison::getCarte(int indexCarte) {
+		return *cartes[indexCarte];
+	}
 
 	void Combinaison::trierCartes() {
 		//Trier 3 ou 4 cartes et retourner le type (brelan, suite...)

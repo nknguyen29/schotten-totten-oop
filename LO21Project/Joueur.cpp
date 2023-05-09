@@ -3,6 +3,7 @@
 
 namespace SchottenTotten {
     void Joueur::printCartes() {
+        std::cout << "Cartes: \n";
         for (int i = 0; i < cartesClan.size(); i++) {
             std::cout << i + 1 << ". ";
             cartesClan[i]->print();

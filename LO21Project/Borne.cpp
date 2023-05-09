@@ -8,12 +8,12 @@ namespace SchottenTotten {
 	}
 
 	void Borne::printBorne() const {
-		std::cout << "----------------INFO BORNE-------------------" << std::endl;
+		std::cout << "\n------------------INFO BORNE---------------------" << std::endl;
 		if (isComplete()) {
 			std::cout << "ATTENTION: BORNE REVENDIQUEE\nMODE CONSULTATION UNIQUEMENT";
 			std::cout << "\nLE GAGNANT DE CETTE BORNE EST JOUEUR " << getNumGagnant() << "\n";
 		}
-		else std::cout << "Nombre de cartes que chaque joueur doit jouer sur cette borne: " << nbMaxiCartes << "\n";
+		else std::cout << "Nb de cartes chaque joueur doit jouer: " << nbMaxiCartes << "\n";
 		if (ColinMaillard) std::cout << "!COLIN MAILLARD ACTIVE SUR CETTE BORNE. COMBINAISON: SOMME UNIQUEMENT!\n";
 		else std::cout << "Collin Maillard n'est pas actif sur cette borne\n";
 		std::cout << "\nCartes Clan posees sur cette borne de Joueur 1: \n";
@@ -32,7 +32,7 @@ namespace SchottenTotten {
 			std::cout << i + 1 << ". ";
 			cartesTactique_j2[i]->print();
 		}
-		std::cout << "---------------------------------------------" << std::endl;
+		std::cout << "-------------------------------------------------\n" << std::endl;
 	}
 
 	int Borne::quiGagne() {
@@ -64,6 +64,13 @@ namespace SchottenTotten {
 		
 	}
 
+	const CarteClan& Borne::getCarte(int indexJoueur, int indexCarte) {
+		if (indexJoueur == 1) return combinaison_j1.getCarte(indexCarte);
+	}
+	void Borne::removeCarte(int indexCarte, int indexJoueur){ 
+		if (indexJoueur == 1) combinaison_j1.removeCarte(indexCarte);
+		else if (indexJoueur == 2) combinaison_j2.removeCarte(indexCarte);
+	}
 	void Borne::addCartej1(const CarteClan& carte) {
 		//check if reference is needed
 		if (combinaison_j1.getSize() <= nbMaxiCartes) combinaison_j1.addCarte(carte);
@@ -129,7 +136,6 @@ namespace SchottenTotten {
 	}
 
 	void Borne::gererCarteTactique(const CarteTactique& carte, int numJoueur) {
-		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~CARTE TACTIQUE~~~~~~~~~~~~~~~~~~~~\n";
 		int nomTactique{ carte.getNomTactique() };
 		switch (nomTactique) {
 		case 0: //JOKER1
@@ -149,38 +155,21 @@ namespace SchottenTotten {
 			actionPorteBouclier(numJoueur);
 			break;
 		case 4: 
-			std::cout << "Colin Maillard: additionnez uniquement la valeur des cartes jouees sur cette borne,\n";
-			std::cout << "sans tenir compte des combinaisons\n";
+			std::cout << "Colin Maillard: C'est la valeur des cartes jouees sur cette borne qui compte,\n";
+			std::cout << "pas des combinaisons\n";
 			ColinMaillard = true;
 			break;
 		case 5: 
 			std::cout << "Combat De Boue: vous devez desormais poser quatre cartes\n";
 			nbMaxiCartes = 4;
 			break;
-		case 6: 
-			std::cout << "Chasseur: piochez trois cartes. Choisissez en deux\n";
-			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
-			break;
-		case 7: 
-			std::cout << "Stratege: choisissez une carte Clan / Tactique de votre cote. Vous pouvez la deplacer / la defausser\n";
-			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
-			break;
-		case 8: 
-			std::cout << "Banshee: choisissez une carte Clan / Tactique du cote adverse. Vous pouvez la defausser\n";
-			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
-			break;
-		case 9: 
-			std::cout << "Traite: choisissez une carte Clan du cote adverse. Vous pouvez lutiliser\n";
-			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
-			break;
 		}
 
-		if (nomTactique > 3) { // les cartes Modes de combat sont devenus des cartes Clan
+		if (nomTactique == 4 || nomTactique == 5) { // les cartes Modes de combat
 			if (numJoueur == 1) addCarteTactiquej1(carte);
 			else if (numJoueur == 2) addCarteTactiquej2(carte);
 		}
 			
-		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n";
 	}
 
 }

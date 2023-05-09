@@ -6,20 +6,27 @@
 
 namespace SchottenTotten {
 	class Partie {
-		Joueur joueur1 = { 1 };
-		Joueur joueur2 = { 2 };
+		Joueur joueurActuel = { 1 }; //le premier joueur qui joue
+		Joueur joueurAdverse = { 2 };
 		Plateau plateau;
 		Pioche pioche;
 		PiocheTactique piocheTactique;
 
 	public:
 		void dealCartesClan();
-		void playCarte(Joueur& joueurActuel, Joueur& joueurAdverse, Borne& borne, int carteIndex);
-		void playCarteTactique(Joueur& joueur, Joueur& joueurAdverse, Borne& borne, int carteIndex);
 		void askCarteTactique(); //demander si le joueur veut tirer une carte tactique ou pas
-		int chooseBorne();
 		bool allBorneComplete();
 
+		void retourCarte_a_Pioche(int carteIndex); //retourner une carte a la pioche correspondante
+		int choisirCarteIndex();
+		int choisirCarteDepuisBorne(int indexBorne);
+		void actionChasseur();
+		void actionStratege();
+		void actionBanshee();
+		void actionTraitre();
+		void playCarte(Borne& borne, int carteIndex);
+		void playCarteTactique(Borne& borne, int carteIndex);
+		
 		static void clear_screen();
 		static void suspendre();
 		void jouer();
