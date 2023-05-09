@@ -13,7 +13,7 @@ namespace SchottenTotten {
 		PiocheTactique piocheTactique;
 
 	public:
-		void dealCartes();
+		void dealCartesClan();
 		void playCarte(Joueur& joueur, Borne& borne, int carteIndex);
 		void playCarteTactique(Joueur& joueur, Borne& borne, int carteIndex);
 		void askCarteTactique(); //demander si le joueur veut tirer une carte tactique ou pas
@@ -25,7 +25,7 @@ namespace SchottenTotten {
 		void jouer();
 
 		//Carte getCarte(int i, int j, int joueur) { return plateau.getCarte(i, j, joueur); }
-		//get carte position borne i+1, numéro j de joueur "joueur".
+		////get carte position borne i+1, numéro j de joueur "joueur".
 		void printAll();
 	};
 }

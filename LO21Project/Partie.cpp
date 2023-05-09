@@ -3,7 +3,7 @@
 #include <iomanip>
 
 namespace SchottenTotten {
-	void Partie::dealCartes() {
+	void Partie::dealCartesClan() {
 		while (joueur1.getSize() < 6 && pioche.getSize() > 0) {
 			joueur1.addCarte(pioche.back());
 			pioche.pop_back();
@@ -29,25 +29,24 @@ namespace SchottenTotten {
 			return;
 		}
 		
-		// algo naif : Les cartes tactiques sont tjrs en bas des cartes clans
-		// du coup si l'utilisateur veut acceder a un element qui a un index > que cartes.size()
+		// algo naif : Les cartes tactiques sont tjrs en bas des cartes Clans
+		// du coup si l'utilisateur veut acceder a un element qui a un index > que cartes.size() (taille de cartes clan)
 		// ça veut dire qu'il veut utiliser des cartes tactiques.
 		if (carteIndex >= joueur.getSizeClan() && carteIndex <= joueur.getSize()) {
 			playCarteTactique(joueur, borne, carteIndex - joueur.getSizeClan());
+			return;
 		}
-		
-		const Carte& carte  = *joueur.getCarte(carteIndex);
-		if (joueur.getNumJoueur() == 1) borne.getCombi1().addCarte(carte);
-		else borne.getCombi2().addCarte(carte);
+
+		const CarteClan& carte  = *joueur.getCarteClan(carteIndex);
+		if (joueur.getNumJoueur() == 1) borne.addCartej1(carte);
+		else borne.addCartej2(carte);
 		joueur.removeCarte(carteIndex);
 	}
 
 	void Partie::playCarteTactique(Joueur& joueur, Borne& borne, int carteIndex) {
-		std::cout << "Vous voulez jouer une carte tactique. \n";
-		std::cout << "Malheuresement cette fonctionnalite n'a pas encore ete implementee. \n";
-		std::cout << "Coming soon\n";
-		suspendre();
-		//joueur.removeCarteTactique(carteIndex);
+		const CarteTactique& carte = *joueur.getCarteTactique(carteIndex);
+		borne.gererCarteTactique(carte, joueur.getNumJoueur());
+		joueur.removeCarteTactique(carteIndex);
 		return;
 	}
 
@@ -60,7 +59,7 @@ namespace SchottenTotten {
 				std::cin >> daccord;
 			}
 			currentBorne = daccord;
-			std::cout << "\n|          Borne choisie: " << currentBorne << std::endl;
+			std::cout << "\n|             Borne choisie: " << currentBorne << std::endl;
 			currentBorne -= 1; // car currentBorne est un array qui commence par 0 et pas par 1.
 			plateau.getBorne(currentBorne).printBorne();
 			std::cout << "Si vous etes d'accord avec cette borne, veuillez tapez 99\n";
@@ -92,7 +91,7 @@ namespace SchottenTotten {
 		pioche.shufflePioche();
 		piocheTactique.shufflePioche();
 		
-		dealCartes();
+		dealCartesClan();
 		int currentJoueur{ 1 };
 		int currentBorne{ 0 };
 
@@ -105,7 +104,7 @@ namespace SchottenTotten {
 			//printAll();
 			//
 			std::cout << "Pioche : " << pioche.getSize() << " cartes restantes." << std::endl;
-			std::cout << "Pioche de Cartes Tactiques : " << piocheTactique.getSize() << " cartes restantes." << std::endl;
+			std::cout << "Pioche de Cartes Tactique : " << piocheTactique.getSize() << " cartes restantes." << std::endl;
 			std::cout << "C'est le tour du joueur " << joueur1.getNumJoueur() << std::endl;
 
 			currentBorne = chooseBorne();
@@ -142,7 +141,7 @@ namespace SchottenTotten {
 			}
 
 			askCarteTactique();
-			dealCartes();
+			dealCartesClan();
 
 			/// changer le joueur
 			std::swap(joueur1, joueur2);
@@ -153,7 +152,7 @@ namespace SchottenTotten {
 		std::cout << "Final Scores: " << std::endl;
 		std::cout << "Joueur " << joueur1.getNumJoueur() << ": " << joueur1.getScore() << std::endl;
 		std::cout << "Joueur " << joueur2.getNumJoueur() << ": " << joueur2.getScore() << std::endl;
-		//pioche.shufflePioche();
+		pioche.shufflePioche();
 	}
 
 	void Partie::clear_screen() {

@@ -129,7 +129,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Borne.cpp" />
-    <ClCompile Include="Carte.cpp" />
+    <ClCompile Include="CarteClan.cpp" />
     <ClCompile Include="CarteTactique.cpp" />
     <ClCompile Include="Combinaison.cpp" />
     <ClCompile Include="Joueur.cpp" />
@@ -141,7 +141,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Borne.h" />
-    <ClInclude Include="Carte.h" />
+    <ClInclude Include="CarteClan.h" />
     <ClInclude Include="CarteTactique.h" />
     <ClInclude Include="Combinaison.h" />
     <ClInclude Include="Joueur.h" />

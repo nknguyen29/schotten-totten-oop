@@ -12,6 +12,7 @@ namespace SchottenTotten {
     public:
         void print() const { std::cout << nomTactique <<  "\n"; };
         NomTactique getNomTactique() const { return nomTactique; }
+        CarteTactique() = default;
         CarteTactique(NomTactique n) : nomTactique(n) {}
     };
 }

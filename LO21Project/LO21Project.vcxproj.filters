@@ -18,7 +18,7 @@
     <ClCompile Include="LO21Project.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Carte.cpp">
+    <ClCompile Include="CarteClan.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Joueur.cpp">
@@ -47,7 +47,7 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="Carte.h">
+    <ClInclude Include="CarteClan.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Joueur.h">

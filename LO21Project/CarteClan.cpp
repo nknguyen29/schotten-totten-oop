@@ -1,8 +1,8 @@
-#include "Carte.h"
+#include "CarteClan.h"
 #include <iostream>
 
 namespace SchottenTotten {
-	void Carte::print() const {
+	void CarteClan::print() const {
 		std::cout << puissance << " " << couleur << "\n";
 	}
 

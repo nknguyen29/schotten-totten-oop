@@ -51,6 +51,11 @@ namespace SchottenTotten {
 		}
 	}
 
+	void Combinaison::addCarte(const CarteClan& carte) {
+		if (cartes.size() <= 4) cartes.push_back(&carte);
+		else perror("Erreur fatale: combinaison > 4.");
+	}
+
 	void Combinaison::trierCartes() {
 		//Trier 3 ou 4 cartes et retourner le type (brelan, suite...)
 		if (cartes.size() == 3) {

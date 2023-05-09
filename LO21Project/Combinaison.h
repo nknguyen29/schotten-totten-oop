@@ -1,5 +1,5 @@
 #pragma once
-#include "Carte.h"
+#include "CarteClan.h"
 #include <vector>
 
 namespace SchottenTotten {
@@ -9,7 +9,7 @@ namespace SchottenTotten {
 	std::ostream& operator<< (std::ostream& strm, TypeCombinaison combi);
 
 	class Combinaison { 
-		std::vector<const Carte*> cartes;
+		std::vector<const CarteClan*> cartes;
 		bool isComplete { false }; // TODO pour chaque méthode de cette classe, il faudrait d'abord faire la vérification s'il s'agit bien d'une combinaison complète
 	public:
 		int sommeSuite() const;
@@ -19,10 +19,7 @@ namespace SchottenTotten {
 		void trierCartes();
 		TypeCombinaison evaluer();
 
-		void addCarte(const Carte& carte) { 
-			if (cartes.size() <= 4) cartes.push_back(&carte);
-			else perror("Erreur fatale: combinaison > 4.");
-		}
+		void addCarte(const CarteClan& carte);
 
 		size_t getSize() const { return cartes.size(); }
 		void print() const;
