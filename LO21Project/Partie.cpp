@@ -14,15 +14,15 @@ namespace SchottenTotten {
 		}
 	}
 
-	void Partie::playCarte(Joueur& joueur, Borne& borne, int carteIndex) {
+	void Partie::playCarte(Joueur& joueurActuel, Joueur& joueurAdverse, Borne& borne, int carteIndex) {
 		//D'abord on voit si un joueur peut jouer sur cette borne
 		if (borne.isComplete() == true) {
 			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			return;
 		}
-		if (   (joueur.getNumJoueur() == 1 && borne.getSizeCombi1() == borne.getNbMaxiCartes()) \
-			|| (joueur.getNumJoueur() == 2 && borne.getSizeCombi2() == borne.getNbMaxiCartes()) ) {
+		if (   (joueurActuel.getNumJoueur() == 1 && borne.getSizeCombi1() == borne.getNbMaxiCartes()) \
+			|| (joueurActuel.getNumJoueur() == 2 && borne.getSizeCombi2() == borne.getNbMaxiCartes()) ) {
 			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			suspendre();
@@ -32,21 +32,28 @@ namespace SchottenTotten {
 		// algo naif : Les cartes tactiques sont tjrs en bas des cartes Clans
 		// du coup si l'utilisateur veut acceder a un element qui a un index > que cartes.size() (taille de cartes clan)
 		// ça veut dire qu'il veut utiliser des cartes tactiques.
-		if (carteIndex >= joueur.getSizeClan() && carteIndex <= joueur.getSize()) {
-			playCarteTactique(joueur, borne, carteIndex - joueur.getSizeClan());
+		if (carteIndex >= joueurActuel.getSizeClan() && carteIndex <= joueurActuel.getSize()) {
+			playCarteTactique(joueurActuel, joueurAdverse, borne, carteIndex - joueurActuel.getSizeClan());
 			return;
 		}
 
-		const CarteClan& carte  = *joueur.getCarteClan(carteIndex);
-		if (joueur.getNumJoueur() == 1) borne.addCartej1(carte);
+		const CarteClan& carte  = *joueurActuel.getCarteClan(carteIndex);
+		if (joueurActuel.getNumJoueur() == 1) borne.addCartej1(carte);
 		else borne.addCartej2(carte);
-		joueur.removeCarte(carteIndex);
+		joueurActuel.removeCarte(carteIndex);
 	}
 
-	void Partie::playCarteTactique(Joueur& joueur, Borne& borne, int carteIndex) {
-		const CarteTactique& carte = *joueur.getCarteTactique(carteIndex);
-		borne.gererCarteTactique(carte, joueur.getNumJoueur());
-		joueur.removeCarteTactique(carteIndex);
+	void Partie::playCarteTactique(Joueur& joueurActuel, Joueur& joueurAdverse, Borne& borne, int carteIndex) {
+		const CarteTactique& carte = *joueurActuel.getCarteTactique(carteIndex);
+		if (joueurActuel.getNbCartesTactiqueJouees() > joueurAdverse.getNbCartesTactiqueJouees()) {
+			std::cout << "\n VOUS JOUEZ TROP DE CARTES TACTIQUE! \n";
+			std::cout << "Vous ne pouvez jouer au maximum qu’une seule carte Tactique de plus que votre adversaire.\n";
+			std::cout << "VOUS PERDEZ VOTRE TOUR\n"; // changer plus tard
+			return;
+		}
+		borne.gererCarteTactique(carte, joueurActuel.getNumJoueur());
+		joueurActuel.augNbCartesTactiqueJouees();
+		joueurActuel.removeCarteTactique(carteIndex);
 		return;
 	}
 
@@ -69,7 +76,7 @@ namespace SchottenTotten {
 		return currentBorne;
 	}
 	void Partie::askCarteTactique() {
-		int tactiqueOui{ 2 }; //default: attends input de l'utilisateur.
+		int tactiqueOui{ 2 }; //default: attends input de l'utilisateur qui sera 0 ou 1.
 		while (tactiqueOui < 0 || tactiqueOui >1) {
 			std::cout << "Est-ce que vous voulez tirer une carte de la pioche Tactique?\n";
 			std::cout << "Tapez 1 si oui, 0 sinon: ";
@@ -80,6 +87,7 @@ namespace SchottenTotten {
 			joueur1.addCarte(piocheTactique.back());
 			piocheTactique.pop_back();
 		}
+		
 	}
 	bool Partie::allBorneComplete() {
 		for (int i = 0; i < 9; i++) {
@@ -120,7 +128,7 @@ namespace SchottenTotten {
 				carteIndex--; //car c'est un array qui commence par 0 et pas par 1.
 			} while (carteIndex < 0 || carteIndex >= joueur1.getSize());
 
-			playCarte(joueur1, plateau.getBorne(currentBorne), carteIndex);
+			playCarte(joueur1, joueur2, plateau.getBorne(currentBorne), carteIndex);
 
 			if (plateau.getBorne(currentBorne).isComplete()) {
 				Joueur* gagnantBorne = nullptr;

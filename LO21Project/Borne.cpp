@@ -15,7 +15,7 @@ namespace SchottenTotten {
 		}
 		else std::cout << "Nombre de cartes que chaque joueur doit jouer sur cette borne: " << nbMaxiCartes << "\n";
 		if (ColinMaillard) std::cout << "!COLIN MAILLARD ACTIVE SUR CETTE BORNE. COMBINAISON: SOMME UNIQUEMENT!\n";
-		else std::cout << "Collin Maillard n'est pas active sur cette borne\n";
+		else std::cout << "Collin Maillard n'est pas actif sur cette borne\n";
 		std::cout << "\nCartes Clan posees sur cette borne de Joueur 1: \n";
 		combinaison_j1.print();
 		std::cout << "Cartes Tactique sur cette borne de Joueur 1: \n";
@@ -77,52 +77,51 @@ namespace SchottenTotten {
 	void Borne::addCarteTactiquej1(const CarteTactique& carte) {
 		//check if reference is needed
 		if (cartesTactique_j1.size() <= nbMaxiCartes) cartesTactique_j1.push_back(&carte);
-		else perror("Erreur fatale.");
+		else perror("Erreur fatale: combinaison > 4.");
 	}
 	void Borne::addCarteTactiquej2(const CarteTactique& carte) {
 		if (cartesTactique_j2.size() <= nbMaxiCartes) cartesTactique_j2.push_back(&carte);
 		else perror("Erreur fatale: combinaison > 4.");
 	}
 
-	void Borne::actionJoker(int numJoueur) {
-		int color{ 0 };
-		int puiss{ 0 };
-		std::cout << "Choisissez la puissance: ";
-		std::cin >> puiss;
+	int Borne::choisirCouleur() {
+		int couleur{ 0 };
 		std::cout << "Choisissez la couleur:\n0. VERT\n1. BLEU\n";
 		std::cout << "2. ROUGE\n3. JAUNE\n4. VIOLET\n5. BRUN\n";
 		std::cout << "Votre choix: ";
-		std::cin >> color;
+		std::cin >> couleur;
+		return couleur;
+	}
+	int Borne::choisirPuissance() {
+		int puiss{ 0 };
+		std::cout << "Choisissez la puissance: ";
+		std::cin >> puiss;
+		return puiss;
+	}
+
+	void Borne::actionJoker(int numJoueur) {
+		int puiss{ choisirPuissance() };
+		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
 		CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
 		if (numJoueur == 1) addCartej1(*carte); 
 		else addCartej2(*carte);
 	}
 	void Borne::actionEspion(int numJoueur) {
-		int color{ 0 };
 		int puiss{ 7 };
-		std::cout << "Choisissez la couleur:\n0. VERT\n1. BLEU\n";
-		std::cout << "2. ROUGE\n3. JAUNE\n4. VIOLET\n5. BRUN\n";
-		std::cout << "Votre choix: ";
-		std::cin >> color;
-
+		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
 		CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
 		if (numJoueur == 1) addCartej1(*carte);
 		else addCartej2(*carte);
 	}
 	void Borne::actionPorteBouclier(int numJoueur) {
-		int color{ 0 };
 		int puiss{ 0 };
 		while (puiss < 1 || puiss >3) {
 			std::cout << "Choisissez la puissance entre 1, 2 ou 3: ";
 			std::cin >> puiss;
 		}
-		std::cout << "Choisissez la couleur:\n0. VERT\n1. BLEU\n";
-		std::cout << "2. ROUGE\n3. JAUNE\n4. VIOLET\n5. BRUN\n";
-		std::cout << "Votre choix: ";
-		std::cin >> color;
-
+		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
 		CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
 		if (numJoueur == 1) addCartej1(*carte);
@@ -163,21 +162,25 @@ namespace SchottenTotten {
 			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
 			break;
 		case 7: 
-			std::cout << "Stratege: choisissez une carte de votre cote. Vous pouvez la deplacer ou la defausser\n";
+			std::cout << "Stratege: choisissez une carte Clan / Tactique de votre cote. Vous pouvez la deplacer / la defausser\n";
 			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
 			break;
 		case 8: 
-			std::cout << "Banshee: choisissez une carte du cote adverse. Vous pouvez la defausser\n";
+			std::cout << "Banshee: choisissez une carte Clan / Tactique du cote adverse. Vous pouvez la defausser\n";
 			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
 			break;
 		case 9: 
-			std::cout << "Traite: choisissez une carte du cote adverse. Vous pouvez lutiliser\n";
+			std::cout << "Traite: choisissez une carte Clan du cote adverse. Vous pouvez lutiliser\n";
 			std::cout << "Malheuresement cette carte na pas encore ete implementee.\n";
 			break;
 		}
 
-		if (numJoueur == 1) addCarteTactiquej1(carte);
-		else addCarteTactiquej2(carte);
+		if (nomTactique > 3) { // les cartes Modes de combat sont devenus des cartes Clan
+			if (numJoueur == 1) addCarteTactiquej1(carte);
+			else if (numJoueur == 2) addCarteTactiquej2(carte);
+		}
+			
 		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n";
 	}
+
 }

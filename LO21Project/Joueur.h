@@ -9,6 +9,7 @@ namespace SchottenTotten {
         int numJoueur{ 0 }; //joueur "1" ou joueur "2"
         std::vector<const CarteClan*> cartesClan;
         std::vector<const CarteTactique*> cartesTactique;
+        int nbCartesTactiqueJouees{ 0 };
         int score{ 0 };
     public:
         size_t getSize() { return cartesClan.size() + cartesTactique.size(); }
@@ -18,6 +19,8 @@ namespace SchottenTotten {
         int getNumJoueur() const { return numJoueur; }
         int getScore() const { return score; }
         void augScore() { score += 1; }
+        int getNbCartesTactiqueJouees() const { return nbCartesTactiqueJouees; }
+        void augNbCartesTactiqueJouees() { nbCartesTactiqueJouees += 1; }
 
         void addCarte(const CarteClan& carte) {
             if (getSize() <= 6) cartesClan.push_back(&carte);

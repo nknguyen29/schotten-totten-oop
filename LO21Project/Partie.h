@@ -14,8 +14,8 @@ namespace SchottenTotten {
 
 	public:
 		void dealCartesClan();
-		void playCarte(Joueur& joueur, Borne& borne, int carteIndex);
-		void playCarteTactique(Joueur& joueur, Borne& borne, int carteIndex);
+		void playCarte(Joueur& joueurActuel, Joueur& joueurAdverse, Borne& borne, int carteIndex);
+		void playCarteTactique(Joueur& joueur, Joueur& joueurAdverse, Borne& borne, int carteIndex);
 		void askCarteTactique(); //demander si le joueur veut tirer une carte tactique ou pas
 		int chooseBorne();
 		bool allBorneComplete();
