@@ -9,7 +9,7 @@ namespace SchottenTotten {
             cartesClan[i]->print();
         }
         for (int i = 0; i < cartesTactique.size(); i++) {
-            std::cout << "-   ";
+            std::cout << i + cartesClan.size() + 1 << ". ";
             cartesTactique[i]->print();
         }
     }

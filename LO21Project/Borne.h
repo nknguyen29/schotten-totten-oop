@@ -24,7 +24,7 @@ namespace SchottenTotten {
 		size_t getSizeCombi2() const { return combinaison_j2.getSize(); }
 
 		const CarteClan& getCarte(int indexJoueur, int indexCarte);
-		void removeCarte(int indexCarte, int indexJoueur);
+		void removeCarte(int indexJoueur, int indexCarte);
 		int quiGagne();
 		void addCartej1(const CarteClan& carte);
 		void addCartej2(const CarteClan& carte);

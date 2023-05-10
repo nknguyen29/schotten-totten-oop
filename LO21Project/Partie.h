@@ -8,6 +8,8 @@ namespace SchottenTotten {
 	class Partie {
 		Joueur joueurActuel = { 1 }; //le premier joueur qui joue
 		Joueur joueurAdverse = { 2 };
+		int nombreDeCartesChaqueJoueur{ 6 }; // 7 si variante Tactique
+		int variante{ 2 }; // 1 si normale, 2 si Tactique
 		Plateau plateau;
 		Pioche pioche;
 		PiocheTactique piocheTactique;
@@ -30,7 +32,8 @@ namespace SchottenTotten {
 		static void clear_screen();
 		static void suspendre();
 		void jouer();
-
+		//Partie() = default;
+		Partie(int choixVari) : variante(choixVari) {} //prend "1" ou "2" comme normale ou Tactique.
 		//Carte getCarte(int i, int j, int joueur) { return plateau.getCarte(i, j, joueur); }
 		////get carte position borne i+1, numéro j de joueur "joueur".
 		void printAll();

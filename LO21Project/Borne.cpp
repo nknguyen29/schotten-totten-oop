@@ -66,19 +66,18 @@ namespace SchottenTotten {
 
 	const CarteClan& Borne::getCarte(int indexJoueur, int indexCarte) {
 		if (indexJoueur == 1) return combinaison_j1.getCarte(indexCarte);
+		else if (indexJoueur == 2) combinaison_j2.getCarte(indexCarte);
 	}
-	void Borne::removeCarte(int indexCarte, int indexJoueur){ 
+	void Borne::removeCarte(int indexJoueur, int indexCarte){
 		if (indexJoueur == 1) combinaison_j1.removeCarte(indexCarte);
 		else if (indexJoueur == 2) combinaison_j2.removeCarte(indexCarte);
 	}
 	void Borne::addCartej1(const CarteClan& carte) {
 		//check if reference is needed
-		if (combinaison_j1.getSize() <= nbMaxiCartes) combinaison_j1.addCarte(carte);
-		else perror("Erreur fatale.");
+		combinaison_j1.addCarte(carte);
 	}
 	void Borne::addCartej2(const CarteClan& carte) {
-		if (combinaison_j1.getSize() <= nbMaxiCartes) combinaison_j2.addCarte(carte);
-		else perror("Erreur fatale: combinaison > 4.");
+		combinaison_j2.addCarte(carte);
 	}
 
 	void Borne::addCarteTactiquej1(const CarteTactique& carte) {
