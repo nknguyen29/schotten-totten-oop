@@ -23,12 +23,11 @@ namespace SchottenTotten {
         void augNbCartesTactiqueJouees() { nbCartesTactiqueJouees += 1; }
 
         void addCarte(const CarteClan& carte) {cartesClan.push_back(&carte);}
-
         void addCarte(const CarteTactique& carte) {cartesTactique.push_back(&carte);}
 
-        auto getCarteClan(int index) const { return cartesClan[index]; }
-        auto getCarteTactique(int index) const { return cartesTactique[index]; }
-        auto setCarte(int index) { return cartesClan[index]; }
+        const CarteClan* getCarteClan(int index) const { return cartesClan[index]; }
+        const CarteTactique* getCarteTactique(int index) const { return cartesTactique[index]; }
+        const Carte* getCarte(int index);
 
         void removeCarte(int index) { cartesClan.erase(cartesClan.begin() + index); }
         void removeCarteTactique(int index) { cartesTactique.erase(cartesTactique.begin() + index); }

@@ -1,5 +1,6 @@
 #pragma once
 #include <iostream>
+#include "Carte.h"
 
 namespace SchottenTotten {
     enum NomTactique {
@@ -7,7 +8,7 @@ namespace SchottenTotten {
     };
     std::ostream& operator<< (std::ostream& strm, NomTactique tac);
 
-    class CarteTactique {
+    class CarteTactique : public Carte {
         NomTactique nomTactique;
     public:
         void print() const { std::cout << nomTactique <<  "\n"; };

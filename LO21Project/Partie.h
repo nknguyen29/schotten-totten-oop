@@ -1,41 +1,37 @@
 #pragma once
 #include "Joueur.h"
-#include "Plateau.h"
-#include "Pioche.h"
+#include "Frontiere.h"
+#include "PiocheClan.h"
 #include "PiocheTactique.h"
 
 namespace SchottenTotten {
 	class Partie {
-		Joueur joueurActuel = { 1 }; //le premier joueur qui joue
+	protected:
+		Joueur joueurActuel = { 1 }; // le premier joueur qui joue
 		Joueur joueurAdverse = { 2 };
-		int nombreDeCartesChaqueJoueur{ 6 }; // 7 si variante Tactique
-		int variante{ 2 }; // 1 si normale, 2 si Tactique
-		Plateau plateau;
-		Pioche pioche;
-		PiocheTactique piocheTactique;
-
+		int nombreDeCartesChaqueJoueur{ 6 }; 
+		Frontiere frontiere;
+		PiocheClan piocheClan;
 	public:
 		void dealCartesClan();
-		void askCarteTactique(); //demander si le joueur veut tirer une carte tactique ou pas
 		bool allBorneComplete();
+		virtual void retourCarte_a_Pioche(int indiceCarte); //retourner une carte a la pioche correspondante
+		int choisirIndiceCarte();
+		int choisirCarteDepuisBorne(int indiceBorne);
 
-		void retourCarte_a_Pioche(int carteIndex); //retourner une carte a la pioche correspondante
-		int choisirCarteIndex();
-		int choisirCarteDepuisBorne(int indexBorne);
-		void actionChasseur();
-		void actionStratege();
-		void actionBanshee();
-		void actionTraitre();
-		void playCarte(Borne& borne, int carteIndex);
-		void playCarteTactique(Borne& borne, int carteIndex);
-		
+		virtual void playCarte(Borne& borne, int indiceCarte);
 		static void clear_screen();
 		static void suspendre();
-		void jouer();
+		void quandBorneRemplie(int indiceCurrentBorne, int currentJoueur);
+		virtual void printInfoPioche();
+		void printWinner();
+		virtual void jouer();
+
+
 		//Partie() = default;
-		Partie(int choixVari) : variante(choixVari) {} //prend "1" ou "2" comme normale ou Tactique.
-		//Carte getCarte(int i, int j, int joueur) { return plateau.getCarte(i, j, joueur); }
+		//Partie(int choixVari) : variante(choixVari) {} //prend "1" ou "2" comme normale ou Tactique.
+		//Carte getCarte(int i, int j, int joueur) { return frontiere.getCarte(i, j, joueur); }
 		////get carte position borne i+1, numéro j de joueur "joueur".
-		void printAll();
+		//void printAll();
 	};
 }

@@ -135,20 +135,27 @@
     <ClCompile Include="Joueur.cpp" />
     <ClCompile Include="LO21Project.cpp" />
     <ClCompile Include="Partie.cpp" />
-    <ClCompile Include="Pioche.cpp" />
+    <ClCompile Include="PartieExperts.cpp" />
+    <ClCompile Include="PartieTactique.cpp" />
+    <ClCompile Include="PiocheClan.cpp" />
     <ClCompile Include="PiocheTactique.cpp" />
-    <ClCompile Include="Plateau.cpp" />
+    <ClCompile Include="Frontiere.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Borne.h" />
+    <ClInclude Include="Carte.h" />
     <ClInclude Include="CarteClan.h" />
+    <ClInclude Include="CarteFactory.h" />
     <ClInclude Include="CarteTactique.h" />
     <ClInclude Include="Combinaison.h" />
     <ClInclude Include="Joueur.h" />
     <ClInclude Include="Partie.h" />
+    <ClInclude Include="PartieExperts.h" />
+    <ClInclude Include="PartieTactique.h" />
     <ClInclude Include="Pioche.h" />
+    <ClInclude Include="PiocheClan.h" />
     <ClInclude Include="PiocheTactique.h" />
-    <ClInclude Include="Plateau.h" />
+    <ClInclude Include="Frontiere.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

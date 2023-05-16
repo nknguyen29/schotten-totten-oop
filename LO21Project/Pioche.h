@@ -1,22 +1,27 @@
 #pragma once
 #include <vector>
-#include "CarteClan.h"
-#include "CarteTactique.h"
+#include <algorithm>
+#include <random>
+#include "carte.h"
 
 namespace SchottenTotten {
+    template <typename TypeCarte> // class template
     class Pioche {
-    private:
-        const CarteClan** initialPioche; // liste des cartes à supprimer, car les cartes sont en composition avec les pioche et doivent être supprimées
-        std::vector<const CarteClan*> pioche;
+    protected:
+        const TypeCarte** initialPioche; // liste des cartes à supprimer, car les cartes sont en composition avec les pioche et doivent être supprimées
+        std::vector<const TypeCarte*> pioche;
     public:
-        Pioche();
-        ~Pioche();
-
-        void addToPioche(const CarteClan& carte);
-
-        void shufflePioche();
-        const CarteClan& back();
-        void pop_back();
+        void addToPioche(const TypeCarte& carte) { pioche.push_back(&carte); }
+        void shufflePioche() {
+            static std::random_device rd;
+            static std::mt19937 rng(rd());
+            std::shuffle(pioche.begin(), pioche.end(), rng);
+        }
+        const TypeCarte& piocher() {
+            const TypeCarte& carte = *pioche.back();
+            pioche.pop_back();
+            return carte;
+        }
         size_t getSize() { return pioche.size(); }
     };
 }

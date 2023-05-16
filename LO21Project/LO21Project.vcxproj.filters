@@ -30,10 +30,10 @@
     <ClCompile Include="Combinaison.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Plateau.cpp">
+    <ClCompile Include="Frontiere.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Pioche.cpp">
+    <ClCompile Include="PiocheClan.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Partie.cpp">
@@ -43,6 +43,12 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="PiocheTactique.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PartieTactique.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="PartieExperts.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
   </ItemGroup>
@@ -59,10 +65,10 @@
     <ClInclude Include="Combinaison.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Plateau.h">
+    <ClInclude Include="Frontiere.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Pioche.h">
+    <ClInclude Include="PiocheClan.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Partie.h">
@@ -72,6 +78,21 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="PiocheTactique.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Carte.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Pioche.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PartieTactique.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="PartieExperts.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="CarteFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

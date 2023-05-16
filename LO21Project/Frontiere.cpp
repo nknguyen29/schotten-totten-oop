@@ -1,9 +1,8 @@
-#include "Plateau.h"
+#include "Frontiere.h"
 #include <iostream>
 
-
 namespace SchottenTotten {
-    int Plateau::choisirBorne() {
+    int Frontiere::choisirBorne() {
         int currentBorne{ 0 };
         int dacc{ 0 };
         while (dacc != 1) {
@@ -17,10 +16,10 @@ namespace SchottenTotten {
         }
         return currentBorne;
     }
-    const CarteClan& Plateau::getCarte(int indexJoueur, int indexBorne, int indexCarte) {
+    const CarteClan& Frontiere::getCarte(int indexJoueur, int indexBorne, int indexCarte) {
         return bornes[indexBorne].getCarte(indexJoueur, indexCarte);
     }
-    void Plateau::removeCarte(int indexJoueur, int indexBorne, int indexCarte) {
+    void Frontiere::removeCarte(int indexJoueur, int indexBorne, int indexCarte) {
         bornes[indexBorne].removeCarte(indexJoueur, indexCarte);
     }
 	

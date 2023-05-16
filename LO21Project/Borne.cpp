@@ -1,12 +1,12 @@
 #include "Borne.h"
 #include <iostream>
+#include "CarteFactory.h"
 
 namespace SchottenTotten {
 	bool Borne::isComplete() const {
 		//vrifier si cette borne est revendique
 		return combinaison_j1.getSize() == nbMaxiCartes && combinaison_j2.getSize() == nbMaxiCartes;
 	}
-
 	void Borne::printBorne() const {
 		std::cout << "\n------------------INFO BORNE---------------------" << std::endl;
 		if (isComplete()) {
@@ -48,7 +48,7 @@ namespace SchottenTotten {
 				// si cartes_joueur_1 et cartes_joueur_2 sont de meme type (suite, brelan, somme...)
 				std::cout << "2 joueurs ont le meme type de combinaison.\n ";
 				// alors on verifie leur sommes
-				resultat = combinaison_j2.sommeSuite() > combinaison_j2.sommeSuite() ? 1 : 2;
+				resultat = combinaison_j1.sommeSuite() > combinaison_j2.sommeSuite() ? 1 : 2;
 				// si somme des puissances de cartes_joueur_1 > cartes_joueur_2 alors renvoie 1, sinon 2.
 			}
 			else
@@ -72,22 +72,15 @@ namespace SchottenTotten {
 		if (indexJoueur == 1) combinaison_j1.removeCarte(indexCarte);
 		else if (indexJoueur == 2) combinaison_j2.removeCarte(indexCarte);
 	}
-	void Borne::addCartej1(const CarteClan& carte) {
+	void Borne::addCarteClan(int indexJoueur, const CarteClan& carte) {
 		//check if reference is needed
-		combinaison_j1.addCarte(carte);
+		if (indexJoueur == 1) combinaison_j1.addCarte(carte);
+		else if (indexJoueur == 2) combinaison_j2.addCarte(carte);
 	}
-	void Borne::addCartej2(const CarteClan& carte) {
-		combinaison_j2.addCarte(carte);
-	}
-
-	void Borne::addCarteTactiquej1(const CarteTactique& carte) {
+	void Borne::addCarteTactique(int indexJoueur, const CarteTactique& carte) {
 		//check if reference is needed
-		if (cartesTactique_j1.size() <= nbMaxiCartes) cartesTactique_j1.push_back(&carte);
-		else perror("Erreur fatale: combinaison > 4.");
-	}
-	void Borne::addCarteTactiquej2(const CarteTactique& carte) {
-		if (cartesTactique_j2.size() <= nbMaxiCartes) cartesTactique_j2.push_back(&carte);
-		else perror("Erreur fatale: combinaison > 4.");
+		if (indexJoueur == 1) cartesTactique_j1.push_back(&carte);
+		else if (indexJoueur == 2) cartesTactique_j2.push_back(&carte);
 	}
 
 	int Borne::choisirCouleur() {
@@ -109,17 +102,15 @@ namespace SchottenTotten {
 		int puiss{ choisirPuissance() };
 		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
-		CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		if (numJoueur == 1) addCartej1(*carte); 
-		else addCartej2(*carte);
+		CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
+		addCarteClan(numJoueur, *carte); 
 	}
 	void Borne::actionEspion(int numJoueur) {
 		int puiss{ 7 };
 		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
-		CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		if (numJoueur == 1) addCartej1(*carte);
-		else addCartej2(*carte);
+		CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
+		addCarteClan(numJoueur, *carte);
 	}
 	void Borne::actionPorteBouclier(int numJoueur) {
 		int puiss{ 0 };
@@ -129,44 +120,42 @@ namespace SchottenTotten {
 		}
 		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
-		CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		if (numJoueur == 1) addCartej1(*carte);
-		else addCartej2(*carte);
+		CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
+		addCarteClan(numJoueur, *carte);
 	}
 
 	void Borne::gererCarteTactique(const CarteTactique& carte, int numJoueur) {
 		int nomTactique{ carte.getNomTactique() };
 		switch (nomTactique) {
-		case 0: //JOKER1
+		case JOKER1: 
 			std::cout << "Joker 1: carte Clan dont vous choisissez la couleur et la valeur\n";
 			actionJoker(numJoueur);
 			break;
-		case 1: //JOKER2
+		case JOKER2: 
 			std::cout << "Joker 2: carte Clan dont vous choisissez la couleur et la valeur\n";
 			actionJoker(numJoueur);
 			break;
-		case 2: 
+		case ESPION: 
 			std::cout << "Espion: carte Clan de valeur 7 dont vous choisissez la couleur\n";
 			actionEspion(numJoueur);
 			break;
-		case 3:
+		case PORTEBOUCLIER:
 			std::cout << "Porte Bouclier: carte Clan de valeur 1, 2 ou 3 dont vous choisissez la couleur\n";
 			actionPorteBouclier(numJoueur);
 			break;
-		case 4: 
+		case COLINMAILLLARD: 
 			std::cout << "Colin Maillard: C'est la valeur des cartes jouees sur cette borne qui compte,\n";
 			std::cout << "pas des combinaisons\n";
 			ColinMaillard = true;
 			break;
-		case 5: 
+		case COMBATDEBOUE: 
 			std::cout << "Combat De Boue: vous devez desormais poser quatre cartes\n";
 			nbMaxiCartes = 4;
 			break;
 		}
 
-		if (nomTactique == 4 || nomTactique == 5) { // les cartes Modes de combat
-			if (numJoueur == 1) addCarteTactiquej1(carte);
-			else if (numJoueur == 2) addCarteTactiquej2(carte);
+		if (nomTactique == COLINMAILLLARD || nomTactique == COMBATDEBOUE) { // les cartes Modes de combat
+			addCarteTactique(numJoueur, carte);
 		}
 			
 	}

@@ -17,6 +17,7 @@ namespace SchottenTotten {
 		bool isComplete() const;
 		void printBorne() const;
 
+
 		void setNumGagnant(int num) { numGagnant = num; } // "1" ou "2" pour joueur 1 ou 2.
 		int getNumGagnant() const { return numGagnant; }
 		int getNbMaxiCartes() const { return nbMaxiCartes; }
@@ -25,15 +26,12 @@ namespace SchottenTotten {
 
 		const CarteClan& getCarte(int indexJoueur, int indexCarte);
 		void removeCarte(int indexJoueur, int indexCarte);
+		void addCarteClan(int indexJoueur, const CarteClan& carte);
+		void addCarteTactique(int indexJoueur, const CarteTactique& carte);
+
 		int quiGagne();
-		void addCartej1(const CarteClan& carte);
-		void addCartej2(const CarteClan& carte);
-
-		void addCarteTactiquej1(const CarteTactique& carte);
-		void addCarteTactiquej2(const CarteTactique& carte);
-
-		int choisirCouleur();
-		int choisirPuissance();
+		int choisirCouleur(); // interface de choisir une couleur parmi vert, bleu...
+		int choisirPuissance(); 
 		void actionJoker(int numJoueur);
 		void actionEspion(int numJoueur);
 		void actionPorteBouclier(int numJoueur);
