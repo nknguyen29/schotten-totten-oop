@@ -85,8 +85,8 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "||        Prenez une carte de VOTRE COTE       ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		const CarteClan& carte = frontiere.getCarte(indiceJoueur, indiceBorne, indiceCarte);
-		std::cout << "Vous avez pris la carte " << carte.getPuissance() << " " << carte.getCouleur() << std::endl;
+		const CarteClan* carte = frontiere.getCarte(indiceJoueur, indiceBorne, indiceCarte);
+		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
 		std::cout << "Vous voulez la deplacer ou? \n";
 		std::cout << "1. Dans une autre borne\n";
 		std::cout << "2. Dans la poubelle\n";
@@ -94,7 +94,7 @@ namespace SchottenTotten {
 		std::cin >> choix;
 		if (choix == 1) {
 			int indiceBorne2{ frontiere.choisirBorne() };
-			frontiere.getBorne(indiceBorne2).addCarteClan(indiceJoueur, &carte); //checkpoint
+			frontiere.getBorne(indiceBorne2)->addCarteClan(indiceJoueur, carte); //checkpoint
 		}
 		frontiere.removeCarte(indiceJoueur, indiceBorne, indiceCarte);
 	}
@@ -107,8 +107,8 @@ namespace SchottenTotten {
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
 		int indiceCarte{ choisirCarteDepuisBorne(indiceBorne) };
-		const CarteClan& carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
-		std::cout << "Vous avez pris la carte " << carte.getPuissance() << " " << carte.getCouleur() << std::endl;
+		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
+		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
 		frontiere.removeCarte(indiceAdverse, indiceBorne, indiceCarte);
 	}
 	void PartieTactique::actionTraitre() {
@@ -120,23 +120,23 @@ namespace SchottenTotten {
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
 		int indiceCarte{ choisirCarteDepuisBorne(indiceBorne) };
-		const CarteClan& carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
-		std::cout << "Vous avez pris la carte " << carte.getPuissance() << " " << carte.getCouleur() << std::endl;
+		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
+		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
 		std::cout << "Maintenant vous pouvez lutiliser. Veuillez choisir une borne pour la placer\n";
 		int indiceBorne2{ frontiere.choisirBorne() };
-		frontiere.getBorne(indiceBorne2).addCarteClan(indiceJoueur, &carte); //checkpoint
+		frontiere.getBorne(indiceBorne2)->addCarteClan(indiceJoueur, carte); //checkpoint
 		frontiere.removeCarte(indiceAdverse, indiceBorne, indiceCarte);
 	}
-	void PartieTactique::playCarte(Borne& borne, int indiceCarte) {
+	void PartieTactique::playCarte(Borne* borne, int indiceCarte) {
 		//D'abord on voit si un joueur peut jouer sur cette borne
-		if (borne.isComplete() == true) {
+		if (borne->isComplete() == true) {
 			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			suspendre();
 			return;
 		}
-		if ((joueurActuel.getNumJoueur() == 1 && borne.getNbCartesCombi1() == borne.getNbMaxiCartes()) \
-			|| (joueurActuel.getNumJoueur() == 2 && borne.getNbCartesCombi2() == borne.getNbMaxiCartes())) {
+		if ((joueurActuel.getNumJoueur() == 1 && borne->getNbCartesCombi1() == borne->getNbMaxiCartes()) \
+			|| (joueurActuel.getNumJoueur() == 2 && borne->getNbCartesCombi2() == borne->getNbMaxiCartes())) {
 			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			suspendre();
@@ -149,11 +149,11 @@ namespace SchottenTotten {
 		}
 		else {
 			const CarteClan* carteC = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
-			borne.addCarteClan(joueurActuel.getNumJoueur(), carteC);
+			borne->addCarteClan(joueurActuel.getNumJoueur(), carteC);
 			joueurActuel.removeCarte(indiceCarte);
 		}
 	}
-	void PartieTactique::playCarteTactique(Borne& borne, int indiceCarte) {
+	void PartieTactique::playCarteTactique(Borne* borne, int indiceCarte) {
 		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~CARTE TACTIQUE~~~~~~~~~~~~~~~~~~~~\n";
 		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
 		if (joueurActuel.getNbCartesTactiqueJouees() > joueurAdverse.getNbCartesTactiqueJouees()) {
@@ -166,7 +166,7 @@ namespace SchottenTotten {
 		int numTactique = carte->getTypeCarteTactique();
 		if (JOKER1 <= numTactique && numTactique <= COMBATDEBOUE)
 			// si c'est des cartes Tactique Troupes et Modes de Combat, on les gere dans Borne
-			borne.gererCarteTactique(*carte, joueurActuel.getNumJoueur()); //checkpoint
+			borne->gererCarteTactique(*carte, joueurActuel.getNumJoueur()); //checkpoint
 		else {
 			//sinon on les gere ici
 			switch (numTactique) {
@@ -223,10 +223,10 @@ namespace SchottenTotten {
 		while (piocheClan.getNbCartes() > 0 || !allBorneComplete()) {
 			clear_screen();
 			printInfoPioche();
-			indiceCurrentBorne = frontiere.choisirBorne();
+			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
 			playCarte(frontiere.getBorne(indiceCurrentBorne), indiceCarte);
-			if (frontiere.getBorne(indiceCurrentBorne).isComplete()) {
+			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
 			}
 			askCarteTactique();
@@ -238,14 +238,72 @@ namespace SchottenTotten {
 		printWinner();
 	}
 	void PartieTactique::printInfoPioche() {
-		std::cout << "=================================================================\n";
-		//
-		//printAll();
-		//
-		std::cout << "Pioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
+		printAll();
+		
+		std::cout << "\nPioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
 		std::cout << "Pioche de Cartes Tactique : " << piocheTactique.getNbCartes() << " cartes restantes.\n";
 		std::cout << "Nombre de Cartes Tactique que vous avez jouees: " << joueurActuel.getNbCartesTactiqueJouees() << std::endl;
 		std::cout << "Attention: Nombre de Cartes Tactique jouees par votre adversaire: " << joueurAdverse.getNbCartesTactiqueJouees() << std::endl;
 		std::cout << "C'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;
+	}
+	void PartieTactique::printAll() {
+		char separator = ' ';
+		int largeur = 10;
+		// Print "BORNE 1..."
+		printLine("       ", largeur);
+		for (int i = 1; i <= 9; i++) {
+			std::string str{ "BORNE " };
+			str += std::to_string(i); // pour print "BORNE 1"
+			printLine(str, largeur);
+		}
+		std::cout << std::endl;
+
+		// Print chaque ligne de joueur 1
+		for (int indiceCarte = 0; indiceCarte < 4; indiceCarte++) {
+			std::string str{ "CARTE " };
+			str += std::to_string(indiceCarte + 1); // pour print "CARTE 1"
+			printLine(str, largeur);
+			for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) { 
+				if (indiceCarte == 3 && frontiere.getBorne(indiceBorne)->getNbMaxiCartes() != 4) {
+					// si c'est le 4eme carte dans la borne indiceCarte == 3
+					// si Combat de Boue nest pas active, alors print rien. Sinon print la carte.
+					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << "     ";
+				}
+				else {
+					const CarteClan& carte = *frontiere.getCarte(1, indiceBorne, indiceCarte);
+					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << carte;
+				}
+			}
+					
+			std::cout << std::endl;
+		}
+
+		// print "=======" pour separer les 2 joueurs
+		printLine("=======", largeur);
+		for (int i = 0; i < 9; i++) { 
+			if (frontiere.getBorne(i)->statusColinMaillard()) printLine("\033[48;5;202m\033[38;5;231m=COLIN=\033[0m   ", largeur);
+			//print un petit "COLIN"
+			else printLine("=======", largeur); 
+		}
+		std::cout << std::endl;
+
+		// Print chaque ligne de joueur 2
+		for (int indiceCarte = 0; indiceCarte < 4; indiceCarte++) {
+			std::string str{ "CARTE " };
+			str += std::to_string(indiceCarte + 1); // pour print "CARTE 1"
+			printLine(str, largeur);
+			for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
+				if (indiceCarte == 3 && frontiere.getBorne(indiceBorne)->getNbMaxiCartes() != 4) {
+					// si c'est le 4eme carte dans la borne indiceCarte == 3
+					// si Combat de Boue nest pas active, alors print rien. Sinon print la carte.
+					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << "     ";
+				}
+				else {
+					const CarteClan& carte = *frontiere.getCarte(2, indiceBorne, indiceCarte);
+					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << carte;
+				}
+			}
+			std::cout << std::endl;
+		}
 	}
 }

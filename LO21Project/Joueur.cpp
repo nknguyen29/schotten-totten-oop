@@ -12,26 +12,18 @@ namespace SchottenTotten {
             ++i;
         }
     }
-    TypeCarte Joueur::idTypeCarte(const Carte* carte) {
-        if (dynamic_cast<const CarteClan*>(carte) != nullptr) {
-            return CLAN;
-        }
-        else if (dynamic_cast<const CarteTactique*>(carte) != nullptr) {
-            return TACTIQUE;
-        }
-    }
     void Joueur::addCarte(const Carte* carte) {
         cartesEnMain.push_back(carte);
-        nbCartesEnMain[idTypeCarte(carte)]++;
+        nbCartesEnMain[carte->quelTypeCarte()]++;
     }
     void Joueur::removeCarte(int index) {
-        int typeCarte = idTypeCarte(cartesEnMain[index]);
+        int typeCarte = cartesEnMain[index]->quelTypeCarte();
         cartesEnMain.erase(cartesEnMain.begin() + index); 
         nbCartesEnMain[typeCarte]--;
     }
     void Joueur::removeCarte(Carte* carte) {
         cartesEnMain.erase(std::remove(cartesEnMain.begin(), cartesEnMain.end(), carte), cartesEnMain.end());
-        nbCartesEnMain[idTypeCarte(carte)]--;
+        nbCartesEnMain[carte->quelTypeCarte()]--;
     }
     const Carte* Joueur::getCarte(int index) {
         return cartesEnMain[index];
@@ -39,6 +31,7 @@ namespace SchottenTotten {
     int Joueur::choisirIndiceCarte() {
         int indiceCarte{ 0 };
         this->printCartes();
+        std::cout << std::endl;
         do {
             std::cout << "Choisissez une carte:  ";
             std::cin >> indiceCarte;

@@ -20,7 +20,7 @@ namespace SchottenTotten {
 		TypeCombinaison evaluer();
 
 		void addCarte(const CarteClan& carte);
-		const CarteClan& getCarte(int indexCarte);
+		const CarteClan* getCarte(int indexCarte);
 		void removeCarte(int indexCarte) { cartes.erase(cartes.begin() + indexCarte); }
 
 		size_t getNbCartes() const { return cartes.size(); }

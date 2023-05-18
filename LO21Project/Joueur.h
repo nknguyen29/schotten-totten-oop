@@ -1,7 +1,6 @@
 #pragma once
 #include <string>
 #include <vector>
-#include <unordered_map> // pour std::unordered_map<Carte*, int> sizeCartes
 #include "Combinaison.h"
 #include "Carte.h"
 //factory?
@@ -17,7 +16,6 @@ namespace SchottenTotten {
         int score{ 0 };
     public:
         void printCartes();
-        TypeCarte idTypeCarte(const Carte* carte); //retourne CLAN ou TACTIQUE
         void addCarte(const Carte* carte);
         void removeCarte(Carte* carte);
         void removeCarte(int index); // enlever plus tard

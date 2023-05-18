@@ -6,7 +6,7 @@
 
 namespace SchottenTotten {
 	class Partie {
-	protected:
+	protected: //debug
 		Joueur joueurActuel = { 1 }; // le premier joueur qui joue
 		Joueur joueurAdverse = { 2 };
 		int nombreDeCartesChaqueJoueur{ 6 }; 
@@ -18,18 +18,14 @@ namespace SchottenTotten {
 		virtual void retourCarte_a_Pioche(int indiceCarte); //retourner une carte a la pioche correspondante
 		int choisirCarteDepuisBorne(int indiceBorne);
 
-		virtual void playCarte(Borne& borne, int indiceCarte);
+		virtual void playCarte(Borne* borne, int indiceCarte);
 		static void clear_screen();
 		static void suspendre();
 		void quandBorneRemplie(int indiceCurrentBorne, int currentJoueur);
 		virtual void printInfoPioche();
 		void printWinner();
 		virtual void lancer();
-
-
-		//Partie() = default;
-		//Carte getCarte(int i, int j, int joueur) { return frontiere.getCarte(i, j, joueur); }
-		////get carte position borne i+1, numéro j de joueur "joueur".
-		//void printAll();
+		template<typename T> void printLine(T t, const int& largeur);
+		virtual void printAll();
 	};
 }

@@ -15,10 +15,10 @@ namespace SchottenTotten {
 		}
 		else std::cout << "Nb de cartes chaque joueur doit jouer: " << nbMaxiCartes << "\n";
 		if (ColinMaillard) std::cout << "!COLIN MAILLARD ACTIVE SUR CETTE BORNE. COMBINAISON: SOMME UNIQUEMENT!\n";
-		else std::cout << "Collin Maillard n'est pas actif sur cette borne\n";
+		else std::cout << "Colin Maillard n'est pas actif sur cette borne\n";
 		std::cout << "\nCartes Clan posees sur cette borne de Joueur 1: \n";
 		combinaison_j1.print();
-		std::cout << "Cartes Tactique sur cette borne de Joueur 1: \n";
+		std::cout << "\nCartes Tactique sur cette borne de Joueur 1: \n";
 		for (int i = 0; i < cartesTactique_j1.size(); i++) {
 			std::cout << i + 1 << ". ";
 			cartesTactique_j1[i]->print();
@@ -27,7 +27,7 @@ namespace SchottenTotten {
 
 		std::cout << "\nCartes posees sur cette borne de Joueur 2: \n";
 		combinaison_j2.print();
-		std::cout << "Cartes Tactique sur cette borne de Joueur 2: \n";
+		std::cout << "\nCartes Tactique sur cette borne de Joueur 2: \n";
 		for (int i = 0; i < cartesTactique_j2.size(); i++) {
 			std::cout << i + 1 << ". ";
 			cartesTactique_j2[i]->print();
@@ -64,7 +64,7 @@ namespace SchottenTotten {
 		
 	}
 
-	const CarteClan& Borne::getCarte(int indexJoueur, int indexCarte) {
+	const CarteClan* Borne::getCarte(int indexJoueur, int indexCarte) {
 		if (indexJoueur == 1) return combinaison_j1.getCarte(indexCarte);
 		else if (indexJoueur == 2) combinaison_j2.getCarte(indexCarte);
 	}
@@ -85,8 +85,8 @@ namespace SchottenTotten {
 
 	int Borne::choisirCouleur() {
 		int couleur{ 0 };
-		std::cout << "Choisissez la couleur:\n0. VERT\n1. BLEU\n";
-		std::cout << "2. ROUGE\n3. JAUNE\n4. VIOLET\n5. BRUN\n";
+		std::cout << "Choisissez la couleur: 0. VERT     1. BLEU\n";
+		std::cout << "2. ROUGE   3. JAUNE    4. VIOLET   5. BRUN\n";
 		std::cout << "Votre choix: ";
 		std::cin >> couleur;
 		return couleur;

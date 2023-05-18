@@ -12,9 +12,10 @@ namespace SchottenTotten {
 		void actionStratege();
 		void actionBanshee();
 		void actionTraitre();
-		void playCarte(Borne& borne, int indiceCarte) override;
-		void playCarteTactique(Borne& borne, int indiceCarte);
+		void playCarte(Borne* borne, int indiceCarte) override;
+		void playCarteTactique(Borne* borne, int indiceCarte);
 		void printInfoPioche() override;
 		void lancer() override;
+		void printAll() override;
 	};
 }

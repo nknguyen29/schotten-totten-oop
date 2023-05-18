@@ -18,17 +18,17 @@ namespace SchottenTotten {
 		bool isComplete() const;
 		void printBorne() const;
 
-
 		void setNumGagnant(int num) { numGagnant = num; } // "1" ou "2" pour joueur 1 ou 2.
 		int getNumGagnant() const { return numGagnant; }
 		int getNbMaxiCartes() const { return nbMaxiCartes; }
 		size_t getNbCartesCombi1() const { return combinaison_j1.getNbCartes(); }
 		size_t getNbCartesCombi2() const { return combinaison_j2.getNbCartes(); }
 
-		const CarteClan& getCarte(int indexJoueur, int indexCarte);
+		const CarteClan* getCarte(int indexJoueur, int indexCarte);
 		void removeCarte(int indexJoueur, int indexCarte);
 		void addCarteClan(int indexJoueur, const CarteClan* carte);
 		void addCarteTactique(int indexJoueur, const CarteTactique* carte);
+		bool statusColinMaillard() const { return ColinMaillard; }
 
 		int quiGagne();
 		int choisirCouleur(); // interface de choisir une couleur parmi vert, bleu...

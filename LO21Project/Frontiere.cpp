@@ -2,6 +2,9 @@
 #include <iostream>
 
 namespace SchottenTotten {
+    Frontiere::Frontiere() {
+        bornes = std::vector<Borne>(9, Borne());
+    }
     int Frontiere::choisirBorne() {
         int currentBorne{ 0 };
         int dacc{ 0 };
@@ -16,8 +19,9 @@ namespace SchottenTotten {
         }
         return currentBorne;
     }
-    const CarteClan& Frontiere::getCarte(int indexJoueur, int indexBorne, int indexCarte) {
-        return bornes[indexBorne].getCarte(indexJoueur, indexCarte);
+    const CarteClan* Frontiere::getCarte(int indexJoueur, int indexBorne, int indexCarte) {
+        if (indexBorne > bornes.size()) return nullptr;
+        else return bornes[indexBorne].getCarte(indexJoueur, indexCarte);
     }
     void Frontiere::removeCarte(int indexJoueur, int indexBorne, int indexCarte) {
         bornes[indexBorne].removeCarte(indexJoueur, indexCarte);

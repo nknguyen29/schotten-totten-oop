@@ -17,7 +17,7 @@ namespace SchottenTotten {
 			indiceCurrentBorne = frontiere.choisirBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
 			// on met quandBorneRemplie() avant playCarte()
-			if (frontiere.getBorne(indiceCurrentBorne).isComplete()) {
+			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
 			}
 			playCarte(frontiere.getBorne(indiceCurrentBorne), indiceCarte);

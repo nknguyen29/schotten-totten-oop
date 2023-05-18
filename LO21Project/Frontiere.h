@@ -3,12 +3,14 @@
 
 namespace SchottenTotten {
     class Frontiere {
-        Borne bornes[9];
+        std::vector<Borne> bornes;
+        //Borne bornes[9];
     public:
         int choisirBorne();
-        Borne& getBorne(int i) { return bornes[i]; } 
-        const CarteClan& getCarte(int indexJoueur, int indexBorne, int indexCarte);
+        Borne* getBorne(int i) { return &bornes[i]; } 
+        const CarteClan* getCarte(int indexJoueur, int indexBorne, int indexCarte);
         void removeCarte(int indexJoueur, int indexBorne, int indexCarte);
+        Frontiere();
     };
 }
 
