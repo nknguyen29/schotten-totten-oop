@@ -129,8 +129,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="Borne.cpp" />
-    <ClCompile Include="CarteClan.cpp" />
-    <ClCompile Include="CarteTactique.cpp" />
+    <ClCompile Include="Carte.cpp" />
     <ClCompile Include="Combinaison.cpp" />
     <ClCompile Include="Joueur.cpp" />
     <ClCompile Include="LO21Project.cpp" />
@@ -144,9 +143,7 @@
   <ItemGroup>
     <ClInclude Include="Borne.h" />
     <ClInclude Include="Carte.h" />
-    <ClInclude Include="CarteClan.h" />
     <ClInclude Include="CarteFactory.h" />
-    <ClInclude Include="CarteTactique.h" />
     <ClInclude Include="Combinaison.h" />
     <ClInclude Include="Joueur.h" />
     <ClInclude Include="Partie.h" />

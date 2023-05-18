@@ -11,17 +11,17 @@ namespace SchottenTotten {
         const TypeCarte** initialPioche; // liste des cartes à supprimer, car les cartes sont en composition avec les pioche et doivent être supprimées
         std::vector<const TypeCarte*> pioche;
     public:
-        void addToPioche(const TypeCarte& carte) { pioche.push_back(&carte); }
+        void addToPioche(const TypeCarte* carte) { pioche.push_back(carte); }
         void shufflePioche() {
             static std::random_device rd;
             static std::mt19937 rng(rd());
             std::shuffle(pioche.begin(), pioche.end(), rng);
         }
-        const TypeCarte& piocher() {
-            const TypeCarte& carte = *pioche.back();
+        const Carte* piocher() {
+            const Carte* carte = pioche.back();
             pioche.pop_back();
             return carte;
         }
-        size_t getSize() { return pioche.size(); }
+        size_t getNbCartes() { return pioche.size(); }
     };
 }

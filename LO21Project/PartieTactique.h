@@ -15,6 +15,6 @@ namespace SchottenTotten {
 		void playCarte(Borne& borne, int indiceCarte) override;
 		void playCarteTactique(Borne& borne, int indiceCarte);
 		void printInfoPioche() override;
-		void jouer() override;
+		void lancer() override;
 	};
 }

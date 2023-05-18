@@ -3,39 +3,37 @@
 #include <iomanip>
 
 namespace SchottenTotten {
+	void Partie::printInfoPioche() {
+		std::cout << "=================================================================\n";
+		//
+		//printAll();
+		//
+		std::cout << "Pioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
+		std::cout << "C'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;
+	}
 	void Partie::dealCartesClan() {
-		if (piocheClan.getSize() <= 0) {
+		if (piocheClan.getNbCartes() <= 0) {
 			std::cout << "Il ne reste plus de cartes dans la pioche Clan.";
 			return;
 		}
 		else {
-			while (joueurActuel.getSize() < nombreDeCartesChaqueJoueur) {
-				joueurActuel.addCarte(piocheClan.piocher());
+			while (joueurActuel.getNbCartes() < nombreDeCartesChaqueJoueur) {
+				joueurActuel.addCarte(piocheClan.piocher()); //checkpoint
 			}
-			while (joueurAdverse.getSize() < nombreDeCartesChaqueJoueur) {
-				joueurAdverse.addCarte(piocheClan.piocher());
+			while (joueurAdverse.getNbCartes() < nombreDeCartesChaqueJoueur) {
+				joueurAdverse.addCarte(piocheClan.piocher()); //checkpoint
 			}
 		}
 	}
 	void Partie::retourCarte_a_Pioche(int indiceCarte) {
-		if (indiceCarte < joueurActuel.getSizeClan()) {
-			const CarteClan& carte = *joueurActuel.getCarteClan(indiceCarte);
-			piocheClan.addToPioche(carte);
+		if (indiceCarte < joueurActuel.getNbClan()) {
+			const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
+			piocheClan.addToPioche(carte); // checkpoint1
 			joueurActuel.removeCarte(indiceCarte);
 		}
 		else std::cout << "Erreur: acceder a un element out of range?" << std::endl;
 		return;
 
-	}
-	int Partie::choisirIndiceCarte() {
-		int indiceCarte{ 0 };
-		joueurActuel.printCartes();
-		do {
-			std::cout << "Choisissez une carte:  ";
-			std::cin >> indiceCarte;
-			indiceCarte--; //car c'est un enum qui commence par 0 et pas par 1.
-		} while (indiceCarte < 0 || indiceCarte >= joueurActuel.getSize());
-		return indiceCarte;
 	}
 	int Partie::choisirCarteDepuisBorne(int indiceBorne) {
 		int indiceCarte{ 0 };
@@ -55,15 +53,15 @@ namespace SchottenTotten {
 			suspendre();
 			return;
 		}
-		if (   (joueurActuel.getNumJoueur() == 1 && borne.getSizeCombi1() == borne.getNbMaxiCartes()) \
-			|| (joueurActuel.getNumJoueur() == 2 && borne.getSizeCombi2() == borne.getNbMaxiCartes()) ) {
+		if (   (joueurActuel.getNumJoueur() == 1 && borne.getNbCartesCombi1() == borne.getNbMaxiCartes()) \
+			|| (joueurActuel.getNumJoueur() == 2 && borne.getNbCartesCombi2() == borne.getNbMaxiCartes()) ) {
 			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			suspendre();
 			return;
 		}
-		const CarteClan& carte  = *joueurActuel.getCarteClan(indiceCarte);
-		borne.addCarteClan(joueurActuel.getNumJoueur(), carte);
+		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
+		borne.addCarteClan(joueurActuel.getNumJoueur(), carte); //checkpoint2
 		joueurActuel.removeCarte(indiceCarte);
 	}
 	bool Partie::allBorneComplete() {
@@ -72,18 +70,18 @@ namespace SchottenTotten {
 		}
 		return true;
 	}
-	void Partie::jouer() {
+	void Partie::lancer() {
 		std::cout << "Vous avez choisi la variante par defaut\n";
 		suspendre();
 		piocheClan.shufflePioche();
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
-		while (piocheClan.getSize() > 0 || !allBorneComplete()) {
+		while (piocheClan.getNbCartes() > 0 || !allBorneComplete()) {
 			clear_screen();
 			printInfoPioche();
 			indiceCurrentBorne = frontiere.choisirBorne();
-			indiceCarte = choisirIndiceCarte();
+			indiceCarte = joueurActuel.choisirIndiceCarte();
 			playCarte(frontiere.getBorne(indiceCurrentBorne), indiceCarte);
 			if (frontiere.getBorne(indiceCurrentBorne).isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur() );
@@ -95,7 +93,6 @@ namespace SchottenTotten {
 		}
 		printWinner();
 	}
-
 	void Partie::quandBorneRemplie(int indiceCurrentBorne, int currentJoueur) {
 		Joueur* gagnantBorne = nullptr;
 		if (frontiere.getBorne(indiceCurrentBorne).quiGagne() == currentJoueur)  gagnantBorne = &joueurActuel;
@@ -110,14 +107,7 @@ namespace SchottenTotten {
 			suspendre();
 		}
 	}
-	void Partie::printInfoPioche() {
-		std::cout << "=================================================================\n";
-		//
-		//printAll();
-		//
-		std::cout << "Pioche de Cartes Clan : " << piocheClan.getSize() << " cartes restantes.\n";
-		std::cout << "C'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;
-	}
+	
 	void Partie::printWinner() {
 		std::cout << "----------------------------------------" << std::endl;
 		std::cout << "Final Scores: " << std::endl;

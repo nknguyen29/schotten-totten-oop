@@ -1,37 +1,44 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <unordered_map> // pour std::unordered_map<Carte*, int> sizeCartes
 #include "Combinaison.h"
-#include "CarteTactique.h"
-
+#include "Carte.h"
+//factory?
 namespace SchottenTotten {
+    class Partie;
+    class Frontiere;
     class Joueur {
         int numJoueur{ 0 }; //joueur "1" ou joueur "2"
-        std::vector<const CarteClan*> cartesClan;
-        std::vector<const CarteTactique*> cartesTactique;
+        std::vector<const Carte*> cartesEnMain;
+        int nbCartesEnMain[2] = { 0, 0 };
+            // Sauvegarde le nombre de carte Clan & Tactique.
         int nbCartesTactiqueJouees{ 0 };
         int score{ 0 };
     public:
-        size_t getSize() { return cartesClan.size() + cartesTactique.size(); }
-        size_t getSizeClan() { return cartesClan.size(); }
-        size_t getSizeTactique() { return cartesTactique.size(); }
+        void printCartes();
+        TypeCarte idTypeCarte(const Carte* carte); //retourne CLAN ou TACTIQUE
+        void addCarte(const Carte* carte);
+        void removeCarte(Carte* carte);
+        void removeCarte(int index); // enlever plus tard
+        int getNbClan() const { return nbCartesEnMain[CLAN]; }
+        int getNbTactique() const { return nbCartesEnMain[TACTIQUE]; }
+        // a changer plus tard, est-ce qu'on utilise plutot un enum?
+        int getNbCartes() const { return cartesEnMain.size(); }
+        const Carte* getCarte(int index); // const ou pas?
 
+        int choisirIndiceCarte();
+        int choisirIndiceBorne();
+
+        void jouer(Partie& partie);
         int getNumJoueur() const { return numJoueur; }
         int getScore() const { return score; }
         void augScore() { score += 1; }
         int getNbCartesTactiqueJouees() const { return nbCartesTactiqueJouees; }
         void augNbCartesTactiqueJouees() { nbCartesTactiqueJouees += 1; }
 
-        void addCarte(const CarteClan& carte) {cartesClan.push_back(&carte);}
-        void addCarte(const CarteTactique& carte) {cartesTactique.push_back(&carte);}
-
-        const CarteClan* getCarteClan(int index) const { return cartesClan[index]; }
-        const CarteTactique* getCarteTactique(int index) const { return cartesTactique[index]; }
-        const Carte* getCarte(int index);
-
-        void removeCarte(int index) { cartesClan.erase(cartesClan.begin() + index); }
-        void removeCarteTactique(int index) { cartesTactique.erase(cartesTactique.begin() + index); }
-        void printCartes();
+        
+        
 
         Joueur(int name) : numJoueur(name), score(0) {} //prend "1" ou "2" comme joueur 1 ou joueur 2 en argument.
         Joueur() : score(0) {}

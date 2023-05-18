@@ -4,6 +4,6 @@
 namespace SchottenTotten {
 	class PartieExperts : public PartieTactique {
 	public:
-		void jouer() override;
+		void lancer() override;
 	};
 }

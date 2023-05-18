@@ -2,7 +2,7 @@
 #include <iomanip>
 #include "PartieExperts.h"
 namespace SchottenTotten {
-	void PartieExperts::jouer() {
+	void PartieExperts::lancer() {
 		std::cout << "Vous avez choisi la variante Experts. Vous ne pouvez revendiquer une Borne qu'au debut de votre tour.\n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
@@ -11,11 +11,11 @@ namespace SchottenTotten {
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
-		while (piocheClan.getSize() > 0 || !allBorneComplete()) {
+		while (piocheClan.getNbCartes() > 0 || !allBorneComplete()) {
 			clear_screen();
 			printInfoPioche();
 			indiceCurrentBorne = frontiere.choisirBorne();
-			indiceCarte = choisirIndiceCarte();
+			indiceCarte = joueurActuel.choisirIndiceCarte();
 			// on met quandBorneRemplie() avant playCarte()
 			if (frontiere.getBorne(indiceCurrentBorne).isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());

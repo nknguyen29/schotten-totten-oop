@@ -5,7 +5,7 @@
 namespace SchottenTotten {
 	bool Borne::isComplete() const {
 		//vrifier si cette borne est revendique
-		return combinaison_j1.getSize() == nbMaxiCartes && combinaison_j2.getSize() == nbMaxiCartes;
+		return combinaison_j1.getNbCartes() == nbMaxiCartes && combinaison_j2.getNbCartes() == nbMaxiCartes;
 	}
 	void Borne::printBorne() const {
 		std::cout << "\n------------------INFO BORNE---------------------" << std::endl;
@@ -72,15 +72,15 @@ namespace SchottenTotten {
 		if (indexJoueur == 1) combinaison_j1.removeCarte(indexCarte);
 		else if (indexJoueur == 2) combinaison_j2.removeCarte(indexCarte);
 	}
-	void Borne::addCarteClan(int indexJoueur, const CarteClan& carte) {
+	void Borne::addCarteClan(int indexJoueur, const CarteClan* carte) {
 		//check if reference is needed
-		if (indexJoueur == 1) combinaison_j1.addCarte(carte);
-		else if (indexJoueur == 2) combinaison_j2.addCarte(carte);
+		if (indexJoueur == 1) combinaison_j1.addCarte(*carte);
+		else if (indexJoueur == 2) combinaison_j2.addCarte(*carte);
 	}
-	void Borne::addCarteTactique(int indexJoueur, const CarteTactique& carte) {
+	void Borne::addCarteTactique(int indexJoueur, const CarteTactique* carte) {
 		//check if reference is needed
-		if (indexJoueur == 1) cartesTactique_j1.push_back(&carte);
-		else if (indexJoueur == 2) cartesTactique_j2.push_back(&carte);
+		if (indexJoueur == 1) cartesTactique_j1.push_back(carte);
+		else if (indexJoueur == 2) cartesTactique_j2.push_back(carte);
 	}
 
 	int Borne::choisirCouleur() {
@@ -102,15 +102,15 @@ namespace SchottenTotten {
 		int puiss{ choisirPuissance() };
 		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
-		CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		addCarteClan(numJoueur, *carte); 
+		const CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
+		addCarteClan(numJoueur, carte); // checkpoint3
 	}
 	void Borne::actionEspion(int numJoueur) {
 		int puiss{ 7 };
 		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
 		CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		addCarteClan(numJoueur, *carte);
+		addCarteClan(numJoueur, carte); // checkpoint4
 	}
 	void Borne::actionPorteBouclier(int numJoueur) {
 		int puiss{ 0 };
@@ -121,12 +121,12 @@ namespace SchottenTotten {
 		int color{ choisirCouleur() };
 		puiss--; //car enum. Faut enlever si on fait plus enum.
 		CarteClan* carte = CarteFactory::creerCarte(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		addCarteClan(numJoueur, *carte);
+		addCarteClan(numJoueur, carte); // checkpoint5
 	}
 
 	void Borne::gererCarteTactique(const CarteTactique& carte, int numJoueur) {
-		int nomTactique{ carte.getNomTactique() };
-		switch (nomTactique) {
+		int typeTactique{ carte.getTypeCarteTactique() };
+		switch (typeTactique) {
 		case JOKER1: 
 			std::cout << "Joker 1: carte Clan dont vous choisissez la couleur et la valeur\n";
 			actionJoker(numJoueur);
@@ -154,8 +154,8 @@ namespace SchottenTotten {
 			break;
 		}
 
-		if (nomTactique == COLINMAILLLARD || nomTactique == COMBATDEBOUE) { // les cartes Modes de combat
-			addCarteTactique(numJoueur, carte);
+		if (typeTactique == COLINMAILLLARD || typeTactique == COMBATDEBOUE) { // les cartes Modes de combat
+			addCarteTactique(numJoueur, &carte); // checkpoint
 		}
 			
 	}

@@ -16,21 +16,23 @@ int main()
     std::cout << "Votre choix: ";
     int choixVariante{ 0 };
     std::cin >> choixVariante;
-    // Design pattern Strategy
+    // Design pattern Template Method
     switch (choixVariante) {
     case 1:
         partie = new Partie();
-        partie->jouer();
+        partie->lancer();
         break;
     case 2:
         partie = new PartieTactique();
-        partie->jouer();
+        partie->lancer();
         break;
     case 3:
         partie = new PartieExperts();
-        partie->jouer();
+        partie->lancer();
         break;
     }
            
     return 0;
+
+
 }

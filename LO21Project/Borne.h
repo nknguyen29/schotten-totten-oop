@@ -1,6 +1,7 @@
 #pragma once
 #include "Combinaison.h"
-#include "CarteTactique.h"
+#include "Carte.h"
+//factory?
 
 namespace SchottenTotten {
 	class Borne {
@@ -21,13 +22,13 @@ namespace SchottenTotten {
 		void setNumGagnant(int num) { numGagnant = num; } // "1" ou "2" pour joueur 1 ou 2.
 		int getNumGagnant() const { return numGagnant; }
 		int getNbMaxiCartes() const { return nbMaxiCartes; }
-		size_t getSizeCombi1() const { return combinaison_j1.getSize(); }
-		size_t getSizeCombi2() const { return combinaison_j2.getSize(); }
+		size_t getNbCartesCombi1() const { return combinaison_j1.getNbCartes(); }
+		size_t getNbCartesCombi2() const { return combinaison_j2.getNbCartes(); }
 
 		const CarteClan& getCarte(int indexJoueur, int indexCarte);
 		void removeCarte(int indexJoueur, int indexCarte);
-		void addCarteClan(int indexJoueur, const CarteClan& carte);
-		void addCarteTactique(int indexJoueur, const CarteTactique& carte);
+		void addCarteClan(int indexJoueur, const CarteClan* carte);
+		void addCarteTactique(int indexJoueur, const CarteTactique* carte);
 
 		int quiGagne();
 		int choisirCouleur(); // interface de choisir une couleur parmi vert, bleu...

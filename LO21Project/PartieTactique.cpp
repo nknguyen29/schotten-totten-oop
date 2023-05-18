@@ -4,23 +4,16 @@
 
 namespace SchottenTotten {
 	void PartieTactique::retourCarte_a_Pioche(int indiceCarte) {
-		// algo naif : Les cartes tactiques sont tjrs en bas des cartes Clans
-		// du coup si l'utilisateur veut acceder a un element qui a un indice > que cartes.size() (taille de cartes clan)
-		// ça veut dire qu'il veut utiliser des cartes tactiques.
-		if (indiceCarte >= joueurActuel.getSizeClan() && indiceCarte <= joueurActuel.getSize()) {
-			//carte Tactique
-			const CarteTactique& carte = *joueurActuel.getCarteTactique(indiceCarte - joueurActuel.getSizeClan());
+		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
+		if (carte != nullptr) {
 			piocheTactique.addToPioche(carte);
-			joueurActuel.removeCarteTactique(indiceCarte - joueurActuel.getSizeClan());
-			return;
 		}
 		// sinon carte Clan
-		else if (indiceCarte < joueurActuel.getSizeClan()) {
-			const CarteClan& carte = *joueurActuel.getCarteClan(indiceCarte);
-			piocheClan.addToPioche(carte);
-			joueurActuel.removeCarte(indiceCarte);
+		else {
+			const CarteClan* carteC = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
+			piocheClan.addToPioche(carteC);
 		}
-		else std::cout << "Erreur: acceder a un element out of range?" << std::endl;
+		joueurActuel.removeCarte(indiceCarte);
 		return;
 
 	}
@@ -44,7 +37,7 @@ namespace SchottenTotten {
 			}
 
 			for (int i = 0; i < 2; i++) {
-				int indice = choisirIndiceCarte();
+				int indice = joueurActuel.choisirIndiceCarte();
 				retourCarte_a_Pioche(indice);
 			}
 			break;
@@ -55,7 +48,7 @@ namespace SchottenTotten {
 			joueurActuel.addCarte(piocheTactique.piocher());
 
 			for (int i = 0; i < 2; i++) {
-				int indice = choisirIndiceCarte();
+				int indice = joueurActuel.choisirIndiceCarte();
 				retourCarte_a_Pioche(indice);
 			}
 			break;
@@ -66,7 +59,7 @@ namespace SchottenTotten {
 			}
 
 			for (int i = 0; i < 2; i++) {
-				int indice = choisirIndiceCarte();
+				int indice = joueurActuel.choisirIndiceCarte();
 				retourCarte_a_Pioche(indice);
 			}
 			break;
@@ -76,7 +69,7 @@ namespace SchottenTotten {
 			}
 
 			for (int i = 0; i < 2; i++) {
-				int indice = choisirIndiceCarte();
+				int indice = joueurActuel.choisirIndiceCarte();
 				retourCarte_a_Pioche(indice);
 			}
 			break;
@@ -101,7 +94,7 @@ namespace SchottenTotten {
 		std::cin >> choix;
 		if (choix == 1) {
 			int indiceBorne2{ frontiere.choisirBorne() };
-			frontiere.getBorne(indiceBorne2).addCarteClan(indiceJoueur, carte);
+			frontiere.getBorne(indiceBorne2).addCarteClan(indiceJoueur, &carte); //checkpoint
 		}
 		frontiere.removeCarte(indiceJoueur, indiceBorne, indiceCarte);
 	}
@@ -131,7 +124,7 @@ namespace SchottenTotten {
 		std::cout << "Vous avez pris la carte " << carte.getPuissance() << " " << carte.getCouleur() << std::endl;
 		std::cout << "Maintenant vous pouvez lutiliser. Veuillez choisir une borne pour la placer\n";
 		int indiceBorne2{ frontiere.choisirBorne() };
-		frontiere.getBorne(indiceBorne2).addCarteClan(indiceJoueur, carte);
+		frontiere.getBorne(indiceBorne2).addCarteClan(indiceJoueur, &carte); //checkpoint
 		frontiere.removeCarte(indiceAdverse, indiceBorne, indiceCarte);
 	}
 	void PartieTactique::playCarte(Borne& borne, int indiceCarte) {
@@ -142,29 +135,27 @@ namespace SchottenTotten {
 			suspendre();
 			return;
 		}
-		if ((joueurActuel.getNumJoueur() == 1 && borne.getSizeCombi1() == borne.getNbMaxiCartes()) \
-			|| (joueurActuel.getNumJoueur() == 2 && borne.getSizeCombi2() == borne.getNbMaxiCartes())) {
+		if ((joueurActuel.getNumJoueur() == 1 && borne.getNbCartesCombi1() == borne.getNbMaxiCartes()) \
+			|| (joueurActuel.getNumJoueur() == 2 && borne.getNbCartesCombi2() == borne.getNbMaxiCartes())) {
 			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
 			suspendre();
 			return;
 		}
-
-		// algo naif : Les cartes tactiques sont tjrs en bas des cartes Clans
-		// du coup si l'utilisateur veut acceder a un element qui a un indice > que cartes.size() (taille de cartes clan)
-		// ça veut dire qu'il veut utiliser des cartes tactiques.
-		if (indiceCarte >= joueurActuel.getSizeClan() && indiceCarte <= joueurActuel.getSize()) {
-			playCarteTactique(borne, indiceCarte - joueurActuel.getSizeClan());
+		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
+		if (carte != nullptr) {
+			playCarteTactique(borne, indiceCarte);
 			return;
 		}
-
-		const CarteClan& carte = *joueurActuel.getCarteClan(indiceCarte);
-		borne.addCarteClan(joueurActuel.getNumJoueur(), carte);
-		joueurActuel.removeCarte(indiceCarte);
+		else {
+			const CarteClan* carteC = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
+			borne.addCarteClan(joueurActuel.getNumJoueur(), carteC);
+			joueurActuel.removeCarte(indiceCarte);
+		}
 	}
 	void PartieTactique::playCarteTactique(Borne& borne, int indiceCarte) {
 		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~CARTE TACTIQUE~~~~~~~~~~~~~~~~~~~~\n";
-		const CarteTactique& carte = *joueurActuel.getCarteTactique(indiceCarte);
+		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
 		if (joueurActuel.getNbCartesTactiqueJouees() > joueurAdverse.getNbCartesTactiqueJouees()) {
 			std::cout << "\nVOUS JOUEZ TROP DE CARTES TACTIQUE! \n";
 			std::cout << "Vous ne pouvez jouer au maximum qu’une seule carte Tactique de plus que votre adversaire.\n";
@@ -172,10 +163,10 @@ namespace SchottenTotten {
 			suspendre();
 			return;
 		}
-		int numTactique = carte.getNomTactique();
+		int numTactique = carte->getTypeCarteTactique();
 		if (JOKER1 <= numTactique && numTactique <= COMBATDEBOUE)
 			// si c'est des cartes Tactique Troupes et Modes de Combat, on les gere dans Borne
-			borne.gererCarteTactique(carte, joueurActuel.getNumJoueur());
+			borne.gererCarteTactique(*carte, joueurActuel.getNumJoueur()); //checkpoint
 		else {
 			//sinon on les gere ici
 			switch (numTactique) {
@@ -194,13 +185,13 @@ namespace SchottenTotten {
 			}
 		}
 		joueurActuel.augNbCartesTactiqueJouees();
-		joueurActuel.removeCarteTactique(indiceCarte);
+		joueurActuel.removeCarte(indiceCarte);
 		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n";
 		return;
 	}
 	void PartieTactique::askCarteTactique() {
 		// Demander si user veut tirer une carte de la pioche Tactique
-		if (piocheTactique.getSize() <= 0) {
+		if (piocheTactique.getNbCartes() <= 0) {
 			std::cout << "Il ne reste plus de cartes Tactique dans la pioche\n";
 			return;
 		}
@@ -218,7 +209,7 @@ namespace SchottenTotten {
 			}
 		}
 	}
-	void PartieTactique::jouer() {
+	void PartieTactique::lancer() {
 		std::cout << "Vous avez choisi la variante Tactique. nombreDeCartesChaqueJoueur maintenant = 7 \n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
@@ -229,11 +220,11 @@ namespace SchottenTotten {
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
-		while (piocheClan.getSize() > 0 || !allBorneComplete()) {
+		while (piocheClan.getNbCartes() > 0 || !allBorneComplete()) {
 			clear_screen();
 			printInfoPioche();
 			indiceCurrentBorne = frontiere.choisirBorne();
-			indiceCarte = choisirIndiceCarte();
+			indiceCarte = joueurActuel.choisirIndiceCarte();
 			playCarte(frontiere.getBorne(indiceCurrentBorne), indiceCarte);
 			if (frontiere.getBorne(indiceCurrentBorne).isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
@@ -251,8 +242,8 @@ namespace SchottenTotten {
 		//
 		//printAll();
 		//
-		std::cout << "Pioche de Cartes Clan : " << piocheClan.getSize() << " cartes restantes.\n";
-		std::cout << "Pioche de Cartes Tactique : " << piocheTactique.getSize() << " cartes restantes.\n";
+		std::cout << "Pioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
+		std::cout << "Pioche de Cartes Tactique : " << piocheTactique.getNbCartes() << " cartes restantes.\n";
 		std::cout << "Nombre de Cartes Tactique que vous avez jouees: " << joueurActuel.getNbCartesTactiqueJouees() << std::endl;
 		std::cout << "Attention: Nombre de Cartes Tactique jouees par votre adversaire: " << joueurAdverse.getNbCartesTactiqueJouees() << std::endl;
 		std::cout << "C'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;

@@ -1,7 +1,7 @@
 #pragma once
-#include "CarteClan.h"
+#include "Carte.h"
 #include <vector>
-
+//factory?
 namespace SchottenTotten {
 	enum TypeCombinaison {
 		SOMME, SUITE, COULEUR, BRELAN, SUITECOULEUR
@@ -23,7 +23,7 @@ namespace SchottenTotten {
 		const CarteClan& getCarte(int indexCarte);
 		void removeCarte(int indexCarte) { cartes.erase(cartes.begin() + indexCarte); }
 
-		size_t getSize() const { return cartes.size(); }
+		size_t getNbCartes() const { return cartes.size(); }
 		void print() const;
 	};
 }
