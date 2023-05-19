@@ -1,6 +1,5 @@
 #pragma once
-#include <iostream>
-#include <iomanip>
+#include "outils.h"
 
 // Pour l'instant cette classe represente la classe CarteClan.
 namespace SchottenTotten {

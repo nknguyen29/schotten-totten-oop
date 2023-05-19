@@ -24,20 +24,19 @@ namespace SchottenTotten {
 		size_t getNbCartesCombi1() const { return combinaison_j1.getNbCartes(); }
 		size_t getNbCartesCombi2() const { return combinaison_j2.getNbCartes(); }
 
+		int nbCartesAJouerJ1() const { return nbMaxiCartes - combinaison_j1.getNbCartes(); }
+		int nbCartesAJouerJ2() const { return nbMaxiCartes - combinaison_j2.getNbCartes(); }
 		const CarteClan* getCarte(int indexJoueur, int indexCarte);
 		void removeCarte(int indexJoueur, int indexCarte);
 		void addCarteClan(int indexJoueur, const CarteClan* carte);
 		void addCarteTactique(int indexJoueur, const CarteTactique* carte);
 		bool statusColinMaillard() const { return ColinMaillard; }
+		void activerColinMaillard() { ColinMaillard = true; }
+		void desactiverColinMaillard() { ColinMaillard = false; }
+		void activerCombatDeBoue() { nbMaxiCartes = 4; }
+		void desactiverCombatDeBoue() { nbMaxiCartes = 3; }
 
 		int quiGagne();
-		int choisirCouleur(); // interface de choisir une couleur parmi vert, bleu...
-		int choisirPuissance(); 
-		void actionJoker(int numJoueur);
-		void actionEspion(int numJoueur);
-		void actionPorteBouclier(int numJoueur);
-
-		void gererCarteTactique(const CarteTactique& carte, int numJoueur);
 
 	};
 

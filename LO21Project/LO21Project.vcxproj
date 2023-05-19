@@ -146,6 +146,7 @@
     <ClInclude Include="CarteFactory.h" />
     <ClInclude Include="Combinaison.h" />
     <ClInclude Include="Joueur.h" />
+    <ClInclude Include="outils.h" />
     <ClInclude Include="Partie.h" />
     <ClInclude Include="PartieExperts.h" />
     <ClInclude Include="PartieTactique.h" />
@@ -153,6 +154,7 @@
     <ClInclude Include="PiocheClan.h" />
     <ClInclude Include="PiocheTactique.h" />
     <ClInclude Include="Frontiere.h" />
+    <ClInclude Include="StrategieJoueur.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

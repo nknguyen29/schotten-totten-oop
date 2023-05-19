@@ -27,7 +27,7 @@ namespace SchottenTotten {
 		if (&carte == nullptr) return strm << "[     ]";
 		switch (carte.couleur) {
 		case VERT:
-			strm << "\033[48;5;28m\033[38;5;16m"; // couleur de fond et de police
+			strm << "\033[48;5;28m\033[38;5;231m"; // couleur de fond et de police
 			strm << std::left << std::setw(LONGUEUR_AFFICHAGE) << carte.puissance;
 			strm << "\033[0m   "; // reinitialiser la couleur
 			break;
@@ -57,7 +57,7 @@ namespace SchottenTotten {
 	std::ostream& operator<< (std::ostream& strm, const CarteTactique& carte) {
 		if (&carte == nullptr) strm << "[     ]";
 		else {
-			strm << "\033[48;5;202m\033[38;5;16m";
+			strm << "\033[48;5;202m\033[38;5;231m";
 			strm << std::left << std::setw(LONGUEUR_AFFICHAGE) << carte.typeTactique << "\033[0m   ";
 		}
 		return strm;

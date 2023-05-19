@@ -86,5 +86,11 @@
     <ClInclude Include="CarteFactory.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="outils.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="StrategieJoueur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
 </Project>

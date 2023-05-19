@@ -11,16 +11,17 @@ namespace SchottenTotten {
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
-		while (piocheClan.getNbCartes() > 0 || !allBorneComplete()) {
+		while (!frontiere.troisBornesAdjacentes() && !frontiere.cinqBornesDispersees()) {
 			clear_screen();
 			printInfoPioche();
-			indiceCurrentBorne = frontiere.choisirBorne();
+			joueurActuel.printCartes();
+			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
-			// on met quandBorneRemplie() avant playCarte()
+			// on met quandBorneRemplie() avant gererCarte()
 			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
 			}
-			playCarte(frontiere.getBorne(indiceCurrentBorne), indiceCarte);
+			gererCarte(indiceCurrentBorne, indiceCarte);
 			// on a deplace quandBorneRemplie()
 			askCarteTactique();
 			dealCartesClan();

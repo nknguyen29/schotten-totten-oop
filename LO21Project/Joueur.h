@@ -1,11 +1,11 @@
 #pragma once
-#include <string>
-#include <vector>
+#include "outils.h"
 #include "Combinaison.h"
 #include "Carte.h"
+#include "StrategieJoueur.h"
 //factory?
 namespace SchottenTotten {
-    class Partie;
+    class Partie; // forward declaration
     class Frontiere;
     class Joueur {
         int numJoueur{ 0 }; //joueur "1" ou joueur "2"
@@ -13,6 +13,7 @@ namespace SchottenTotten {
         int nbCartesEnMain[2] = { 0, 0 };
             // Sauvegarde le nombre de carte Clan & Tactique.
         int nbCartesTactiqueJouees{ 0 };
+        StrategieJoueur* strategieJoueur{new StrategieManuelle};
         int score{ 0 };
     public:
         void printCartes();
@@ -25,18 +26,26 @@ namespace SchottenTotten {
         int getNbCartes() const { return cartesEnMain.size(); }
         const Carte* getCarte(int index); // const ou pas?
 
-        int choisirIndiceCarte();
-        int choisirIndiceBorne();
 
-        void jouer(Partie& partie);
+        // Design Pattern Strategy
+        int choisirIndiceCarte() {return strategieJoueur->choisirIndiceCarte(getNbCartes());}
+        int choisirIndiceBorne() { return strategieJoueur->choisirIndiceBorne();}
+        int choisirPuissance() { return strategieJoueur->choisirPuissance(); }
+        int choisirCouleur() { return strategieJoueur->choisirCouleur(); }
+        int choisirSiTirerCarteTactique() { return strategieJoueur->choisirSiTirerCarteTactique(); }
+        int choisir(int debut, int fin, const std::string& message) 
+            { return strategieJoueur->choisir(debut, fin, message); }
+
+        void setStrategieJoueur(StrategieJoueur* strat) {
+            strategieJoueur = strat;
+        }
+
         int getNumJoueur() const { return numJoueur; }
         int getScore() const { return score; }
         void augScore() { score += 1; }
         int getNbCartesTactiqueJouees() const { return nbCartesTactiqueJouees; }
         void augNbCartesTactiqueJouees() { nbCartesTactiqueJouees += 1; }
 
-        
-        
 
         Joueur(int name) : numJoueur(name), score(0) {} //prend "1" ou "2" comme joueur 1 ou joueur 2 en argument.
         Joueur() : score(0) {}

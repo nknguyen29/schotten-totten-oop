@@ -33,40 +33,22 @@ namespace SchottenTotten {
 		return;
 
 	}
-	int Partie::choisirCarteDepuisBorne(int indiceBorne) {
-		int indiceCarte{ 0 };
-		frontiere.getBorne(indiceBorne)->printBorne();
-		do {
-			std::cout << "Choisissez une carte:  ";
-			std::cin >> indiceCarte;
-			indiceCarte--; //car c'est un enum qui commence par 0 et pas par 1.
-		} while (indiceCarte < 0 || indiceCarte >= frontiere.getBorne(indiceBorne)->getNbMaxiCartes()+2); //changer plus tard
-		return indiceCarte;
-	}
-	void Partie::playCarte(Borne* borne, int indiceCarte) {
+	void Partie::gererCarte(int indiceCurrentBorne, int indiceCarte) {
 		//D'abord on voit si un joueur peut jouer sur cette borne
-		if (borne->isComplete() == true) {
+		if (frontiere.givenBorneComplete(indiceCurrentBorne) == true) {
 			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
-			suspendre();
 			return;
 		}
-		if (   (joueurActuel.getNumJoueur() == 1 && borne->getNbCartesCombi1() == borne->getNbMaxiCartes()) \
-			|| (joueurActuel.getNumJoueur() == 2 && borne->getNbCartesCombi2() == borne->getNbMaxiCartes()) ) {
+		if ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0 ) \
+			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0 )) {
 			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
 			//  changer plus tard.
-			suspendre();
 			return;
 		}
 		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
-		borne->addCarteClan(joueurActuel.getNumJoueur(), carte); //checkpoint2
+		frontiere.addCarteClan(indiceCurrentBorne, joueurActuel.getNumJoueur(), carte); //checkpoint2
 		joueurActuel.removeCarte(indiceCarte);
-	}
-	bool Partie::allBorneComplete() {
-		for (int i = 0; i < 9; i++) {
-			if (!frontiere.getBorne(i)->isComplete()) return false;
-		}
-		return true;
 	}
 	void Partie::lancer() {
 		std::cout << "Vous avez choisi la variante par defaut\n";
@@ -76,12 +58,13 @@ namespace SchottenTotten {
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
 
-		while (piocheClan.getNbCartes() > 0 || !allBorneComplete()) {
+		while (!frontiere.troisBornesAdjacentes() && !frontiere.cinqBornesDispersees() && piocheClan.getNbCartes()>0) {
 			clear_screen();
 			printInfoPioche();
+			joueurActuel.printCartes();
 			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
-			playCarte(frontiere.getBorne(indiceCurrentBorne), indiceCarte);
+			gererCarte(indiceCurrentBorne, indiceCarte);
 			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur() );
 			}
@@ -100,15 +83,17 @@ namespace SchottenTotten {
 			gagnantBorne->augScore();
 			frontiere.getBorne(indiceCurrentBorne)->setNumGagnant(gagnantBorne->getNumJoueur());
 			frontiere.getBorne(indiceCurrentBorne)->printBorne();
-			std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
+			std::cout << "\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
 			std::cout << "Joueur " << frontiere.getBorne(indiceCurrentBorne)->getNumGagnant() << " a gagne cette borne!" << std::endl;
 			std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
+			//
 			suspendre();
+			//
 		}
 	}
 	
 	void Partie::printWinner() {
-		std::cout << "----------------------------------------" << std::endl;
+		std::cout << "\n----------------------------------------" << std::endl;
 		std::cout << "Final Scores: " << std::endl;
 		std::cout << "Joueur " << joueurActuel.getNumJoueur() << ": " << joueurActuel.getScore() << std::endl;
 		std::cout << "Joueur " << joueurAdverse.getNumJoueur() << ": " << joueurAdverse.getScore() << std::endl;
@@ -136,6 +121,7 @@ namespace SchottenTotten {
 		char separator = ' ';
 		std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
 	}
+
 	void Partie::printAll() {
 		char separator = ' ';
 		int largeur = 10;
@@ -159,6 +145,7 @@ namespace SchottenTotten {
 				std::cout << std::endl;
 			}
 
+		
 		// print "=======" pour separer les 2 joueurs
 		for (int i = 1; i <= 10; i++) { printLine("=======", largeur); }
 		std::cout << std::endl;
