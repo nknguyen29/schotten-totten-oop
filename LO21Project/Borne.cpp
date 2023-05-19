@@ -3,13 +3,15 @@
 #include "CarteFactory.h"
 
 namespace SchottenTotten {
-	bool Borne::isComplete() const {
+	bool Borne::isComplete() {
 		//vrifier si cette borne est revendique
-		return combinaison_j1.getNbCartes() == nbMaxiCartes && combinaison_j2.getNbCartes() == nbMaxiCartes;
+		if (combinaison_j1.getNbCartes() == nbMaxiCartes && combinaison_j2.getNbCartes() == nbMaxiCartes)
+			estRevendiquee = true;
+		return estRevendiquee;
 	}
 	void Borne::printBorne() const {
 		std::cout << "\n------------------INFO BORNE---------------------" << std::endl;
-		if (isComplete()) {
+		if (combinaison_j1.getNbCartes() == nbMaxiCartes && combinaison_j2.getNbCartes() == nbMaxiCartes) {
 			std::cout << "ATTENTION: BORNE REVENDIQUEE\nMODE CONSULTATION UNIQUEMENT";
 			std::cout << "\nLE GAGNANT DE CETTE BORNE EST JOUEUR " << getNumGagnant() << "\n";
 		}

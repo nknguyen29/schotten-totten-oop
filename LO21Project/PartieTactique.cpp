@@ -156,16 +156,14 @@ namespace SchottenTotten {
 	}
 	void PartieTactique::gererCarte(int indiceCurrentBorne, int indiceCarte) {
 		//D'abord on voit si un joueur peut jouer sur cette borne
-		if (frontiere.givenBorneComplete(indiceCurrentBorne) == true) {
-			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
-			//  changer plus tard.
-			return;
+		while (frontiere.givenBorneComplete(indiceCurrentBorne) == true) {
+			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
+			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 		}
-		if ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0) \
+		while ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0) \
 			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0)) {
-			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
-			//  changer plus tard.
-			return;
+			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
+			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 		}
 		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
 		if (carte != nullptr) {
@@ -184,7 +182,11 @@ namespace SchottenTotten {
 		if (joueurActuel.getNbCartesTactiqueJouees() > joueurAdverse.getNbCartesTactiqueJouees()) {
 			std::cout << "\nVOUS JOUEZ TROP DE CARTES TACTIQUE! \n";
 			std::cout << "Vous ne pouvez jouer au maximum qu’une seule carte Tactique de plus que votre adversaire.\n";
-			std::cout << "VOUS PERDEZ VOTRE TOUR\n"; // changer plus tard
+			std::cout << "CHOISISSEZ UNE AUTRE CARTE\n"; 
+			int indiceCarte = joueurActuel.choisirIndiceCarte();
+			int indiceBorne = joueurActuel.choisirIndiceBorne();
+			gererCarte(indiceBorne, indiceCarte);
+			// a suivre si comportement anormal
 			return;
 		}
 		int numTactique = carte->getTypeCarteTactique();
@@ -263,7 +265,7 @@ namespace SchottenTotten {
 			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
 			gererCarte(indiceCurrentBorne, indiceCarte);
-			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
+			if (frontiere.givenBorneComplete(indiceCurrentBorne)) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
 			}
 			askCarteTactique();
@@ -320,7 +322,13 @@ namespace SchottenTotten {
 		printLine("=======", largeur);
 		for (int i = 0; i < 9; i++) { 
 			if (frontiere.getBorne(i)->statusColinMaillard()) printLine("\033[48;5;202m\033[38;5;231m=COLIN=\033[0m   ", largeur);
-			//print un petit "COLIN"
+			//print un petit "=COLIN="
+			if (frontiere.givenBorneComplete(i)) {
+				if (frontiere.getNumGagnant(i) == 1)
+					printLine("\033[48;5;14m\033[38;5;16mJOUER1 \033[0m   ", largeur);
+				else if (frontiere.getNumGagnant(i) == 2)
+					printLine("\033[48;5;14m\033[38;5;16mJOUER2 \033[0m   ", largeur);
+			}
 			else printLine("=======", largeur); 
 		}
 		std::cout << std::endl;

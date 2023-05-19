@@ -35,16 +35,14 @@ namespace SchottenTotten {
 	}
 	void Partie::gererCarte(int indiceCurrentBorne, int indiceCarte) {
 		//D'abord on voit si un joueur peut jouer sur cette borne
-		if (frontiere.givenBorneComplete(indiceCurrentBorne) == true) {
-			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
-			//  changer plus tard.
-			return;
+		while (frontiere.givenBorneComplete(indiceCurrentBorne) == true) {
+			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
+			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 		}
-		if ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0 ) \
-			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0 )) {
-			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! VOUS PERDEZ VOTRE TOUR !!!\n" << std::endl;
-			//  changer plus tard.
-			return;
+		while ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0) \
+			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0)) {
+			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
+			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 		}
 		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
 		frontiere.addCarteClan(indiceCurrentBorne, joueurActuel.getNumJoueur(), carte); //checkpoint2
@@ -65,7 +63,7 @@ namespace SchottenTotten {
 			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
 			gererCarte(indiceCurrentBorne, indiceCarte);
-			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
+			if (frontiere.givenBorneComplete(indiceCurrentBorne)) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur() );
 			}
 			dealCartesClan();
@@ -145,9 +143,17 @@ namespace SchottenTotten {
 				std::cout << std::endl;
 			}
 
-		
+		printLine("=======", largeur);
 		// print "=======" pour separer les 2 joueurs
-		for (int i = 1; i <= 10; i++) { printLine("=======", largeur); }
+		for (int i = 0; i < 9; i++) { 
+			if (frontiere.givenBorneComplete(i)) {
+				if(frontiere.getNumGagnant(i)==1)
+					printLine("\033[48;5;14m\033[38;5;16mJOUER1 \033[0m   ", largeur);
+				else if (frontiere.getNumGagnant(i)==2) 
+					printLine("\033[48;5;14m\033[38;5;16mJOUER2 \033[0m   ", largeur);
+			}
+			else printLine("=======", largeur); 
+		}
 		std::cout << std::endl;
 
 		// Print chaque ligne de joueur 2

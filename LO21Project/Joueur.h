@@ -3,7 +3,6 @@
 #include "Combinaison.h"
 #include "Carte.h"
 #include "StrategieJoueur.h"
-//factory?
 namespace SchottenTotten {
     class Partie; // forward declaration
     class Frontiere;

@@ -6,7 +6,8 @@ namespace SchottenTotten {
         std::vector<Borne> bornes;
     public:
         Borne* getBorne(int i) { return &bornes[i]; } 
-        bool givenBorneComplete(int indiceBorne) const { return bornes[indiceBorne].isComplete(); }
+        bool givenBorneComplete(int indiceBorne)  { return bornes[indiceBorne].isComplete(); }
+        int getNumGagnant(int indiceBorne) { return bornes[indiceBorne].getNumGagnant(); }
         int nbCartesAJouerJ1(int indiceBorne) const { return bornes[indiceBorne].nbCartesAJouerJ1(); }
         int nbCartesAJouerJ2(int indiceBorne) const { return bornes[indiceBorne].nbCartesAJouerJ2(); }
         void addCarteClan(int indiceBorne, int numJoueur, const CarteClan* carte) { bornes[indiceBorne].addCarteClan(numJoueur, carte); }

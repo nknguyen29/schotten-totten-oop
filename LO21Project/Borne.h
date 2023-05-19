@@ -10,12 +10,13 @@ namespace SchottenTotten {
 		std::vector<const CarteTactique*> cartesTactique_j1;
 		std::vector<const CarteTactique*> cartesTactique_j2;
 		int numGagnant{ 0 }; // "1" ou "2" pour joueur 1 ou 2.
-		int nbMaxiCartes{ 3 };// nombre de cartes quil faut poser sur
-						   //cette borne(3 par dfaut, ou 4 si Combat de Boue)
+		int nbMaxiCartes{ 3 };// nombre de cartes quil faut poser sur cette borne
+
+		bool estRevendiquee{ false };
 		bool ColinMaillard{ false }; //additionnez uniquement la valeur des cartes jouees sur cette borne,
 							//sans tenir compte des eventuelles combinaisons
 	public:
-		bool isComplete() const;
+		bool isComplete();
 		void printBorne() const;
 
 		void setNumGagnant(int num) { numGagnant = num; } // "1" ou "2" pour joueur 1 ou 2.
