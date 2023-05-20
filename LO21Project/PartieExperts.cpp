@@ -17,6 +17,7 @@ namespace SchottenTotten {
 				break;
 			}
 			clear_screen();
+			printAllBornes();
 			printInfoPioche();
 			joueurActuel.printCartes();
 			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
