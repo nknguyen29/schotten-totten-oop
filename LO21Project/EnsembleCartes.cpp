@@ -1,4 +1,4 @@
-#include "Combinaison.h"
+#include "EnsembleCartes.h"
 #include <iostream>
 
 namespace SchottenTotten {
@@ -7,7 +7,7 @@ namespace SchottenTotten {
 		return strm << nameCombi[combi];
 	}
 
-	int Combinaison::sommeSuite() const {
+	int EnsembleCartes::sommeSuite() const {
 		//Calculer la somme de puissance d'une suite de 3 ou 4 cartes 
 		int somme{ 0 };
 		for (int i = 0; i < cartes.size(); i++) {
@@ -16,7 +16,7 @@ namespace SchottenTotten {
 		return somme;
 	}
 
-	bool Combinaison::memeCouleur() const {
+	bool EnsembleCartes::memeCouleur() const {
 		//vrifier si 3 ou 4 cartes sont de mme couleur
 		if (cartes.empty()) return false;
 		for (int i = 0; i < cartes.size() - 1; i++) {
@@ -25,7 +25,7 @@ namespace SchottenTotten {
 		return true;
 	}
 
-	bool Combinaison::memePuissance() const {
+	bool EnsembleCartes::memePuissance() const {
 		//vrifier si 3 ou 4 cartes sont de mme puissance
 		if (cartes.empty()) return false;
 		for (int i = 0; i < cartes.size() - 1; i++) {
@@ -34,7 +34,7 @@ namespace SchottenTotten {
 		return true;
 	}
 
-	bool Combinaison::isSuite() const {
+	bool EnsembleCartes::isSuite() const {
 		//vrifier si 3 ou 4 cartes constituent une suite
 		if (cartes.empty()) return false;
 		for (int i = 0; i < cartes.size() - 1; i++) {
@@ -43,7 +43,7 @@ namespace SchottenTotten {
 		return true;
 	}
 
-	void Combinaison::print() const 
+	void EnsembleCartes::print() const 
 	{
 		for (int i = 0; i < cartes.size(); i++) {
 			std::cout << i + 1 << ". ";
@@ -51,16 +51,16 @@ namespace SchottenTotten {
 		}
 	}
 
-	void Combinaison::addCarte(const CarteClan& carte) {
+	void EnsembleCartes::addCarte(const CarteClan& carte) {
 		if (cartes.size() <= 4) cartes.push_back(&carte);
 		else perror("Erreur fatale: combinaison > 4.");
 	}
-	const CarteClan* Combinaison::getCarte(int indexCarte) {
+	const CarteClan* EnsembleCartes::getCarte(int indexCarte) {
 		if (indexCarte >= cartes.size()) return nullptr; // attention >=
 		else return cartes[indexCarte];
 	}
 
-	void Combinaison::trierCartes() {
+	void EnsembleCartes::trierCartes() {
 		//Trier 3 ou 4 cartes et retourner le type (brelan, suite...)
 		if (cartes.size() == 3) {
 			if (cartes[0]->getPuissance() > cartes[2]->getPuissance()) std::swap(cartes[0], cartes[2]);
@@ -77,7 +77,7 @@ namespace SchottenTotten {
 		else perror("Erreur fatale, nb cartes pas == 3 ou 4");
 	}
 
-	TypeCombinaison Combinaison::evaluer() {
+	TypeCombinaison EnsembleCartes::evaluer() {
 		//Trier 3 ou 4 cartes et retourner le type (brelan, suite...)
 		if (cartes.size() != 3 && cartes.size() != 4) perror("Erreur Fatale. Pas une borne?");
 

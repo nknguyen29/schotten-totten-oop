@@ -1,6 +1,6 @@
 #pragma once
 #include <vector>
-#include "CarteFactory.h"
+#include "Carte.h"
 #include "Pioche.h"
 
 namespace SchottenTotten {

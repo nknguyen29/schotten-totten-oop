@@ -1,6 +1,6 @@
 #pragma once
 #include "outils.h"
-#include "Combinaison.h"
+#include "EnsembleCartes.h"
 #include "Carte.h"
 #include "StrategieJoueur.h"
 namespace SchottenTotten {
@@ -25,6 +25,7 @@ namespace SchottenTotten {
         int getNbCartes() const { return cartesEnMain.size(); }
         const Carte* getCarte(int index); // const ou pas?
 
+        void getIndicesCartesClanEnMain(std::vector<int>& getVecteurCartesClan);
 
         // Design Pattern Strategy
         int choisirIndiceCarte() {return strategieJoueur->choisirIndiceCarte(getNbCartes());}
@@ -34,7 +35,7 @@ namespace SchottenTotten {
         int choisirSiTirerCarteTactique() { return strategieJoueur->choisirSiTirerCarteTactique(); }
         int choisir(int debut, int fin, const std::string& message) 
             { return strategieJoueur->choisir(debut, fin, message); }
-
+        int choisirConstrained(const std::vector<int>& options) { return strategieJoueur->choisirConstrained(options); }
         void setStrategieJoueur(StrategieJoueur* strat) {
             strategieJoueur = strat;
         }

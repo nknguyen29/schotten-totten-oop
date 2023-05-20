@@ -130,7 +130,8 @@
   <ItemGroup>
     <ClCompile Include="Borne.cpp" />
     <ClCompile Include="Carte.cpp" />
-    <ClCompile Include="Combinaison.cpp" />
+    <ClCompile Include="Defausse.cpp" />
+    <ClCompile Include="EnsembleCartes.cpp" />
     <ClCompile Include="Joueur.cpp" />
     <ClCompile Include="LO21Project.cpp" />
     <ClCompile Include="Partie.cpp" />
@@ -143,8 +144,8 @@
   <ItemGroup>
     <ClInclude Include="Borne.h" />
     <ClInclude Include="Carte.h" />
-    <ClInclude Include="CarteFactory.h" />
-    <ClInclude Include="Combinaison.h" />
+    <ClInclude Include="Defausse.h" />
+    <ClInclude Include="EnsembleCartes.h" />
     <ClInclude Include="Joueur.h" />
     <ClInclude Include="outils.h" />
     <ClInclude Include="Partie.h" />

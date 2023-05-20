@@ -11,7 +11,11 @@ namespace SchottenTotten {
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
-		while (!frontiere.troisBornesAdjacentes() && !frontiere.cinqBornesDispersees()) {
+		while (true) {
+			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees() || piocheClan.getNbCartes() <= 0) {
+				//condition sur piocheClan a enlever apres debuggage
+				break;
+			}
 			clear_screen();
 			printInfoPioche();
 			joueurActuel.printCartes();

@@ -8,7 +8,7 @@ namespace SchottenTotten {
 	};
 	std::ostream& operator<< (std::ostream& strm, TypeCombinaison combi);
 
-	class Combinaison { 
+	class EnsembleCartes { 
 		std::vector<const CarteClan*> cartes;
 		bool isComplete { false }; // TODO pour chaque méthode de cette classe, il faudrait d'abord faire la vérification s'il s'agit bien d'une combinaison complète
 	public:

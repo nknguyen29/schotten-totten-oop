@@ -5,24 +5,23 @@ namespace SchottenTotten {
     class StrategieJoueur {
     public:
         virtual ~StrategieJoueur() {}
-        virtual int choisirIndiceCarte(int indiceCarteMax) = 0;
+        virtual int choisirIndiceCarte(int nbCartesEnMain) = 0;
         virtual int choisirIndiceBorne() = 0;
         virtual int choisirPuissance() = 0; // pour troupes d'elites
         virtual int choisirCouleur() = 0; // pour Joker par ex
         virtual int choisirSiTirerCarteTactique() = 0;
         virtual int choisir(int debut, int fin, const std::string& message) = 0;
+        virtual int choisirConstrained(const std::vector<int>& options) = 0;
     };
 
     class StrategieRandom : public StrategieJoueur {
     public:
-        int choisirIndiceCarte(int indiceCarteMax) override {
-            int indiceCarte{ randomInput<int>(1, indiceCarteMax) };
-            --indiceCarte;
+        int choisirIndiceCarte(int nbCartesEnMain) override {
+            int indiceCarte{ randomInput<int>(0, nbCartesEnMain-1) };
             return indiceCarte;
         }
         int choisirIndiceBorne() override {
-            int indiceBorne{ randomInput<int>(1, 9) };
-            --indiceBorne;
+            int indiceBorne{ randomInput<int>(0, 8) };
             return indiceBorne;
         }
         int choisirPuissance() override {
@@ -37,20 +36,21 @@ namespace SchottenTotten {
         int choisir(int debut, int fin, const std::string& message) override {
             return randomInput<int>(debut, fin) ;
         }
+        int choisirConstrained(const std::vector<int>& options) {
+            return randomInputConstrained(options);
+        }
     };
 
     class StrategieManuelle : public StrategieJoueur {
     public:
-        int choisirIndiceCarte(int indiceCarteMax) override {
+        int choisirIndiceCarte(int nbCartesEnMain) override {
             std::cout << std::endl;
-            int indiceCarte{ askUserInput<int>(1, indiceCarteMax, "Veuillez choisir une carte: ") };
-            --indiceCarte;
+            int indiceCarte{ askUserInput<int>(0, nbCartesEnMain-1, "Veuillez choisir une carte: ") };
             return indiceCarte;
         }
         int choisirIndiceBorne() override {
-            std::cout << std::endl;
-            int indiceBorne{ askUserInput<int>(1, 9, "Veuillez choisir une borne: ") };
-            --indiceBorne;
+            std::cout << "\n\n";
+            int indiceBorne{ askUserInput<int>(0, 8, "Veuillez choisir une borne: ") };
             return indiceBorne;
         }
         int choisirPuissance() override {
@@ -69,6 +69,9 @@ namespace SchottenTotten {
         int choisir(int debut, int fin, const std::string& message) override {
             std::cout << std::endl;
             return askUserInput<int>(debut, fin, message);
+        }
+        int choisirConstrained(const std::vector<int>& options) {
+            return askUserInputConstrained(options);
         }
     };
 

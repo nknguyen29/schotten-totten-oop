@@ -13,38 +13,26 @@ int main()
     std::cout << "2. Variante Tactique avec des cartes Tactique.\n";
     std::cout << "3. Variante Experts, cartes Tactique, vous ne pouvez revendiquer une Borne qu'au debut de votre tour";
     std::cout << ", avant de jouer une carte. \n";
-    int choixVariante{ askUserInput<int>(1, 4, "Votre choix: ") };
-    int joueContreIA{ 0 };
-    if (choixVariante != 4) joueContreIA = askUserInput<int>(0,1,"Voulez vous jouer contre un IA? 1 pour oui, 0 pour non: ");
-    else std::cout << "4. Mode secret: 2 IAs jouent contre eux meme, pour debuggage uniquement\n";
+    int choixVariante{ askUserInput<int>(1, 3, "Votre choix: ") };
+    int stratJoueur1{ 0 };
+    int stratJoueur2{ 0 };
+    stratJoueur1 = askUserInput<int>(0, 1,"Joueur 1 est un vrai joueur ou une IA? 0 pour Joueur, 1 pour IA: ");
+    stratJoueur2 = askUserInput<int>(0, 1,"Joueur 2 est un vrai joueur ou une IA? 0 pour Joueur, 1 pour IA: ");
     StrategieJoueur* machine = new StrategieRandom();
-    if (joueContreIA == 1) std::cout << "\nl'IA JOUE APRES VOTRE TOUR.\n";
     // Design pattern Template Method
     switch (choixVariante) {
     case 1:
         partie = new Partie();
-        if (joueContreIA == 1) partie->setStrategieJoueur(2, machine);
-        partie->lancer();
         break;
     case 2:
         partie = new PartieTactique();
-        if (joueContreIA == 1) partie->setStrategieJoueur(2, machine);
-        partie->lancer();
         break;
     case 3:
         partie = new PartieExperts();
-        if (joueContreIA == 1) partie->setStrategieJoueur(2, machine);
-        partie->lancer();
-        break;
-    case 4:
-        partie = new Partie();
-        partie->setStrategieJoueur(1, machine);
-        partie->setStrategieJoueur(2, machine);
-        partie->lancer();
         break;
     }
-           
+    if (stratJoueur1 == 1) partie->setStrategieJoueur(1, machine);
+    if (stratJoueur2 == 1) partie->setStrategieJoueur(2, machine);
+    partie->lancer();
     return 0;
-
-
 }

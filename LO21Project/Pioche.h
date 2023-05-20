@@ -18,10 +18,14 @@ namespace SchottenTotten {
             std::shuffle(pioche.begin(), pioche.end(), rng);
         }
         const Carte* piocher() {
-            const Carte* carte = pioche.back();
-            pioche.pop_back();
-            return carte;
+            if (!pioche.empty()) {
+                const Carte* carte = pioche.back();
+                pioche.pop_back();
+                return carte;
+            }
+            else return nullptr;
         }
         size_t getNbCartes() { return pioche.size(); }
+        ~Pioche(){ delete[] initialPioche; }
     };
 }

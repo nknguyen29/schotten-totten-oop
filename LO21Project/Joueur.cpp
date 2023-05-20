@@ -5,7 +5,7 @@
 namespace SchottenTotten {
     void Joueur::printCartes() {
         std::cout << "Cartes: \n";
-        int i = 1;
+        int i{ 0 };
         for (const Carte* carte : cartesEnMain) {
             std::cout << i << ".  ";
             carte->print();
@@ -13,8 +13,22 @@ namespace SchottenTotten {
         }
     }
     void Joueur::addCarte(const Carte* carte) {
+        if (carte == nullptr) {
+            std::cout << "\nIl en reste plus de carte\n";
+            return;
+        }
         cartesEnMain.push_back(carte);
         nbCartesEnMain[carte->quelTypeCarte()]++;
+    }
+    void Joueur::getIndicesCartesClanEnMain(std::vector<int>& getIndicesCartesClanEnMain) {
+        int i{ 0 };
+        for (const Carte* carte : cartesEnMain) {
+            const CarteClan* test = dynamic_cast<const CarteClan*>(carte);
+            if (test != nullptr) {
+                getIndicesCartesClanEnMain.push_back(i);
+            }
+            i++;
+        }
     }
     void Joueur::removeCarte(int index) {
         int typeCarte = cartesEnMain[index]->quelTypeCarte();

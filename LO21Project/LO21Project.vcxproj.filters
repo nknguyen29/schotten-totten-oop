@@ -24,7 +24,7 @@
     <ClCompile Include="Borne.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Combinaison.cpp">
+    <ClCompile Include="EnsembleCartes.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Frontiere.cpp">
@@ -48,6 +48,9 @@
     <ClCompile Include="Carte.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Defausse.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Joueur.h">
@@ -56,7 +59,7 @@
     <ClInclude Include="Borne.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Combinaison.h">
+    <ClInclude Include="EnsembleCartes.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Frontiere.h">
@@ -83,13 +86,13 @@
     <ClInclude Include="PartieExperts.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="CarteFactory.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="outils.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="StrategieJoueur.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="Defausse.h">
       <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>

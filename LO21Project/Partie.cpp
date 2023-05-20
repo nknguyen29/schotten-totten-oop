@@ -5,7 +5,6 @@
 
 namespace SchottenTotten {
 	void Partie::printInfoPioche() {
-		printAll();
 		std::cout << "\nPioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
 		std::cout << "C'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;
 	}
@@ -33,19 +32,23 @@ namespace SchottenTotten {
 		return;
 
 	}
-	void Partie::gererCarte(int indiceCurrentBorne, int indiceCarte) {
+	void Partie::gererCarte(int& indiceCurrentBorne, int& indiceCarte) {
 		//D'abord on voit si un joueur peut jouer sur cette borne
-		while (frontiere.givenBorneComplete(indiceCurrentBorne) == true) {
+		while (frontiere.estBorneRemplie(indiceCurrentBorne) == true) {
 			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
-			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
+			std::vector<int> bornesPasRevendiquees;
+			frontiere.getIndicesBornesPasRevendiquees(bornesPasRevendiquees);
+			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRevendiquees);
 		}
 		while ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0) \
 			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0)) {
 			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
-			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
+			std::vector<int> bornesPasRemplieUnCote;
+			frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
+			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
 		}
 		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
-		frontiere.addCarteClan(indiceCurrentBorne, joueurActuel.getNumJoueur(), carte); //checkpoint2
+		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
 		joueurActuel.removeCarte(indiceCarte);
 	}
 	void Partie::lancer() {
@@ -56,14 +59,18 @@ namespace SchottenTotten {
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
 
-		while (!frontiere.troisBornesAdjacentes() && !frontiere.cinqBornesDispersees() && piocheClan.getNbCartes()>0) {
+		while (true) {
+			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees()) {
+				break;
+			}
 			clear_screen();
+			printAllBornes();
 			printInfoPioche();
 			joueurActuel.printCartes();
 			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
 			indiceCarte = joueurActuel.choisirIndiceCarte();
 			gererCarte(indiceCurrentBorne, indiceCarte);
-			if (frontiere.givenBorneComplete(indiceCurrentBorne)) {
+			if (frontiere.estBorneRemplie(indiceCurrentBorne)) {
 				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur() );
 			}
 			dealCartesClan();
@@ -80,24 +87,25 @@ namespace SchottenTotten {
 		if (gagnantBorne != nullptr) {
 			gagnantBorne->augScore();
 			frontiere.getBorne(indiceCurrentBorne)->setNumGagnant(gagnantBorne->getNumJoueur());
-			frontiere.getBorne(indiceCurrentBorne)->printBorne();
-			std::cout << "\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
-			std::cout << "Joueur " << frontiere.getBorne(indiceCurrentBorne)->getNumGagnant() << " a gagne cette borne!" << std::endl;
-			std::cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
-			//
-			suspendre();
-			//
 		}
 	}
-	
 	void Partie::printWinner() {
+		clear_screen();
+		printAllBornes();
+		printInfoPioche();
 		std::cout << "\n----------------------------------------" << std::endl;
-		std::cout << "Final Scores: " << std::endl;
+		int troisBornesAdjacentes{ frontiere.quiGagneTroisBornesAdjacentes()};
+		int cinqBornesDispersees{ frontiere.quiGagneCinqBornesDispersees() };
+		int gagnantFinal = (troisBornesAdjacentes > cinqBornesDispersees) ? troisBornesAdjacentes : cinqBornesDispersees;
+		if (gagnantFinal == 0) gagnantFinal = (joueurActuel.getScore() > joueurAdverse.getScore()) ? joueurActuel.getNumJoueur() : joueurAdverse.getNumJoueur();
+		std::cout << "Nombre de bornes gagnees: " << std::endl;
 		std::cout << "Joueur " << joueurActuel.getNumJoueur() << ": " << joueurActuel.getScore() << std::endl;
 		std::cout << "Joueur " << joueurAdverse.getNumJoueur() << ": " << joueurAdverse.getScore() << std::endl;
-		piocheClan.shufflePioche();
+		std::cout << "Le gagnant final est JOUEUR " << gagnantFinal << std::endl;
+		if (troisBornesAdjacentes) std::cout << ", grace a 3 bornes adjacentes gagnees\n";
+		if (cinqBornesDispersees) std::cout << ", grace a 5 bornes dispersees gagnees\n";
+		suspendre();
 	}
-
 	void Partie::clear_screen() {
 		//pour nettoyer la console
 #ifdef _WIN32
@@ -120,12 +128,12 @@ namespace SchottenTotten {
 		std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
 	}
 
-	void Partie::printAll() {
+	void Partie::printAllBornes() {
 		char separator = ' ';
 		int largeur = 10;
 		// Print "BORNE 1..."
 		printLine("       ", largeur);
-		for (int i = 1; i <= 9; i++) {
+		for (int i = 0; i < 9; i++) {
 			std::string str{ "BORNE " };
 			str += std::to_string(i); // pour print "BORNE 1"
 			printLine(str, largeur);
@@ -144,13 +152,13 @@ namespace SchottenTotten {
 			}
 
 		printLine("=======", largeur);
-		// print "=======" pour separer les 2 joueurs
+		// print "=======" pour separer les 2 joueurs, ou print le nom de joueur gagnant
 		for (int i = 0; i < 9; i++) { 
-			if (frontiere.givenBorneComplete(i)) {
+			if (frontiere.estBorneRemplie(i)) {
 				if(frontiere.getNumGagnant(i)==1)
-					printLine("\033[48;5;14m\033[38;5;16mJOUER1 \033[0m   ", largeur);
+					printLine("\033[48;5;14m\033[38;5;16mJOUER 1\033[0m   ", largeur);
 				else if (frontiere.getNumGagnant(i)==2) 
-					printLine("\033[48;5;14m\033[38;5;16mJOUER2 \033[0m   ", largeur);
+					printLine("\033[48;5;14m\033[38;5;16mJOUER 2\033[0m   ", largeur);
 			}
 			else printLine("=======", largeur); 
 		}

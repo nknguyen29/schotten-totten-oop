@@ -4,6 +4,7 @@
 #include <iomanip>
 #include <vector>
 #include <random>
+#include <limits>
 namespace SchottenTotten {
     template<typename T> T askUserInput(T debut, T fin, const std::string& message) {
         T input{};
@@ -27,11 +28,41 @@ namespace SchottenTotten {
         }
         return input;
     }
+    template<typename T>T askUserInputConstrained(const std::vector<T>& options) {
+        while (true) {
+            std::cout << "Veuillez choisir entre ces options: ";
+            for (const T& option : options) {
+                std::cout << option << " ";
+            }
+            std::cout << std::endl;
+
+            T choix;
+            if (std::cin >> choix) {
+                // Check if the choice is within the list of options
+                auto it = std::find(options.begin(), options.end(), choix);
+                if (it != options.end()) {
+                    return choix;
+                }
+            }
+            std::cout << "Choix invalide. Reessayez" << std::endl;
+            // Clear the input buffer
+            std::cin.clear();
+            std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        }
+    }
 
     template<typename T>T randomInput(T debut, T fin) {
         std::random_device rd;
         std::mt19937 rng(rd());
         std::uniform_int_distribution<T> distribution(debut, fin);
         return distribution(rng);
+    }
+    template<typename T>T randomInputConstrained(const std::vector<T>& options) {
+        std::random_device rd;
+        std::mt19937 generator(rd());
+        std::uniform_int_distribution<size_t> distribution(0, options.size() - 1);
+        size_t index = distribution(generator);
+
+        return options[index];
     }
 }
