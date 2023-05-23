@@ -13,6 +13,7 @@ int main()
     std::cout << "2. Variante Tactique avec des cartes Tactique.\n";
     std::cout << "3. Variante Experts, cartes Tactique, vous ne pouvez revendiquer une Borne qu'au debut de votre tour";
     std::cout << ", avant de jouer une carte. \n";
+    std::cout << "Attention: si vous voulez, une IA peut jouer contre une autre IA! \n";
     int choixVariante{ askUserInput<int>(1, 3, "Votre choix: ") };
     int stratJoueur1{ 0 };
     int stratJoueur2{ 0 };
@@ -34,5 +35,15 @@ int main()
     if (stratJoueur1 == 1) partie->setStrategieJoueur(1, machine);
     if (stratJoueur2 == 1) partie->setStrategieJoueur(2, machine);
     partie->lancer();
+    return 0;
+}
+
+int debug() {
+    PiocheTactique* p = new PiocheTactique;
+    p->shufflePioche();
+    for (int i = 0; i < 10; i++) {
+        p->piocher()->print();
+    }
+    Partie::suspendre();
     return 0;
 }

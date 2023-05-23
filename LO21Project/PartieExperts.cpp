@@ -6,32 +6,56 @@ namespace SchottenTotten {
 		std::cout << "Vous avez choisi la variante Experts. Vous ne pouvez revendiquer une Borne qu'au debut de votre tour.\n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
+
 		piocheClan.shufflePioche();
 		piocheTactique.shufflePioche();
+
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
+		Joueur* joueurActuel = &joueur1;
+		int indiceJoueurActuel{ 1 };
+		std::vector<int> listeBornesEvaluer;
+		int manches{ 0 }; // pour debug uniquement
 		while (true) {
-			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees() || piocheClan.getNbCartes() <= 0) {
-				//condition sur piocheClan a enlever apres debuggage
+			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees()) {
 				break;
 			}
 			clear_screen();
 			printAllBornes();
 			printInfoPioche();
-			joueurActuel.printCartes();
-			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
-			indiceCarte = joueurActuel.choisirIndiceCarte();
-			// on met quandBorneRemplie() avant gererCarte()
-			if (frontiere.getBorne(indiceCurrentBorne)->isComplete()) {
-				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
+			std::cout << "C'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+			joueurActuel->printCartes();
+			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
+			// apres avoir jouee une carte, il faut attendre le debut du prochain tour
+			// car cest la variante experts
+			if (!listeBornesEvaluer.empty()){
+				int ancienIndiceBorne = listeBornesEvaluer.back();
+				quandBorneRemplie(ancienIndiceBorne);
+				listeBornesEvaluer.pop_back();
 			}
-			gererCarte(indiceCurrentBorne, indiceCarte);
-			// on a deplace quandBorneRemplie()
-			askCarteTactique();
+			else if (frontiere.estBorneRemplie(indiceCurrentBorne) && frontiere.getNumGagnant(indiceCurrentBorne) == 0) {
+				// si borne complete, et qu'on a pas traite cette borne
+				listeBornesEvaluer.push_back(indiceCurrentBorne);
+			}
+
+			if (manches > 50) { // debug uniquement
+				for (int i = 0; i < 9; i++) {
+					if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
+						// si borne complete, et qu'on a pas traite cette borne
+						quandBorneRemplie(i);
+					}
+				}
+			}
+
+			askCarteTactique(*joueurActuel);
 			dealCartesClan();
+
 			/// changer le joueur
-			std::swap(joueurActuel, joueurAdverse);
+			if (indiceJoueurActuel == 1) joueurActuel = &joueur2;
+			else if (indiceJoueurActuel == 2) joueurActuel = &joueur1;
+			indiceJoueurActuel = (indiceJoueurActuel == 1) ? 2 : 1;
+			manches++;
 		}
 		printWinner();
 	}

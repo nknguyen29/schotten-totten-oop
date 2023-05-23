@@ -6,7 +6,6 @@
 namespace SchottenTotten {
 	void Partie::printInfoPioche() {
 		std::cout << "\nPioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
-		std::cout << "C'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;
 	}
 	void Partie::dealCartesClan() {
 		if (piocheClan.getNbCartes() <= 0) {
@@ -14,42 +13,33 @@ namespace SchottenTotten {
 			return;
 		}
 		else {
-			while (joueurActuel.getNbCartes() < nombreDeCartesChaqueJoueur) {
-				joueurActuel.addCarte(piocheClan.piocher()); //checkpoint
+			while (joueur1.getNbCartes() < nombreDeCartesChaqueJoueur) {
+				joueur1.addCarte(piocheClan.piocher()); //checkpoint
 			}
-			while (joueurAdverse.getNbCartes() < nombreDeCartesChaqueJoueur) {
-				joueurAdverse.addCarte(piocheClan.piocher()); //checkpoint
+			while (joueur2.getNbCartes() < nombreDeCartesChaqueJoueur) {
+				joueur2.addCarte(piocheClan.piocher()); //checkpoint
 			}
 		}
 	}
-	void Partie::retourCarte_a_Pioche(int indiceCarte) {
-		if (indiceCarte < joueurActuel.getNbClan()) {
-			const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
-			piocheClan.addToPioche(carte); // checkpoint1
-			joueurActuel.removeCarte(indiceCarte);
-		}
-		else std::cout << "Erreur: acceder a un element out of range?" << std::endl;
-		return;
+	void Partie::gererCarte(int& indiceCurrentBorne, int& indiceCarte, int indiceJoueur) {
+		Joueur* joueurActuel = &joueur1;
+		if (indiceJoueur == 2) joueurActuel = &joueur2;
 
-	}
-	void Partie::gererCarte(int& indiceCurrentBorne, int& indiceCarte) {
-		//D'abord on voit si un joueur peut jouer sur cette borne
-		while (frontiere.estBorneRemplie(indiceCurrentBorne) == true) {
-			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
-			std::vector<int> bornesPasRevendiquees;
-			frontiere.getIndicesBornesPasRevendiquees(bornesPasRevendiquees);
-			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRevendiquees);
-		}
-		while ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0) \
-			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0)) {
-			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
-			std::vector<int> bornesPasRemplieUnCote;
-			frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
-			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
-		}
-		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
-		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
-		joueurActuel.removeCarte(indiceCarte);
+		indiceCarte = joueurActuel->choisirIndiceCarte();
+		// Si indiceCarte == -1, c'est une erreur (voir outils.h)
+		// cette erreur peut se produire lorsqu'un joueur n'a plus de cartes par exemple
+		if (indiceCarte == -1) return;
+
+		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel->getCarte(indiceCarte));
+		
+		std::cout << "\nVeuillez choisir une borne: ";
+		std::vector<int> bornesPasRemplieUnCote;
+		frontiere.getIndicesBornesPasRemplieUnCote(indiceJoueur, bornesPasRemplieUnCote);
+		if (bornesPasRemplieUnCote.empty()) return;
+		indiceCurrentBorne = joueurActuel->choisirConstrained(bornesPasRemplieUnCote);
+
+		frontiere.addCarteClan(joueurActuel->getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
+		joueurActuel->removeCarte(indiceCarte);
 	}
 	void Partie::lancer() {
 		std::cout << "Vous avez choisi la variante par defaut\n";
@@ -59,6 +49,8 @@ namespace SchottenTotten {
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
 
+		Joueur* joueurActuel = &joueur1;
+		int indiceJoueurActuel{ 1 };
 		while (true) {
 			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees()) {
 				break;
@@ -66,41 +58,43 @@ namespace SchottenTotten {
 			clear_screen();
 			printAllBornes();
 			printInfoPioche();
-			joueurActuel.printCartes();
-			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
-			indiceCarte = joueurActuel.choisirIndiceCarte();
-			gererCarte(indiceCurrentBorne, indiceCarte);
-			if (frontiere.estBorneRemplie(indiceCurrentBorne)) {
-				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur() );
+			std::cout << "C'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+			joueurActuel->printCartes();
+			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
+			if (frontiere.estBorneRemplie(indiceCurrentBorne) && frontiere.getNumGagnant(indiceCurrentBorne) == 0) {
+				// si borne complete, et qu'on a pas traite cette borne
+				quandBorneRemplie(indiceCurrentBorne);
 			}
 			dealCartesClan();
 
 			/// changer le joueur
-			std::swap(joueurActuel, joueurAdverse);
+			if (indiceJoueurActuel == 1) joueurActuel = &joueur2;
+			else if (indiceJoueurActuel == 2) joueurActuel = &joueur1;
+			indiceJoueurActuel = (indiceJoueurActuel == 1) ? 2 : 1;
 		}
 		printWinner();
 	}
-	void Partie::quandBorneRemplie(int indiceCurrentBorne, int currentJoueur) {
+	void Partie::quandBorneRemplie(int indiceCurrentBorne) {
 		Joueur* gagnantBorne = nullptr;
-		if (frontiere.getBorne(indiceCurrentBorne)->quiGagne() == currentJoueur)  gagnantBorne = &joueurActuel;
-		else gagnantBorne = &joueurAdverse;
+		int indiceJoueurGagnant = frontiere.getBorne(indiceCurrentBorne)->quiGagne();
+		if (indiceJoueurGagnant == 1)  gagnantBorne = &joueur1;
+		else if (indiceJoueurGagnant == 2)  gagnantBorne = &joueur2;
 		if (gagnantBorne != nullptr) {
 			gagnantBorne->augScore();
-			frontiere.getBorne(indiceCurrentBorne)->setNumGagnant(gagnantBorne->getNumJoueur());
 		}
 	}
 	void Partie::printWinner() {
 		clear_screen();
 		printAllBornes();
 		printInfoPioche();
-		std::cout << "\n----------------------------------------" << std::endl;
+		std::cout << "\n==============================================================\n";
 		int troisBornesAdjacentes{ frontiere.quiGagneTroisBornesAdjacentes()};
 		int cinqBornesDispersees{ frontiere.quiGagneCinqBornesDispersees() };
 		int gagnantFinal = (troisBornesAdjacentes > cinqBornesDispersees) ? troisBornesAdjacentes : cinqBornesDispersees;
-		if (gagnantFinal == 0) gagnantFinal = (joueurActuel.getScore() > joueurAdverse.getScore()) ? joueurActuel.getNumJoueur() : joueurAdverse.getNumJoueur();
+		if (gagnantFinal == 0) gagnantFinal = (joueur1.getScore() > joueur2.getScore()) ? 1 : 2;
 		std::cout << "Nombre de bornes gagnees: " << std::endl;
-		std::cout << "Joueur " << joueurActuel.getNumJoueur() << ": " << joueurActuel.getScore() << std::endl;
-		std::cout << "Joueur " << joueurAdverse.getNumJoueur() << ": " << joueurAdverse.getScore() << std::endl;
+		std::cout << "Joueur 1: " << joueur1.getScore() << std::endl;
+		std::cout << "Joueur 2: " << joueur2.getScore() << std::endl;
 		std::cout << "Le gagnant final est JOUEUR " << gagnantFinal << std::endl;
 		if (troisBornesAdjacentes) std::cout << ", grace a 3 bornes adjacentes gagnees\n";
 		if (cinqBornesDispersees) std::cout << ", grace a 5 bornes dispersees gagnees\n";
@@ -122,11 +116,7 @@ namespace SchottenTotten {
 		std::system("read");
 #endif
 	}
-	template<typename T> void Partie::printLine(T t, const int& largeur)
-	{
-		char separator = ' ';
-		std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
-	}
+	
 
 	void Partie::printAllBornes() {
 		char separator = ' ';

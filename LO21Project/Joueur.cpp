@@ -4,7 +4,7 @@
 
 namespace SchottenTotten {
     void Joueur::printCartes() {
-        std::cout << "Cartes: \n";
+        std::cout << "\nCartes: \n";
         int i{ 0 };
         for (const Carte* carte : cartesEnMain) {
             std::cout << i << ".  ";

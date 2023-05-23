@@ -3,59 +3,27 @@
 #include "Carte.h"
 
 namespace SchottenTotten {
-	void Borne::printBorne() const {
-		std::cout << "\n------------------INFO BORNE---------------------" << std::endl;
-		if (cartesClan_j1.getNbCartes() == nbMaxiCartes && cartesClan_j2.getNbCartes() == nbMaxiCartes) {
-			std::cout << "ATTENTION: BORNE REVENDIQUEE\nMODE CONSULTATION UNIQUEMENT";
-			std::cout << "\nLE GAGNANT DE CETTE BORNE EST JOUEUR " << getNumGagnant() << "\n";
-		}
-		else std::cout << "Nb de cartes chaque joueur doit jouer: " << nbMaxiCartes << "\n";
-		if (ColinMaillard) std::cout << "!COLIN MAILLARD ACTIVE SUR CETTE BORNE. COMBINAISON: SOMME UNIQUEMENT!\n";
-		else std::cout << "Colin Maillard n'est pas actif sur cette borne\n";
-		std::cout << "\nCartes Clan posees sur cette borne de Joueur 1: \n";
-		cartesClan_j1.print();
-		std::cout << "\nCartes Tactique sur cette borne de Joueur 1: \n";
-		for (int i = 0; i < cartesTactique_j1.size(); i++) {
-			std::cout << i + 1 << ". ";
-			cartesTactique_j1[i]->print();
-		}
-		std::cout << "\n  ------   ------   ---------   -------   " << std::endl;
-
-		std::cout << "\nCartes posees sur cette borne de Joueur 2: \n";
-		cartesClan_j2.print();
-		std::cout << "\nCartes Tactique sur cette borne de Joueur 2: \n";
-		for (int i = 0; i < cartesTactique_j2.size(); i++) {
-			std::cout << i + 1 << ". ";
-			cartesTactique_j2[i]->print();
-		}
-
-		std::cout << "-------------------------------------------------\n" << std::endl;
-	}
-
 	int Borne::quiGagne() {
-		std::cout << "\n!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!\n";
 		int resultat = 0;
 		if (ColinMaillard == false) {
 			//en utilisant evaluer(), dterminer qui a gagn cette borne.
 			TypeCombinaison combi1{ cartesClan_j1.evaluer() };
 			TypeCombinaison combi2{ cartesClan_j2.evaluer() };
-			std::cout << "Le type des cartes du joueur 1 sur cette borne est " << combi1 << "\n";
-			std::cout << "Le type des cartes du joueur 2 sur cette borne est " << combi2 << "\n";
 			if (combi1 == combi2) {
 				// si cartes_joueur_1 et cartes_joueur_2 sont de meme type (suite, brelan, somme...)
-				std::cout << "2 joueurs ont le meme type de combinaison.\n ";
 				// alors on verifie leur sommes
 				resultat = cartesClan_j1.sommeSuite() > cartesClan_j2.sommeSuite() ? 1 : 2;
 				// si somme des puissances de cartes_joueur_1 > cartes_joueur_2 alors renvoie 1, sinon 2.
 			}
 			else
-				resultat = combi1 > combi2 ? 1 : 2;
+				resultat = (combi1 > combi2) ? 1 : 2;
+			numGagnant = resultat;
 			return resultat;
 		}
 		else if (ColinMaillard == true) {
-			std::cout << "\nCOLIN MAILLARD ACTIVE\n";
 			resultat = cartesClan_j2.sommeSuite() > cartesClan_j2.sommeSuite() ? 1 : 2;
 			// si somme des puissances de cartes_joueur_1 > cartes_joueur_2 alors renvoie 1, sinon 2.
+			numGagnant = resultat;
 			return resultat;
 		}
 		

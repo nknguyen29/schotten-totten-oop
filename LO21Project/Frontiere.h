@@ -6,13 +6,13 @@ namespace SchottenTotten {
         std::vector<Borne> bornes;
     public:
         Borne* getBorne(int i) { return &bornes[i]; } 
-        bool estBorneRemplie(int indiceBorne)  { return bornes[indiceBorne].isComplete(); }
-        bool estBorneRemplieUnCote(int indiceJoueur, int indiceBorne) { return bornes[indiceBorne].isComplete(indiceJoueur); }
-        bool estBorneVide(int indiceJoueur, int indiceBorne) { return bornes[indiceBorne].estVide(indiceJoueur); }
+        bool estBorneRemplie(int indiceBorne) const  { return bornes[indiceBorne].isComplete(); }
+        bool estBorneRemplieUnCote(int indiceJoueur, int indiceBorne) const { return bornes[indiceBorne].isCompleteUnJoueur(indiceJoueur); }
+        bool estBorneVide(int indiceJoueur, int indiceBorne) const { return bornes[indiceBorne].estVide(indiceJoueur); }
         void getIndicesBornesJoueesUnCote(int indiceJoueur, std::vector<int>& bornesJoueesUnCote);
         void getIndicesBornesPasRevendiquees(std::vector<int>& bornesNonRevendiquees);
         void getIndicesBornesPasRemplieUnCote(int indiceJoueur, std::vector<int>& getBornesPasRemplieUnCote);
-        int getNumGagnant(int indiceBorne) { return bornes[indiceBorne].getNumGagnant(); }
+        int getNumGagnant(int indiceBorne) const { return bornes[indiceBorne].getNumGagnant(); }
         int nbCartesAJouerJ1(int indiceBorne) const { return bornes[indiceBorne].nbCartesAJouerJ1(); }
         int nbCartesAJouerJ2(int indiceBorne) const { return bornes[indiceBorne].nbCartesAJouerJ2(); }
         void addCarteClan(int numJoueur, int indiceBorne, const CarteClan* carte) { bornes[indiceBorne].addCarteClan(numJoueur, carte); }

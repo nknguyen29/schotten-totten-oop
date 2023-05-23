@@ -11,7 +11,7 @@ namespace SchottenTotten {
     };
     
     enum Puissance {
-        UN, DEUX, TROIS, QUATRE, CINQ, SIX, SEPT, HUIT, NEUF
+        ZERO, UN, DEUX, TROIS, QUATRE, CINQ, SIX, SEPT, HUIT, NEUF
     };
     std::ostream& operator<< (std::ostream& strm, Puissance puiss);
     enum Couleur {

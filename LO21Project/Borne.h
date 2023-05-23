@@ -12,28 +12,25 @@ namespace SchottenTotten {
 		int numGagnant{ 0 }; // "1" ou "2" pour joueur 1 ou 2.
 		int nbMaxiCartes{ 3 };// nombre de cartes quil faut poser sur cette borne
 
-		bool estRevendiquee{ false };
 		bool ColinMaillard{ false }; //additionnez uniquement la valeur des cartes jouees sur cette borne,
 							//sans tenir compte des eventuelles combinaisons
 	public:
-		bool isComplete() {
+		bool isComplete() const {
 			//vrifier si cette borne est revendique
-			if (cartesClan_j1.getNbCartes() == nbMaxiCartes && cartesClan_j2.getNbCartes() == nbMaxiCartes)
-				estRevendiquee = true;
-			return estRevendiquee;
+			return (cartesClan_j1.getNbCartes() == nbMaxiCartes && nbMaxiCartes == cartesClan_j2.getNbCartes());
 		}
-		bool isComplete(int indiceJoueur) {
+		
+		bool isCompleteUnJoueur(int indiceJoueur) const {
 			//vrifier si cette borne est remplie dun cote
 			int resultat{ 0 };
 			if (indiceJoueur == 1) return (cartesClan_j1.getNbCartes() == nbMaxiCartes);
 			else if (indiceJoueur == 2) return (cartesClan_j2.getNbCartes() == nbMaxiCartes);
 		}
-		bool estVide(int indiceJoueur) {
+		bool estVide(int indiceJoueur) const {
 			int resultat{ 0 };
 			if (indiceJoueur == 1) return (cartesClan_j1.getNbCartes() <= 0);
 			else if (indiceJoueur == 2) return (cartesClan_j2.getNbCartes() <= 0);
 		}
-		void printBorne() const;
 
 		void setNumGagnant(int num) { numGagnant = num; } // "1" ou "2" pour joueur 1 ou 2.
 		int getNumGagnant() const { return numGagnant; }

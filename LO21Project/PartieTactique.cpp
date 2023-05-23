@@ -3,7 +3,7 @@
 #include <iomanip>
 
 namespace SchottenTotten {
-	void PartieTactique::askCarteTactique() {
+	void PartieTactique::askCarteTactique(Joueur& joueurActuel) {
 		// Demander si user veut tirer une carte de la pioche Tactique
 		if (piocheTactique.getNbCartes() <= 0) {
 			std::cout << "Il ne reste plus de cartes Tactique dans la pioche\n";
@@ -17,7 +17,7 @@ namespace SchottenTotten {
 			}
 		}
 	}
-	void PartieTactique::retourCarte_a_Pioche(int indiceCarte) {
+	void PartieTactique::retourCarte_a_Pioche(int indiceCarte, Joueur& joueurActuel) {
 		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
 		if (carte != nullptr) {
 			piocheTactique.addToPioche(carte);
@@ -31,35 +31,48 @@ namespace SchottenTotten {
 		return;
 
 	}
-	void PartieTactique::actionJoker() {
+	void PartieTactique::actionJoker(int& indiceCurrentBorne, Joueur& joueurActuel) {
 		int puiss{ joueurActuel.choisirPuissance()};
 		int color{ joueurActuel.choisirCouleur()};
-		int indiceBorne{ joueurActuel.choisirIndiceBorne() };
-		puiss
-			
-			; //car enum. Faut enlever si on fait plus enum.
+
+		std::cout << "\nVeuillez choisir une borne: ";
+		std::vector<int> bornesPasRemplieUnCote;
+		frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
+		if (bornesPasRemplieUnCote.empty()) return;
+		indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
+
 		const CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceBorne, carte) ;
+		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceCurrentBorne, carte) ;
 	}
-	void PartieTactique::actionEspion() {
+	void PartieTactique::actionEspion(int& indiceCurrentBorne, Joueur& joueurActuel) {
 		std::cout << "Espion: carte Clan de valeur 7 dont vous choisissez la couleur\n";
 		int puiss{ 7 };
 		int color{ joueurActuel.choisirCouleur() };
-		puiss--; //car enum. Faut enlever si on fait plus enum.
-		int indiceBorne{ joueurActuel.choisirIndiceBorne() };
+		
+		std::cout << "\nVeuillez choisir une borne: ";
+		std::vector<int> bornesPasRemplieUnCote;
+		frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
+		if (bornesPasRemplieUnCote.empty()) return;
+		indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
+
 		const CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceBorne, carte);
+		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceCurrentBorne, carte);
 	}
-	void PartieTactique::actionPorteBouclier() {
+	void PartieTactique::actionPorteBouclier(int& indiceCurrentBorne, Joueur& joueurActuel) {
 		std::cout << "Porte Bouclier: carte Clan de valeur 1, 2 ou 3 dont vous choisissez la couleur\n";
 		int puiss{ joueurActuel.choisir(1, 3, "Choisissez la puissance entre 1 et 3: ") };
 		int color{ joueurActuel.choisirCouleur() };
-		puiss--; //car enum. Faut enlever si on fait plus enum.
-		int indiceBorne{ joueurActuel.choisirIndiceBorne() };
+		
+		std::cout << "\nVeuillez choisir une borne: ";
+		std::vector<int> bornesPasRemplieUnCote;
+		frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
+		if (bornesPasRemplieUnCote.empty()) return;
+		indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
+
 		const CarteClan* carte = new CarteClan(static_cast<Puissance>(puiss), static_cast<Couleur>(color));
-		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceBorne, carte);
+		frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceCurrentBorne, carte);
 	}
-	void PartieTactique::actionChasseur() {
+	void PartieTactique::actionChasseur(Joueur& joueurActuel) {
 		std::cout << "Chasseur: piochez trois cartes. Renvoyez deux d'entre eux.\n";
 		std::cout << "Choisissez: \n";
 		std::cout << "1. Piochez 3 cartes Clan.\n";
@@ -68,84 +81,123 @@ namespace SchottenTotten {
 		std::cout << "4. Piochez 3 cartes Tactiques\n";
 		int choix{ joueurActuel.choisir(1, 4, "Votre choix: ")};
 		//Etape 1: piochez 3 cartes
+		int nbCartesTirees{ 0 }; // car si joueur veut tirer 2 cartes tactique et qu'il en reste que 1
+		const Carte* carte;
 		switch (choix) {
 		case 1:
 			for (int i = 0; i < 3; i++) {
-				joueurActuel.addCarte(piocheClan.piocher());
+				carte = piocheClan.piocher();
+				if (carte != nullptr) {
+					joueurActuel.addCarte(carte);
+					nbCartesTirees++;
+				}
 			}
-			joueurActuel.printCartes();
-			for (int i = 0; i < 2; i++) {
+			
+			for (int i = 0; i < nbCartesTirees - 1; i++) {
+				joueurActuel.printCartes();
+				// renvoyez nb de cartes reellement tirees - 1
 				int indice = joueurActuel.choisirIndiceCarte();
-				retourCarte_a_Pioche(indice);
+				retourCarte_a_Pioche(indice, joueurActuel);
 			}
 			break;
 		case 2:
 			for (int i = 0; i < 2; i++) {
-				joueurActuel.addCarte(piocheClan.piocher());
+				carte = piocheClan.piocher();
+				if (carte != nullptr) {
+					joueurActuel.addCarte(carte);
+					nbCartesTirees++;
+				}
 			}
-			joueurActuel.addCarte(piocheTactique.piocher());
-			joueurActuel.printCartes();
-			for (int i = 0; i < 2; i++) {
+			carte = piocheTactique.piocher();
+			if (carte != nullptr) {
+				joueurActuel.addCarte(carte);
+				nbCartesTirees++;
+			}
+
+			
+			for (int i = 0; i < nbCartesTirees - 1; i++) {
+				joueurActuel.printCartes();
 				int indice = joueurActuel.choisirIndiceCarte();
-				retourCarte_a_Pioche(indice);
+				retourCarte_a_Pioche(indice, joueurActuel);
 			}
 			break;
 		case 3:
-			joueurActuel.addCarte(piocheClan.piocher());
 			for (int i = 0; i < 2; i++) {
-				joueurActuel.addCarte(piocheTactique.piocher());
+				carte = piocheTactique.piocher();
+				if (carte != nullptr) {
+					joueurActuel.addCarte(carte);
+					nbCartesTirees++;
+				}
 			}
-			joueurActuel.printCartes();
-			for (int i = 0; i < 2; i++) {
+			carte = piocheClan.piocher();
+			if (carte != nullptr) {
+				joueurActuel.addCarte(carte);
+				nbCartesTirees++;
+			}
+			
+			for (int i = 0; i < nbCartesTirees - 1; i++) {
+				joueurActuel.printCartes();
 				int indice = joueurActuel.choisirIndiceCarte();
-				retourCarte_a_Pioche(indice);
+				retourCarte_a_Pioche(indice, joueurActuel);
 			}
 			break;
 		case 4:
 			for (int i = 0; i < 3; i++) {
-				joueurActuel.addCarte(piocheTactique.piocher());
+				carte = piocheTactique.piocher();
+				if (carte != nullptr) {
+					joueurActuel.addCarte(carte);
+					nbCartesTirees++;
+				}
 			}
-			joueurActuel.printCartes();
-			for (int i = 0; i < 2; i++) {
+
+			for (int i = 0; i < nbCartesTirees - 1; i++) {
+				joueurActuel.printCartes();
 				int indice = joueurActuel.choisirIndiceCarte();
-				retourCarte_a_Pioche(indice);
+				retourCarte_a_Pioche(indice, joueurActuel);
 			}
 			break;
 		}
-
-
 	}
-	void PartieTactique::actionStratege() {
+	void PartieTactique::actionStratege(int& indiceCurrentBorne, Joueur& joueurActuel) {
 		std::cout << "Stratege: choisissez une carte Clan de votre cote. Vous pouvez la deplacer / la defausser\n";
 		int indiceJoueur{ joueurActuel.getNumJoueur() };
-		int indiceBorne{};
+		int indiceBorneAuDebut{};
+
+		std::cout << "Veuillez choisir une borne: ";
 		std::vector<int> bornesJoueesParMoi;
 		frontiere.getIndicesBornesJoueesUnCote(joueurActuel.getNumJoueur(), bornesJoueesParMoi);
-		indiceBorne = joueurActuel.choisirConstrained(bornesJoueesParMoi);
+		indiceBorneAuDebut = joueurActuel.choisirConstrained(bornesJoueesParMoi);
+
 		std::cout << "\n=================================================\n";
 		std::cout << "||        Prenez une carte de VOTRE COTE       ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorne)->getNbCartesCombi(indiceJoueur), "Choisissez une carte: ")};
-		//--indiceBorne; //car borne commence par 0
+		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorneAuDebut)->getNbCartesCombi(indiceJoueur), "Choisissez une carte: ")};
 		--indiceCarte; //car carte commence par 0
-		const CarteClan* carte = frontiere.getCarte(indiceJoueur, indiceBorne, indiceCarte);
+		const CarteClan* carte = frontiere.getCarte(indiceJoueur, indiceBorneAuDebut, indiceCarte);
 		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
 		std::cout << "Vous voulez la deplacer ou? \n";
 		std::cout << "1. Dans une autre borne\n";
 		std::cout << "2. Dans la poubelle\n";
 		int choix{ joueurActuel.choisir(1,2,"Votre choix: ")};
 		if (choix == 1) {
-			int indiceBorne2{ joueurActuel.choisirIndiceBorne() };
-			frontiere.addCarteClan(indiceJoueur, indiceBorne2, carte);
+			
+			std::cout << "\nVeuillez choisir une borne: ";
+			std::vector<int> bornesPasRemplieUnCote;
+			frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
+			if (bornesPasRemplieUnCote.empty()) return;
+			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
+
+			frontiere.addCarteClan(indiceJoueur, indiceCurrentBorne, carte);
 		}
-		defausse.ajouterCarte(carte);
-		frontiere.removeCarte(indiceJoueur, indiceBorne, indiceCarte);
+		else if (choix == 2) defausse.ajouterCarte(carte);
+		frontiere.removeCarte(indiceJoueur, indiceBorneAuDebut, indiceCarte);
 	}
-	void PartieTactique::actionBanshee() {
+	void PartieTactique::actionBanshee(Joueur& joueurActuel, Joueur& joueurAdverse) {
 		std::cout << "Banshee: choisissez une carte Clan du cote adverse. Vous pouvez la defausser\n";
 		int indiceJoueur{ joueurActuel.getNumJoueur() };
 		int indiceAdverse = (indiceJoueur == 1) ? 2 : 1;
 		int indiceBorne{};
+		std::cout << "Veuillez choisir une borne: ";
 		std::vector<int> bornesJoueesParAdverse;
 		frontiere.getIndicesBornesJoueesUnCote(indiceAdverse, bornesJoueesParAdverse);
 		indiceBorne = joueurActuel.choisirConstrained(bornesJoueesParAdverse);
@@ -153,125 +205,141 @@ namespace SchottenTotten {
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
 		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorne)->getNbCartesCombi(indiceAdverse), "Choisissez une carte: ") };
-		//--indiceBorne; //car borne commence par 0
 		--indiceCarte; //car carte commence par 0
 		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
 		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
 		defausse.ajouterCarte(carte);
 		frontiere.removeCarte(indiceAdverse, indiceBorne, indiceCarte);
 	}
-	void PartieTactique::actionTraitre() {
+	void PartieTactique::actionTraitre(int& indiceCurrentBorne, Joueur& joueurActuel, Joueur& joueurAdverse) {
 		std::cout << "Traitre: choisissez une carte Clan du cote adverse. Vous pouvez lutiliser\n";
 		int indiceJoueur{ joueurActuel.getNumJoueur() };
 		int indiceAdverse = (indiceJoueur == 1) ? 2 : 1;
-		int indiceBorne{};
+		int indiceBorneAuDebut{};
+		std::cout << "Veuillez choisir une borne: ";
 		std::vector<int> bornesJoueesParAdverse;
 		frontiere.getIndicesBornesJoueesUnCote(indiceAdverse, bornesJoueesParAdverse);
-		indiceBorne = joueurActuel.choisirConstrained(bornesJoueesParAdverse);
+		indiceBorneAuDebut = joueurActuel.choisirConstrained(bornesJoueesParAdverse);
 		std::cout << "\n=================================================\n";
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorne)->getNbCartesCombi(indiceAdverse), "Choisissez une carte: ") };
-		//--indiceBorne; //car borne commence par 0
+		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorneAuDebut)->getNbCartesCombi(indiceAdverse), "Choisissez une carte: ") };
 		--indiceCarte; //car carte commence par 0
-		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
+		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorneAuDebut, indiceCarte);
 		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
 		std::cout << "Maintenant vous pouvez lutiliser. Veuillez choisir une borne pour la placer\n";
-		int indiceBorne2{ joueurActuel.choisirIndiceBorne() };
-		frontiere.addCarteClan(indiceJoueur, indiceBorne2, carte); //checkpoint
-		frontiere.removeCarte(indiceAdverse, indiceBorne, indiceCarte);
+
+		std::cout << "\nVeuillez choisir une borne: ";
+		std::vector<int> bornesPasRemplieUnCote;
+		frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
+		if (bornesPasRemplieUnCote.empty()) return;
+		indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
+
+		frontiere.addCarteClan(indiceJoueur, indiceCurrentBorne, carte); //checkpoint
+		frontiere.removeCarte(indiceAdverse, indiceBorneAuDebut, indiceCarte);
 	}
-	void PartieTactique::gererCarte(int& indiceCurrentBorne, int& indiceCarte) {
-		//D'abord on voit si un joueur peut jouer sur cette borne
-		while (frontiere.estBorneRemplie(indiceCurrentBorne) == true) {
-			std::cout << "\n!!! CETTE BORNE A ETE REVENDIQUEE! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
-			std::vector<int> bornesPasRevendiquees;
-			frontiere.getIndicesBornesPasRevendiquees(bornesPasRevendiquees);
-			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRevendiquees);
+	void PartieTactique::gererCarte(int& indiceCurrentBorne, int& indiceCarte, int indiceJoueur) {
+		Joueur* joueurActuel = &joueur1;
+		Joueur* joueurAdverse = &joueur2;
+		if (indiceJoueur == 2) {
+			joueurActuel = &joueur2;
+			joueurAdverse = &joueur1;
 		}
-		while ((joueurActuel.getNumJoueur() == 1 && frontiere.nbCartesAJouerJ1(indiceCurrentBorne) <= 0) \
-			|| (joueurActuel.getNumJoueur() == 2 && frontiere.nbCartesAJouerJ2(indiceCurrentBorne) <= 0)) {
-			std::cout << "\n!!! VOUS AVEZ DEJA POSES LE NB MAXIMUM DE CARTES AUTORISES! CHOISISSEZ UNE AUTRE !!!\n" << std::endl;
-			std::vector<int> bornesPasRemplieUnCote;
-			frontiere.getIndicesBornesPasRemplieUnCote(joueurActuel.getNumJoueur(), bornesPasRemplieUnCote);
-			indiceCurrentBorne = joueurActuel.choisirConstrained(bornesPasRemplieUnCote);
+		if (joueurActuel->getNbCartesTactiqueJouees() > joueurAdverse->getNbCartesTactiqueJouees()) {
+			// Si le joueur a joue trop de cartes tactique
+			std::cout << "Veuillez choisir une carte Clan\n";
+			std::vector<int> getIndicesCartesClanEnMain;
+			joueurActuel->getIndicesCartesClanEnMain(getIndicesCartesClanEnMain);
+			if (getIndicesCartesClanEnMain.empty()) return;
+			// S'il y a aucune carte Clan en main, le joueur peut alors rien faire. Il perd alors son tours.
+			indiceCarte = joueurActuel->choisirConstrained(getIndicesCartesClanEnMain);
 		}
-		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
+		else indiceCarte = joueurActuel->choisirIndiceCarte();
+		// Si indiceCarte == -1, c'est une erreur (voir outils.h)
+		// cette erreur peut se produire lorsqu'un joueur n'a plus de cartes par exemple
+		if (indiceCarte == -1) return;
+
+		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel->getCarte(indiceCarte));
 		if (carte != nullptr) {
-			gererCarteTactique(indiceCurrentBorne, indiceCarte);
+			gererCarteTactique(indiceCurrentBorne, indiceCarte, indiceJoueur);
 			return;
 		}
 		else {
-			const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel.getCarte(indiceCarte));
-			frontiere.addCarteClan(joueurActuel.getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
-			joueurActuel.removeCarte(indiceCarte);
+			const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel->getCarte(indiceCarte));
+
+			std::cout << "\nVeuillez choisir une borne: ";
+			std::vector<int> bornesPasRemplieUnCote;
+			frontiere.getIndicesBornesPasRemplieUnCote(indiceJoueur, bornesPasRemplieUnCote);
+			if (bornesPasRemplieUnCote.empty()) return;
+			indiceCurrentBorne = joueurActuel->choisirConstrained(bornesPasRemplieUnCote);
+
+			frontiere.addCarteClan(joueurActuel->getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
+			joueurActuel->removeCarte(indiceCarte);
 		}
 	}
-	void PartieTactique::gererCarteTactique(int& indiceCurrentBorne, int& indiceCarte) {
-		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~CARTE TACTIQUE~~~~~~~~~~~~~~~~~~~~\n";
-		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel.getCarte(indiceCarte));
-		if (joueurActuel.getNbCartesTactiqueJouees() > joueurAdverse.getNbCartesTactiqueJouees()) {
-			std::cout << "\nVOUS JOUEZ TROP DE CARTES TACTIQUE! \n";
-			std::cout << "Vous ne pouvez jouer au maximum qu'une seule carte Tactique de plus que votre adversaire.\n";
-			std::cout << "CHOISISSEZ UNE AUTRE CARTE\n"; 
-			std::vector<int> getIndicesCartesClanEnMain;
-			joueurActuel.getIndicesCartesClanEnMain(getIndicesCartesClanEnMain);
-			indiceCarte = joueurActuel.choisirConstrained(getIndicesCartesClanEnMain);
-			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
-			gererCarte(indiceCurrentBorne, indiceCarte);
-			// a suivre si comportement anormal
-			return;
+	void PartieTactique::gererCarteTactique(int& indiceCurrentBorne, int& indiceCarte, int indiceJoueur) {
+		Joueur* joueurActuel = &joueur1;
+		Joueur* joueurAdverse = &joueur2;
+		if (indiceJoueur == 2) {
+			joueurActuel = &joueur2;
+			joueurAdverse = &joueur1;
 		}
+
+		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~CARTE TACTIQUE~~~~~~~~~~~~~~~~~~~~\n";
+		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel->getCarte(indiceCarte));
+		
 		int numTactique = carte->getTypeCarteTactique();
+		joueurActuel->augNbCartesTactiqueJouees();
+		joueurActuel->removeCarte(indiceCarte);
 		switch (numTactique) {
 		case JOKER1:
 			std::cout << "Joker 1: carte Clan dont vous choisissez la couleur et la valeur\n";
-			actionJoker();
+			actionJoker(indiceCurrentBorne , *joueurActuel);
 			break;
 		case JOKER2:
 			std::cout << "Joker 2: carte Clan dont vous choisissez la couleur et la valeur\n";
-			actionJoker();
+			actionJoker(indiceCurrentBorne, *joueurActuel);
 			break;
 		case ESPION:
-			actionEspion();
+			actionEspion(indiceCurrentBorne, *joueurActuel);
 			break;
 		case PORTEBOUCLIER:
-			actionPorteBouclier();
+			actionPorteBouclier(indiceCurrentBorne, *joueurActuel);
 			break;
 		case COLINMAILLLARD:
 			std::cout << "Colin Maillard: C'est la valeur des cartes jouees sur cette borne qui compte,\n";
 			std::cout << "pas des combinaisons\n";
+			indiceCurrentBorne = joueurActuel->choisirIndiceBorne();
 			frontiere.activerColinMaillard(indiceCurrentBorne);
 			break;
 		case COMBATDEBOUE:
 			std::cout << "Combat De Boue: vous devez desormais poser quatre cartes\n";
+			indiceCurrentBorne = joueurActuel->choisirIndiceBorne();
 			frontiere.activerCombatDeBoue(indiceCurrentBorne);
 			break;
 		case CHASSEUR:
-			actionChasseur();
+			actionChasseur(*joueurActuel);
 			defausse.ajouterCarte(carte);
 			break;
 		case STRATEGE:
-			actionStratege();
+			actionStratege(indiceCurrentBorne, *joueurActuel);
 			defausse.ajouterCarte(carte);
 			break;
 		case BANSHEE:
-			actionBanshee();
+			actionBanshee(*joueurActuel, *joueurAdverse);
 			defausse.ajouterCarte(carte);
 			break;
 		case TRAITRE:
-			actionTraitre();
+			actionTraitre(indiceCurrentBorne, *joueurActuel, *joueurAdverse);
 			defausse.ajouterCarte(carte);
 			break;
 		}
 		// Ajoute la gestion de deplacement Colin Maillard & combat de boue.
-		joueurActuel.augNbCartesTactiqueJouees();
-		joueurActuel.removeCarte(indiceCarte);
 		std::cout << "\n~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n";
 		return;
 	}
 	void PartieTactique::lancer() {
-		std::cout << "Vous avez choisi la variante Tactique. Attention: nombreDeCartesChaqueJoueur maintenant = 7 \n";
+		std::cout << "Vous avez choisi la variante Tactique.\n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
 
@@ -281,36 +349,40 @@ namespace SchottenTotten {
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
+		Joueur* joueurActuel = &joueur1;
+		int indiceJoueurActuel{ 1 };
 		while (true) {
-			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees() || piocheClan.getNbCartes() <= 0 ) {
-				//condition sur piocheClan a enlever apres debuggage
+			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees() ) {
 				break;
 			}
 			clear_screen();
 			printAllBornes();
 			printInfoPioche();
-			joueurActuel.printCartes();
-			indiceCurrentBorne = joueurActuel.choisirIndiceBorne();
-			indiceCarte = joueurActuel.choisirIndiceCarte();
-			gererCarte(indiceCurrentBorne, indiceCarte);
-			if (frontiere.estBorneRemplie(indiceCurrentBorne)) {
-				quandBorneRemplie(indiceCurrentBorne, joueurActuel.getNumJoueur());
+			std::cout << "C'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+			joueurActuel->printCartes();
+			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
+			for (int i = 0; i < 9; i++) {
+				if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
+					// si borne complete, et qu'on a pas traite cette borne
+					quandBorneRemplie(i);
+				}
 			}
-			askCarteTactique();
+			askCarteTactique(*joueurActuel);
 			dealCartesClan();
 			
 			/// changer le joueur
-			std::swap(joueurActuel, joueurAdverse);
+			if (indiceJoueurActuel == 1) joueurActuel = &joueur2;
+			else if (indiceJoueurActuel == 2) joueurActuel = &joueur1;
+			indiceJoueurActuel = (indiceJoueurActuel == 1) ? 2 : 1;
 		}
 		printWinner();
 	}
 	void PartieTactique::printInfoPioche() {		
 		std::cout << "\nPioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
 		std::cout << "Pioche de Cartes Tactique : " << piocheTactique.getNbCartes() << " cartes restantes.\n";
-		std::cout << "Nombre de Cartes Tactique que vous avez jouees: " << joueurActuel.getNbCartesTactiqueJouees() << std::endl;
-		std::cout << "Attention: Nombre de Cartes Tactique jouees par votre adversaire: " << joueurAdverse.getNbCartesTactiqueJouees() << std::endl;
+		std::cout << "Nombre de Cartes Tactique que joueur 1 a jouees: " << joueur1.getNbCartesTactiqueJouees() << std::endl;
+		std::cout << "Nombre de Cartes Tactique que joueur 2 a jouees: " << joueur2.getNbCartesTactiqueJouees() << std::endl;
 		defausse.printCartes();
-		std::cout << "\nC'EST LE TOUR DU JOUEUR " << joueurActuel.getNumJoueur() << std::endl;
 	}
 	void PartieTactique::printAllBornes() {
 		char separator = ' ';

@@ -8,6 +8,8 @@
 namespace SchottenTotten {
     template<typename T> T askUserInput(T debut, T fin, const std::string& message) {
         T input{};
+        if (fin < debut) return -1;
+        // cette erreur peut se produire lorsqu'un joueur n'a plus de cartes par exemple
         while (true) {
             std::cout << message;
             if (std::cin >> input) {
@@ -52,6 +54,8 @@ namespace SchottenTotten {
     }
 
     template<typename T>T randomInput(T debut, T fin) {
+        if (fin < debut) return -1;
+        // cette erreur peut se produire lorsqu'un joueur n'a plus de cartes par exemple
         std::random_device rd;
         std::mt19937 rng(rd());
         std::uniform_int_distribution<T> distribution(debut, fin);
@@ -64,5 +68,11 @@ namespace SchottenTotten {
         size_t index = distribution(generator);
 
         return options[index];
+    }
+
+    template<typename T> void printLine(T t, const int& largeur)
+    {
+        char separator = ' ';
+        std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
     }
 }
