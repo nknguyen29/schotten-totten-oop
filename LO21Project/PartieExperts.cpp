@@ -3,10 +3,11 @@
 #include "PartieExperts.h"
 namespace SchottenTotten {
 	void PartieExperts::lancer() {
+		signal(SIGINT, signal_callback_handler); // handle ctrl + c
 		std::cout << "Vous avez choisi la variante Experts. Vous ne pouvez revendiquer une Borne qu'au debut de votre tour.\n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
-
+		if(debug_mode)
 		piocheClan.shufflePioche();
 		piocheTactique.shufflePioche();
 
@@ -24,7 +25,7 @@ namespace SchottenTotten {
 			clear_screen();
 			printAllBornes();
 			printInfoPioche();
-			std::cout << "C'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+			std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
 			joueurActuel->printCartes();
 			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
 			// apres avoir jouee une carte, il faut attendre le debut du prochain tour
@@ -39,9 +40,11 @@ namespace SchottenTotten {
 				listeBornesEvaluer.push_back(indiceCurrentBorne);
 			}
 
-			if (nb_manches > 100) { // debug uniquement
+			// debug
+			if (debug_mode == true) { // debug uniquement
+				clear_screen();
 				std::cout << "\n=================================================\n";
-				std::cout << "\nERREUR ERREUR ERREUR ERREUR ERREUR ERREUR ERREUR\n";
+				std::cout << "\nDEBUG DEBUG DEBUG DEBUG DEBUG DEBUG DEBUG DEBUG\n";
 				printAllBornes();
 				printInfoPioche();
 				std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
@@ -49,13 +52,9 @@ namespace SchottenTotten {
 				joueur1.printCartes();
 				std::cout << "\nCartes joueur 2:\n";
 				joueur2.printCartes();
-				
-				//for (int i = 0; i < 9; i++) {
-					//if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
-					//	// si borne complete, et qu'on a pas traite cette borne
-					//	quandBorneRemplie(i);
-					//}
-				//}
+				StrategieJoueur* manual = new StrategieManuelle();
+				setStrategieJoueur(1, manual);
+				setStrategieJoueur(2, manual);
 				std::cout << "\n=================================================\n";
 				suspendre();
 			}

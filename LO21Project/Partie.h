@@ -28,7 +28,5 @@ namespace SchottenTotten {
 		void printWinner();
 		virtual void lancer();
 		virtual void printAllBornes();
-		static void clear_screen();
-		static void suspendre();
 	};
 }

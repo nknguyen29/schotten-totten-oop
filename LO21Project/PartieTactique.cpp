@@ -344,6 +344,7 @@ namespace SchottenTotten {
 		return;
 	}
 	void PartieTactique::lancer() {
+		signal(SIGINT, signal_callback_handler); // handle ctrl + c
 		std::cout << "Vous avez choisi la variante Tactique.\n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
@@ -363,7 +364,7 @@ namespace SchottenTotten {
 			clear_screen();
 			printAllBornes();
 			printInfoPioche();
-			std::cout << "C'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+			std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
 			joueurActuel->printCartes();
 			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
 			for (int i = 0; i < 9; i++) {
@@ -379,6 +380,25 @@ namespace SchottenTotten {
 			if (indiceJoueurActuel == 1) joueurActuel = &joueur2;
 			else if (indiceJoueurActuel == 2) joueurActuel = &joueur1;
 			indiceJoueurActuel = (indiceJoueurActuel == 1) ? 2 : 1;
+
+			// debug
+			if (debug_mode == true) { // debug uniquement
+				clear_screen();
+				std::cout << "\n=================================================\n";
+				std::cout << "\nDEBUG DEBUG DEBUG DEBUG DEBUG DEBUG DEBUG DEBUG\n";
+				printAllBornes();
+				printInfoPioche();
+				std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+				std::cout << "\nCartes joueur 1:\n";
+				joueur1.printCartes();
+				std::cout << "\nCartes joueur 2:\n";
+				joueur2.printCartes();
+				StrategieJoueur* manual = new StrategieManuelle();
+				setStrategieJoueur(1, manual);
+				setStrategieJoueur(2, manual);
+				std::cout << "\n=================================================\n";
+				suspendre();
+			}
 		}
 		printWinner();
 	}

@@ -42,6 +42,7 @@ namespace SchottenTotten {
 		joueurActuel->removeCarte(indiceCarte);
 	}
 	void Partie::lancer() {
+		signal(SIGINT, signal_callback_handler); // handle ctrl + c
 		std::cout << "Vous avez choisi la variante par defaut\n";
 		suspendre();
 		piocheClan.shufflePioche();
@@ -58,7 +59,7 @@ namespace SchottenTotten {
 			clear_screen();
 			printAllBornes();
 			printInfoPioche();
-			std::cout << "C'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+			std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
 			joueurActuel->printCartes();
 			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
 			if (frontiere.estBorneRemplie(indiceCurrentBorne) && frontiere.getNumGagnant(indiceCurrentBorne) == 0) {
@@ -67,10 +68,29 @@ namespace SchottenTotten {
 			}
 			dealCartesClan();
 
-			/// changer le joueur
+			// changer le joueur
 			if (indiceJoueurActuel == 1) joueurActuel = &joueur2;
 			else if (indiceJoueurActuel == 2) joueurActuel = &joueur1;
 			indiceJoueurActuel = (indiceJoueurActuel == 1) ? 2 : 1;
+
+			// debug
+			if (debug_mode == true) { // debug uniquement
+				clear_screen();
+				std::cout << "\n=================================================\n";
+				std::cout << "\nDEBUG DEBUG DEBUG DEBUG DEBUG DEBUG DEBUG DEBUG\n";
+				printAllBornes();
+				printInfoPioche();
+				std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+				std::cout << "\nCartes joueur 1:\n";
+				joueur1.printCartes();
+				std::cout << "\nCartes joueur 2:\n";
+				joueur2.printCartes();
+				StrategieJoueur* manual = new StrategieManuelle();
+				setStrategieJoueur(1, manual);
+				setStrategieJoueur(2, manual);
+				std::cout << "\n=================================================\n";
+				suspendre();
+			}
 		}
 		printWinner();
 	}
@@ -99,22 +119,6 @@ namespace SchottenTotten {
 		if (troisBornesAdjacentes) std::cout << ", grace a 3 bornes adjacentes gagnees\n";
 		if (cinqBornesDispersees) std::cout << ", grace a 5 bornes dispersees gagnees\n";
 		suspendre();
-	}
-	void Partie::clear_screen() {
-		//pour nettoyer la console
-#ifdef _WIN32
-		std::system("cls");
-#else //POSIX
-		std::system("clear");
-#endif
-	}
-	void Partie::suspendre() {
-		//pour "appuyer sur n'importe quel bouton pour continuer"
-#ifdef _WIN32
-		std::system("pause");
-#else //POSIX
-		std::system("read");
-#endif
 	}
 	
 

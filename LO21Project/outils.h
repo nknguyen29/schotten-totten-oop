@@ -5,6 +5,10 @@
 #include <vector>
 #include <random>
 #include <limits>
+#include <signal.h>
+
+extern bool debug_mode;
+
 namespace SchottenTotten {
     template<typename T> T askUserInput(T debut, T fin, const std::string& message) {
         T input{};
@@ -75,4 +79,30 @@ namespace SchottenTotten {
         char separator = ' ';
         std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
     }
+    static void clear_screen() {
+        //pour nettoyer la console
+        #ifdef _WIN32
+            std::system("cls");
+        #else //POSIX
+            std::system("clear");
+        #endif
+    }
+    static void suspendre() {
+        //pour "appuyer sur n'importe quel bouton pour continuer"
+        #ifdef _WIN32
+            std::system("pause");
+        #else //POSIX
+            std::system("read");
+        #endif
+    }
+
+    static void signal_callback_handler(int signum) {
+        clear_screen();
+        std::cout << "Ctrl+C caught!" << std::endl;
+        std::cout << "Switching to manual mode..." << signum << std::endl;
+        debug_mode = true;
+        suspendre();
+        return;
+    }
+
 }

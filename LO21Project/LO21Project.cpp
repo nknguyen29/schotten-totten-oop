@@ -2,8 +2,10 @@
 #include "Partie.h"
 #include "PartieTactique.h"
 #include "PartieExperts.h"
+
 using namespace SchottenTotten;
 
+bool debug_mode = false;
 int main()
 {
     Partie* partie = nullptr;
