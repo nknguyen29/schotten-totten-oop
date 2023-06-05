@@ -16,7 +16,7 @@ namespace SchottenTotten {
 		Joueur* joueurActuel = &joueur1;
 		int indiceJoueurActuel{ 1 };
 		std::vector<int> listeBornesEvaluer;
-		int manches{ 0 }; // pour debug uniquement
+		int nb_manches{ 0 }; // pour debug uniquement
 		while (true) {
 			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees()) {
 				break;
@@ -39,13 +39,25 @@ namespace SchottenTotten {
 				listeBornesEvaluer.push_back(indiceCurrentBorne);
 			}
 
-			if (manches > 50) { // debug uniquement
-				for (int i = 0; i < 9; i++) {
-					if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
-						// si borne complete, et qu'on a pas traite cette borne
-						quandBorneRemplie(i);
-					}
-				}
+			if (nb_manches > 100) { // debug uniquement
+				std::cout << "\n=================================================\n";
+				std::cout << "\nERREUR ERREUR ERREUR ERREUR ERREUR ERREUR ERREUR\n";
+				printAllBornes();
+				printInfoPioche();
+				std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
+				std::cout << "\nCartes joueur 1:\n";
+				joueur1.printCartes();
+				std::cout << "\nCartes joueur 2:\n";
+				joueur2.printCartes();
+				
+				//for (int i = 0; i < 9; i++) {
+					//if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
+					//	// si borne complete, et qu'on a pas traite cette borne
+					//	quandBorneRemplie(i);
+					//}
+				//}
+				std::cout << "\n=================================================\n";
+				suspendre();
 			}
 
 			askCarteTactique(*joueurActuel);
@@ -55,7 +67,7 @@ namespace SchottenTotten {
 			if (indiceJoueurActuel == 1) joueurActuel = &joueur2;
 			else if (indiceJoueurActuel == 2) joueurActuel = &joueur1;
 			indiceJoueurActuel = (indiceJoueurActuel == 1) ? 2 : 1;
-			manches++;
+			nb_manches++;
 		}
 		printWinner();
 	}

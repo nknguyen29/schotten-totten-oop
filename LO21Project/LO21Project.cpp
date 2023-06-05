@@ -37,13 +37,3 @@ int main()
     partie->lancer();
     return 0;
 }
-
-int debug() {
-    PiocheTactique* p = new PiocheTactique;
-    p->shufflePioche();
-    for (int i = 0; i < 10; i++) {
-        p->piocher()->print();
-    }
-    Partie::suspendre();
-    return 0;
-}

@@ -9,11 +9,16 @@ namespace SchottenTotten {
 			std::cout << "Il ne reste plus de cartes Tactique dans la pioche\n";
 			return;
 		}
+		if (joueurActuel.getNbCartes() >= nombreDeCartesChaqueJoueur) {
+			std::cout << "\nVous avez deja trop de cartes\n";
+			return;
+		}
 		else {
 			// Demander si user veut tirer une carte de la pioche Tactique
 			int tactiqueOui{ joueurActuel.choisirSiTirerCarteTactique() };
 			if (tactiqueOui == 1) {
-				joueurActuel.addCarte(piocheTactique.piocher());
+				const Carte* carte = piocheTactique.piocher();
+				joueurActuel.addCarte(carte);
 			}
 		}
 	}
@@ -247,7 +252,7 @@ namespace SchottenTotten {
 		}
 		if (joueurActuel->getNbCartesTactiqueJouees() > joueurAdverse->getNbCartesTactiqueJouees()) {
 			// Si le joueur a joue trop de cartes tactique
-			std::cout << "Veuillez choisir une carte Clan\n";
+			std::cout << "\nVeuillez choisir une carte Clan\n";
 			std::vector<int> getIndicesCartesClanEnMain;
 			joueurActuel->getIndicesCartesClanEnMain(getIndicesCartesClanEnMain);
 			if (getIndicesCartesClanEnMain.empty()) return;
@@ -425,6 +430,7 @@ namespace SchottenTotten {
 					printLine("\033[48;5;14m\033[38;5;16mJOUER 1\033[0m   ", largeur);
 				else if (frontiere.getNumGagnant(i) == 2)
 					printLine("\033[48;5;14m\033[38;5;16mJOUER 2\033[0m   ", largeur);
+				else printLine("=READY=", largeur);
 			}
 			else if (frontiere.getBorne(i)->statusColinMaillard()) printLine("\033[48;5;202m\033[38;5;231m=COLIN=\033[0m   ", largeur);
 			//print "=COLIN="

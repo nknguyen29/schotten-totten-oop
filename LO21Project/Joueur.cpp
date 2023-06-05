@@ -19,6 +19,7 @@ namespace SchottenTotten {
         }
         cartesEnMain.push_back(carte);
         nbCartesEnMain[carte->quelTypeCarte()]++;
+        return;
     }
     void Joueur::getIndicesCartesClanEnMain(std::vector<int>& getIndicesCartesClanEnMain) {
         int i{ 0 };
