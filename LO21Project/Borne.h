@@ -21,11 +21,17 @@ namespace SchottenTotten {
 		}
 		
 		bool isCompleteUnJoueur(int indiceJoueur) const {
-			//vrifier si cette borne est remplie dun cote
+			//vrifier si cette borne est remplie dun cote, en specifiant un numJoueur
 			int resultat{ 0 };
 			if (indiceJoueur == 1) return (cartesClan_j1.getNbCartes() == nbMaxiCartes);
 			else if (indiceJoueur == 2) return (cartesClan_j2.getNbCartes() == nbMaxiCartes);
 		}
+
+		bool isCompleteUnJoueur() const {
+			//vrifier si cette borne est remplie dun cote
+			return (cartesClan_j1.getNbCartes() == nbMaxiCartes || nbMaxiCartes == cartesClan_j2.getNbCartes());
+		}
+
 		bool estVide(int indiceJoueur) const {
 			int resultat{ 0 };
 			if (indiceJoueur == 1) return (cartesClan_j1.getNbCartes() <= 0);

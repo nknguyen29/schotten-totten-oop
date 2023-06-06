@@ -397,6 +397,7 @@ namespace SchottenTotten {
 				setStrategieJoueur(1, manual);
 				setStrategieJoueur(2, manual);
 				std::cout << "\n=================================================\n";
+				debug_mode = false;
 				suspendre();
 			}
 		}

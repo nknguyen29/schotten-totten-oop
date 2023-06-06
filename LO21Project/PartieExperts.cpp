@@ -35,9 +35,12 @@ namespace SchottenTotten {
 				quandBorneRemplie(ancienIndiceBorne);
 				listeBornesEvaluer.pop_back();
 			}
-			else if (frontiere.estBorneRemplie(indiceCurrentBorne) && frontiere.getNumGagnant(indiceCurrentBorne) == 0) {
-				// si borne complete, et qu'on a pas traite cette borne
-				listeBornesEvaluer.push_back(indiceCurrentBorne);
+
+			for (int i = 0; i < 9; i++) {
+				if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
+					// si borne complete, et qu'on a pas traite cette borne
+					listeBornesEvaluer.push_back(i);
+				}
 			}
 
 			// debug
@@ -56,6 +59,7 @@ namespace SchottenTotten {
 				setStrategieJoueur(1, manual);
 				setStrategieJoueur(2, manual);
 				std::cout << "\n=================================================\n";
+				debug_mode = false;
 				suspendre();
 			}
 

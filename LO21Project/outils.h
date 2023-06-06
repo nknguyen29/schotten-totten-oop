@@ -7,9 +7,37 @@
 #include <limits>
 #include <signal.h>
 
+#include <thread>
+#include <chrono>
+
+#ifdef _WIN32
+    constexpr auto OPERATING_SYSTEM = "Windows";
+#else // assuming POSIX
+    constexpr auto OPERATING_SYSTEM = "POSIX";
+#endif
+
+constexpr int TIME_AI_SLEEPS_MILLISECONDS = 0; 
+// pour changer le nombre de milliseconds que l'IA attendra après avoir fait un choix.
+
+
 extern bool debug_mode;
 
 namespace SchottenTotten {
+    static void clear_screen() {
+        //pour nettoyer la console
+        if(OPERATING_SYSTEM == "Windows")
+                std::system("cls");
+        else //POSIX
+                std::system("clear");
+    }
+    static void suspendre() {
+        //pour "appuyer sur n'importe quel bouton pour continuer"
+        if (OPERATING_SYSTEM == "Windows")
+                std::system("pause");
+        else //POSIX
+                std::system("read");
+    }
+
     template<typename T> T askUserInput(T debut, T fin, const std::string& message) {
         T input{};
         if (fin < debut) return -1;
@@ -63,6 +91,9 @@ namespace SchottenTotten {
         std::random_device rd;
         std::mt19937 rng(rd());
         std::uniform_int_distribution<T> distribution(debut, fin);
+        std::cout << "\nChoix: " << distribution(rng) << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_AI_SLEEPS_MILLISECONDS));
+        //suspendre();
         return distribution(rng);
     }
     template<typename T>T randomInputConstrained(const std::vector<T>& options) {
@@ -70,7 +101,9 @@ namespace SchottenTotten {
         std::mt19937 generator(rd());
         std::uniform_int_distribution<size_t> distribution(0, options.size() - 1);
         size_t index = distribution(generator);
-
+        std::cout << "\nOptions[index]: " << options[index] << std::endl;
+        std::this_thread::sleep_for(std::chrono::milliseconds(TIME_AI_SLEEPS_MILLISECONDS));
+        //suspendre();
         return options[index];
     }
 
@@ -79,27 +112,11 @@ namespace SchottenTotten {
         char separator = ' ';
         std::cout << std::left << std::setw(largeur) << std::setfill(separator) << t;
     }
-    static void clear_screen() {
-        //pour nettoyer la console
-        #ifdef _WIN32
-            std::system("cls");
-        #else //POSIX
-            std::system("clear");
-        #endif
-    }
-    static void suspendre() {
-        //pour "appuyer sur n'importe quel bouton pour continuer"
-        #ifdef _WIN32
-            std::system("pause");
-        #else //POSIX
-            std::system("read");
-        #endif
-    }
-
+    
     static void signal_callback_handler(int signum) {
         clear_screen();
         std::cout << "Ctrl+C caught!" << std::endl;
-        std::cout << "Switching to manual mode..." << signum << std::endl;
+        std::cout << "Switching to manual/debug mode..." << signum << std::endl;
         debug_mode = true;
         suspendre();
         return;

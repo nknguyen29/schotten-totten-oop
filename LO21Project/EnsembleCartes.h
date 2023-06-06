@@ -10,7 +10,6 @@ namespace SchottenTotten {
 
 	class EnsembleCartes { 
 		std::vector<const CarteClan*> cartes;
-		bool isComplete { false }; // TODO pour chaque méthode de cette classe, il faudrait d'abord faire la vérification s'il s'agit bien d'une combinaison complète
 	public:
 		int sommeSuite() const;
 		bool memeCouleur() const;

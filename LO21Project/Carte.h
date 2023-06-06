@@ -1,7 +1,6 @@
 #pragma once
 #include "outils.h"
 
-// Pour l'instant cette classe represente la classe CarteClan.
 namespace SchottenTotten {
     enum TypeCarte { CLAN, TACTIQUE };
     class Carte {
