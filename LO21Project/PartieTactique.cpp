@@ -176,10 +176,11 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "||        Prenez une carte de VOTRE COTE       ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorneAuDebut)->getNbCartesCombi(indiceJoueur), "Choisissez une carte: ")};
+		joueurActuel.printCartes();
+		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorneAuDebut)->getNbCartesClan(indiceJoueur), "Choisissez une carte: ")};
 		--indiceCarte; //car carte commence par 0
 		const CarteClan* carte = frontiere.getCarte(indiceJoueur, indiceBorneAuDebut, indiceCarte);
-		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
+		std::cout << "Vous avez pris la carte " << *carte << std::endl;
 		std::cout << "Vous voulez la deplacer ou? \n";
 		std::cout << "1. Dans une autre borne\n";
 		std::cout << "2. Dans la poubelle\n";
@@ -209,10 +210,11 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorne)->getNbCartesCombi(indiceAdverse), "Choisissez une carte: ") };
+		joueurAdverse.printCartes();
+		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorne)->getNbCartesClan(indiceAdverse), "Choisissez une carte: ") };
 		--indiceCarte; //car carte commence par 0
 		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorne, indiceCarte);
-		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
+		std::cout << "Vous avez pris la carte " << *carte << std::endl;
 		defausse.ajouterCarte(carte);
 		frontiere.removeCarte(indiceAdverse, indiceBorne, indiceCarte);
 	}
@@ -228,10 +230,11 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorneAuDebut)->getNbCartesCombi(indiceAdverse), "Choisissez une carte: ") };
+		joueurAdverse.printCartes();
+		int indiceCarte{ joueurActuel.choisir(1, frontiere.getBorne(indiceBorneAuDebut)->getNbCartesClan(indiceAdverse), "Choisissez une carte: ") };
 		--indiceCarte; //car carte commence par 0
 		const CarteClan* carte = frontiere.getCarte(indiceAdverse, indiceBorneAuDebut, indiceCarte);
-		std::cout << "Vous avez pris la carte " << carte->getPuissance() << " " << carte->getCouleur() << std::endl;
+		std::cout << "Vous avez pris la carte " << *carte << std::endl;
 		std::cout << "Maintenant vous pouvez lutiliser. Veuillez choisir une borne pour la placer\n";
 
 		std::cout << "\nVeuillez choisir une borne: ";
@@ -264,21 +267,19 @@ namespace SchottenTotten {
 		// cette erreur peut se produire lorsqu'un joueur n'a plus de cartes par exemple
 		if (indiceCarte == -1) return;
 
-		const CarteTactique* carte = dynamic_cast<const CarteTactique*>(joueurActuel->getCarte(indiceCarte));
-		if (carte != nullptr) {
+		const Carte* carte = joueurActuel->getCarte(indiceCarte);
+		if(carte->quelTypeCarte() == TACTIQUE) {
 			gererCarteTactique(indiceCurrentBorne, indiceCarte, indiceJoueur);
 			return;
 		}
 		else {
-			const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel->getCarte(indiceCarte));
-
+			const CarteClan* carteClan = dynamic_cast<const CarteClan*>(carte);
 			std::cout << "\nVeuillez choisir une borne: ";
 			std::vector<int> bornesPasRemplieUnCote;
 			frontiere.getIndicesBornesPasRemplieUnCote(indiceJoueur, bornesPasRemplieUnCote);
 			if (bornesPasRemplieUnCote.empty()) return;
 			indiceCurrentBorne = joueurActuel->choisirConstrained(bornesPasRemplieUnCote);
-
-			frontiere.addCarteClan(joueurActuel->getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
+			frontiere.addCarteClan(joueurActuel->getNumJoueur(), indiceCurrentBorne, carteClan); //checkpoint2
 			joueurActuel->removeCarte(indiceCarte);
 		}
 	}
@@ -409,6 +410,7 @@ namespace SchottenTotten {
 		std::cout << "Nombre de Cartes Tactique que joueur 1 a jouees: " << joueur1.getNbCartesTactiqueJouees() << std::endl;
 		std::cout << "Nombre de Cartes Tactique que joueur 2 a jouees: " << joueur2.getNbCartesTactiqueJouees() << std::endl;
 		defausse.printCartes();
+		// to do: debug
 	}
 	void PartieTactique::printAllBornes() {
 		char separator = ' ';

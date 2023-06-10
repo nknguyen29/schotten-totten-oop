@@ -22,7 +22,12 @@ namespace SchottenTotten {
 		const CarteClan* getCarte(int indexCarte);
 		void removeCarte(int indexCarte) { cartes.erase(cartes.begin() + indexCarte); }
 
-		size_t getNbCartes() const { return cartes.size(); }
+		int getNbCartes() const { 
+			int nbCartes = static_cast<int>(cartes.size());
+			return nbCartes;
+		}
 		void print() const;
+
+		EnsembleCartes() = default;
 	};
 }

@@ -15,11 +15,9 @@ namespace SchottenTotten {
 		}
 		void printCartes() {
 			std::cout << "Defausse: \n";
-			int i{ 0 };
-			for (const Carte* carte : defausse) {
+			for (int i = 0; i < defausse.size(); i++) {
 				std::cout << i << ".  ";
-				carte->print();
-				++i;
+				defausse[i]->print();
 			}
 		}
 	};

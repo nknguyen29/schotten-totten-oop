@@ -30,8 +30,10 @@ namespace SchottenTotten {
 	}
 
 	const CarteClan* Borne::getCarte(int indexJoueur, int indexCarte) {
-		if (indexJoueur == 1) return cartesClan_j1.getCarte(indexCarte);
-		else if (indexJoueur == 2) cartesClan_j2.getCarte(indexCarte);
+		const CarteClan* carte = nullptr;
+		if (indexJoueur == 1) carte = cartesClan_j1.getCarte(indexCarte);
+		else if (indexJoueur == 2) carte = cartesClan_j2.getCarte(indexCarte);
+		return carte;
 	}
 	void Borne::removeCarte(int indexJoueur, int indexCarte){
 		if (indexJoueur == 1) cartesClan_j1.removeCarte(indexCarte);

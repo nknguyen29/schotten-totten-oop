@@ -4,7 +4,7 @@
 
 namespace SchottenTotten {
     PiocheClan::PiocheClan() {
-        const size_t taillePioche = 54; // taille de la pioche du jeu classique
+        const int taillePioche = 54; // taille de la pioche du jeu classique
         initialPioche = new const CarteClan * [taillePioche];
         int i = 0;
         for (int puissance = UN; puissance <= NEUF; puissance++) {

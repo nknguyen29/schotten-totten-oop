@@ -4,7 +4,7 @@
 
 namespace SchottenTotten {
     PiocheTactique::PiocheTactique() {
-        const size_t taillePioche = 10; // taille de la pioche Tactique
+        const int taillePioche = 10; // taille de la pioche Tactique
         initialPioche = new const CarteTactique * [taillePioche];
         int i = 0;
         for (int typeTactique = JOKER1; typeTactique <= TRAITRE; typeTactique++) {

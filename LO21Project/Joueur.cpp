@@ -41,6 +41,12 @@ namespace SchottenTotten {
         nbCartesEnMain[carte->quelTypeCarte()]--;
     }
     const Carte* Joueur::getCarte(int index) {
-        return cartesEnMain[index];
+        try {
+            return cartesEnMain.at(index);
+        }
+        catch (const std::out_of_range& e) {
+            std::cout << "Error: " << e.what() << std::endl;
+            return nullptr;
+        }
     }
 }

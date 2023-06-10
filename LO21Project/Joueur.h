@@ -22,7 +22,10 @@ namespace SchottenTotten {
         int getNbClan() const { return nbCartesEnMain[CLAN]; }
         int getNbTactique() const { return nbCartesEnMain[TACTIQUE]; }
         // a changer plus tard, est-ce qu'on utilise plutot un enum?
-        int getNbCartes() const { return cartesEnMain.size(); }
+        int getNbCartes() const { 
+            int nbCartes = static_cast<int>(cartesEnMain.size());
+            return nbCartes;
+        }
         const Carte* getCarte(int index); // const ou pas?
 
         void getIndicesCartesClanEnMain(std::vector<int>& getVecteurCartesClan);

@@ -39,3 +39,4 @@ int main()
     partie->lancer();
     return 0;
 }
+

@@ -25,7 +25,10 @@ namespace SchottenTotten {
             }
             else return nullptr;
         }
-        size_t getNbCartes() { return pioche.size(); }
+        int getNbCartes() { 
+            int nbCartes = static_cast<int>(pioche.size());
+            return nbCartes;
+        }
         ~Pioche(){ delete[] initialPioche; }
     };
 }

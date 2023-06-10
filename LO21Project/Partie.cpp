@@ -144,7 +144,7 @@ namespace SchottenTotten {
 					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << *frontiere.getCarte(1, indiceBorne, indiceCarte);
 				}
 				std::cout << std::endl;
-			}
+		}
 
 		printLine("=======", largeur);
 		// print "=======" pour separer les 2 joueurs, ou print le nom de joueur gagnant
@@ -162,7 +162,7 @@ namespace SchottenTotten {
 		// Print chaque ligne de joueur 2
 		for (int indiceCarte = 0; indiceCarte < 3; indiceCarte++) {
 			std::string str{ "CARTE " };
-			str += std::to_string(indiceCarte + 1); // pour print "CARTE 1"
+			str += std::to_string(indiceCarte + 1); 
 			printLine(str, largeur);
 			for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
 				std::cout << std::setw(largeur) << std::left << std::setfill(separator) << *frontiere.getCarte(2, indiceBorne, indiceCarte);

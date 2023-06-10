@@ -25,14 +25,14 @@ extern bool debug_mode;
 namespace SchottenTotten {
     static void clear_screen() {
         //pour nettoyer la console
-        if(OPERATING_SYSTEM == "Windows")
+        if(std::string(OPERATING_SYSTEM) == "Windows")
                 std::system("cls");
         else //POSIX
                 std::system("clear");
     }
     static void suspendre() {
         //pour "appuyer sur n'importe quel bouton pour continuer"
-        if (OPERATING_SYSTEM == "Windows")
+        if (std::string(OPERATING_SYSTEM) == "Windows")
                 std::system("pause");
         else //POSIX
                 std::system("read");
@@ -70,7 +70,7 @@ namespace SchottenTotten {
             }
             std::cout << std::endl;
 
-            T choix;
+            T choix{};
             if (std::cin >> choix) {
                 // Check if the choice is within the list of options
                 auto it = std::find(options.begin(), options.end(), choix);
@@ -99,9 +99,9 @@ namespace SchottenTotten {
     template<typename T>T randomInputConstrained(const std::vector<T>& options) {
         std::random_device rd;
         std::mt19937 generator(rd());
-        std::uniform_int_distribution<size_t> distribution(0, options.size() - 1);
-        size_t index = distribution(generator);
-        std::cout << "\nOptions[index]: " << options[index] << std::endl;
+        std::uniform_int_distribution<T> distribution(0, options.size() - 1);
+        T index = distribution(generator);
+        std::cout << "\nChoix entre options: " << options[index] << std::endl;
         std::this_thread::sleep_for(std::chrono::milliseconds(TIME_AI_SLEEPS_MILLISECONDS));
         //suspendre();
         return options[index];
@@ -114,11 +114,7 @@ namespace SchottenTotten {
     }
     
     static void signal_callback_handler(int signum) {
-        clear_screen();
-        std::cout << "Ctrl+C caught!" << std::endl;
-        std::cout << "Switching to manual/debug mode..." << signum << std::endl;
         debug_mode = true;
-        suspendre();
         return;
     }
 

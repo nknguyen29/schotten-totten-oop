@@ -17,7 +17,8 @@ namespace SchottenTotten {
     class StrategieRandom : public StrategieJoueur {
     public:
         int choisirIndiceCarte(int nbCartesEnMain) override {
-            int indiceCarte{ randomInput<int>(0, nbCartesEnMain-1) };
+            int nbCartesEnMainInt = static_cast<int>(nbCartesEnMain);
+            int indiceCarte{ randomInput<int>(0, nbCartesEnMainInt -1) };
             return indiceCarte;
         }
         int choisirIndiceBorne() override {
@@ -37,7 +38,7 @@ namespace SchottenTotten {
             return randomInput<int>(debut, fin) ;
         }
         int choisirConstrained(const std::vector<int>& options) {
-            return randomInputConstrained(options);
+            return randomInputConstrained<int>(options);
         }
     };
 
@@ -45,7 +46,8 @@ namespace SchottenTotten {
     public:
         int choisirIndiceCarte(int nbCartesEnMain) override {
             std::cout << std::endl;
-            int indiceCarte{ askUserInput<int>(0, nbCartesEnMain-1, "Veuillez choisir une carte: ") };
+            int nbCartesEnMainInt = static_cast<int>(nbCartesEnMain);
+            int indiceCarte{ askUserInput<int>(0, nbCartesEnMainInt -1, "Veuillez choisir une carte: ") };
             return indiceCarte;
         }
         int choisirIndiceBorne() override {
@@ -71,7 +73,7 @@ namespace SchottenTotten {
             return askUserInput<int>(debut, fin, message);
         }
         int choisirConstrained(const std::vector<int>& options) {
-            return askUserInputConstrained(options);
+            return askUserInputConstrained<int>(options);
         }
     };
 

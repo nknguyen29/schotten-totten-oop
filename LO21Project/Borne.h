@@ -22,7 +22,6 @@ namespace SchottenTotten {
 		
 		bool isCompleteUnJoueur(int indiceJoueur) const {
 			//vrifier si cette borne est remplie dun cote, en specifiant un numJoueur
-			int resultat{ 0 };
 			if (indiceJoueur == 1) return (cartesClan_j1.getNbCartes() == nbMaxiCartes);
 			else if (indiceJoueur == 2) return (cartesClan_j2.getNbCartes() == nbMaxiCartes);
 		}
@@ -33,7 +32,6 @@ namespace SchottenTotten {
 		}
 
 		bool estVide(int indiceJoueur) const {
-			int resultat{ 0 };
 			if (indiceJoueur == 1) return (cartesClan_j1.getNbCartes() <= 0);
 			else if (indiceJoueur == 2) return (cartesClan_j2.getNbCartes() <= 0);
 		}
@@ -41,9 +39,10 @@ namespace SchottenTotten {
 		void setNumGagnant(int num) { numGagnant = num; } // "1" ou "2" pour joueur 1 ou 2.
 		int getNumGagnant() const { return numGagnant; }
 		int getNbMaxiCartes() const { return nbMaxiCartes; }
-		size_t getNbCartesCombi1() const { return cartesClan_j1.getNbCartes(); }
-		size_t getNbCartesCombi2() const { return cartesClan_j2.getNbCartes(); }
-		int getNbCartesCombi(int indiceJoueur) {
+		int getNbCartesClan1() const { return cartesClan_j1.getNbCartes(); }
+		int getNbCartesClan2() const { return cartesClan_j2.getNbCartes(); }
+
+		int getNbCartesClan(int indiceJoueur) const {
 			if (indiceJoueur == 1) return cartesClan_j1.getNbCartes();
 			else if (indiceJoueur == 2) return cartesClan_j2.getNbCartes();
 		}
@@ -66,6 +65,8 @@ namespace SchottenTotten {
 
 		int quiGagne();
 
+
+		Borne() = default;
 	};
 
 }
