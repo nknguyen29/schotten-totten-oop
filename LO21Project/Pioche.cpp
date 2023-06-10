@@ -1,4 +1,4 @@
-#include "PiocheClan.h"
+#include "Pioche.h"
 #include <algorithm>
 #include <random>
 
@@ -21,4 +21,19 @@ namespace SchottenTotten {
         delete[] initialPioche;
     }
 
+    PiocheTactique::PiocheTactique() {
+        const int taillePioche = 10; // taille de la pioche Tactique
+        initialPioche = new const CarteTactique * [taillePioche];
+        int i = 0;
+        for (int typeTactique = JOKER1; typeTactique <= TRAITRE; typeTactique++) {
+            CarteTactique* carte = new CarteTactique(static_cast<Capacite>(typeTactique));
+            pioche.push_back(carte);
+            initialPioche[i] = carte;
+            ++i;
+        }
+    }
+
+    PiocheTactique::~PiocheTactique() {
+        delete[] initialPioche;
+    }
 }

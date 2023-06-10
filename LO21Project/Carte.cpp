@@ -17,7 +17,7 @@ namespace SchottenTotten {
 		const std::string nameCouleur[] = { "VERT", "BLEU", "ROUGE", "JAUNE", "VIOLET", "BRUN" };
 		return strm << nameCouleur[couleur];
 	}
-	std::ostream& operator<< (std::ostream& strm, TypeCarteTactique tac)
+	std::ostream& operator<< (std::ostream& strm, Capacite tac)
 	{
 		const std::string typeTactique[] = { "JOKER1", "JOKER2", "ESPION", "PORTEBOUCLIER", "COLINMAILLLARD", "COMBATDEBOUE", "CHASSEUR", "STRATEGE", "BANSHEE", "TRAITRE" };
 		return strm << typeTactique[tac];

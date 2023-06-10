@@ -137,8 +137,7 @@
     <ClCompile Include="Partie.cpp" />
     <ClCompile Include="PartieExperts.cpp" />
     <ClCompile Include="PartieTactique.cpp" />
-    <ClCompile Include="PiocheClan.cpp" />
-    <ClCompile Include="PiocheTactique.cpp" />
+    <ClCompile Include="Pioche.cpp" />
     <ClCompile Include="Frontiere.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -152,8 +151,6 @@
     <ClInclude Include="PartieExperts.h" />
     <ClInclude Include="PartieTactique.h" />
     <ClInclude Include="Pioche.h" />
-    <ClInclude Include="PiocheClan.h" />
-    <ClInclude Include="PiocheTactique.h" />
     <ClInclude Include="Frontiere.h" />
     <ClInclude Include="StrategieJoueur.h" />
   </ItemGroup>

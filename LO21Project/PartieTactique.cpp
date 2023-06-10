@@ -350,8 +350,8 @@ namespace SchottenTotten {
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
 
-		piocheClan.shufflePioche();
-		piocheTactique.shufflePioche();
+		piocheClan.melanger();
+		piocheTactique.melanger();
 
 		dealCartesClan();
 		int indiceCurrentBorne{ 0 };

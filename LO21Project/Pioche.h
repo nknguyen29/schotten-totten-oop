@@ -2,7 +2,7 @@
 #include <vector>
 #include <algorithm>
 #include <random>
-#include "carte.h"
+#include "Carte.h"
 
 namespace SchottenTotten {
     template <typename TypeCarte> // class template
@@ -12,7 +12,7 @@ namespace SchottenTotten {
         std::vector<const TypeCarte*> pioche;
     public:
         void addToPioche(const TypeCarte* carte) { pioche.push_back(carte); }
-        void shufflePioche() {
+        void melanger() {
             static std::random_device rd;
             static std::mt19937 rng(rd());
             std::shuffle(pioche.begin(), pioche.end(), rng);
@@ -30,5 +30,17 @@ namespace SchottenTotten {
             return nbCartes;
         }
         ~Pioche(){ delete[] initialPioche; }
+    };
+
+    class PiocheClan : public Pioche<CarteClan> {
+    public:
+        PiocheClan();
+        ~PiocheClan();
+    };
+
+    class PiocheTactique : public Pioche<CarteTactique> {
+    public:
+        PiocheTactique();
+        ~PiocheTactique();
     };
 }

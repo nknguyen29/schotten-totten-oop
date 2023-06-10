@@ -35,19 +35,19 @@ namespace SchottenTotten {
         friend std::ostream& operator<< (std::ostream& strm, const CarteClan& carte);
     };
 
-    enum TypeCarteTactique {
+    enum Capacite {
         JOKER1, JOKER2, ESPION, PORTEBOUCLIER, COLINMAILLLARD, COMBATDEBOUE, CHASSEUR, STRATEGE, BANSHEE, TRAITRE
     };
-    std::ostream& operator<< (std::ostream& strm, TypeCarteTactique tac);
+    std::ostream& operator<< (std::ostream& strm, Capacite tac);
     
     class CarteTactique : public Carte {
-        TypeCarteTactique typeTactique;
+        Capacite typeTactique;
     public:
         void print() const;
         TypeCarte quelTypeCarte() const;
-        TypeCarteTactique getTypeCarteTactique() const { return typeTactique; }
+        Capacite getTypeCarteTactique() const { return typeTactique; }
         CarteTactique() = default;
-        CarteTactique(TypeCarteTactique n) : typeTactique(n) {}
+        CarteTactique(Capacite n) : typeTactique(n) {}
         friend std::ostream& operator<< (std::ostream& strm, const CarteTactique& carte);
     };
 

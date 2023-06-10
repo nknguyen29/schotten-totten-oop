@@ -2,8 +2,7 @@
 #include "outils.h"
 #include "Joueur.h"
 #include "Frontiere.h"
-#include "PiocheClan.h"
-#include "PiocheTactique.h"
+#include "Pioche.h"
 #include "StrategieJoueur.h"
 #include "Defausse.h"
 

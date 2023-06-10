@@ -30,13 +30,10 @@
     <ClCompile Include="Frontiere.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="PiocheClan.cpp">
+    <ClCompile Include="Pioche.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Partie.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="PiocheTactique.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="PartieTactique.cpp">
@@ -62,13 +59,7 @@
     <ClInclude Include="Frontiere.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="PiocheClan.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Partie.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="PiocheTactique.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Carte.h">
