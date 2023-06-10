@@ -2,6 +2,10 @@
 #include "outils.h"
 
 namespace SchottenTotten {
+    class Frontiere;
+    class Joueur;
+    class Partie;
+
     enum TypeCarte { CLAN, TACTIQUE };
     class Carte {
     public:
@@ -50,7 +54,6 @@ namespace SchottenTotten {
         CarteTactique(Capacite n) : typeTactique(n) {}
         friend std::ostream& operator<< (std::ostream& strm, const CarteTactique& carte);
     };
-
 }
 
 

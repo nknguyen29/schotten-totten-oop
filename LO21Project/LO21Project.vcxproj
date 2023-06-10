@@ -138,7 +138,6 @@
     <ClCompile Include="PartieExperts.cpp" />
     <ClCompile Include="PartieTactique.cpp" />
     <ClCompile Include="Pioche.cpp" />
-    <ClCompile Include="Frontiere.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Borne.h" />
@@ -151,7 +150,6 @@
     <ClInclude Include="PartieExperts.h" />
     <ClInclude Include="PartieTactique.h" />
     <ClInclude Include="Pioche.h" />
-    <ClInclude Include="Frontiere.h" />
     <ClInclude Include="StrategieJoueur.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

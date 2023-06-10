@@ -2,6 +2,12 @@
 constexpr int LONGUEUR_AFFICHAGE = 7;
 
 namespace SchottenTotten {
+	TypeCarte CarteClan::quelTypeCarte() const {
+		return CLAN;
+	}
+	TypeCarte CarteTactique::quelTypeCarte() const {
+		return TACTIQUE;
+	}
 	void CarteClan::print() const {
 		std::cout << *this;
 	}
@@ -61,12 +67,6 @@ namespace SchottenTotten {
 			strm << std::left << std::setw(LONGUEUR_AFFICHAGE) << carte.typeTactique << "\033[0m   ";
 		}
 		return strm;
-	}
-	TypeCarte CarteClan::quelTypeCarte() const {
-		return CLAN;
-	}
-	TypeCarte CarteTactique::quelTypeCarte() const {
-		return TACTIQUE;
 	}
 }
 

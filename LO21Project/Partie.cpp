@@ -4,6 +4,19 @@
 #include <string>
 
 namespace SchottenTotten {
+	// Singleton:
+	Partie* Partie::instanceUnique = nullptr;
+	Partie& Partie::donneInstance(){
+		if (instanceUnique == nullptr) instanceUnique = new Partie;
+		return *instanceUnique;
+	}
+	void Partie::libereInstance() {
+		delete instanceUnique;
+		instanceUnique = nullptr;
+	}
+	Partie::~Partie() {};
+	// end Singleton.
+
 	void Partie::printInfoPioche() {
 		std::cout << "\nPioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";
 	}
@@ -21,6 +34,52 @@ namespace SchottenTotten {
 			}
 		}
 	}
+
+	void Partie::getIndicesBornesJoueesUnCote(int indiceJoueur, std::vector<int>& bornesJoueesUnCote) {
+		for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
+			if (!(bornes[indiceBorne].estVide(indiceJoueur))) {
+				bornesJoueesUnCote.push_back(indiceBorne);
+			}
+		}
+	}
+	void Partie::getIndicesBornesPasRevendiquees(std::vector<int>& bornesNonRevendiquees) {
+		for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
+			if (!(bornes[indiceBorne].isComplete())) {
+				bornesNonRevendiquees.push_back(indiceBorne);
+			}
+		}
+	}
+	void Partie::getIndicesBornesPasRemplieUnCote(int indiceJoueur, std::vector<int>& getBornesPasRemplieUnCote) {
+		for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
+			if (!(bornes[indiceBorne].isCompleteUnJoueur(indiceJoueur))) {
+				getBornesPasRemplieUnCote.push_back(indiceBorne);
+			}
+		}
+	}
+	int Partie::quiGagneCinqBornesDispersees() {
+		// retourne 1 si joueur 1 a gagne, 2 si joueur 2 a gagne, et 0 si aucun joueur a gagne
+		int compteurNbBornesGagneesJoueur1{ 0 };
+		int compteurNbBornesGagneesJoueur2{ 0 };
+		for (int i = 0; i < bornes.size(); i++) {
+			if (bornes[i].getNumGagnant() == 1) compteurNbBornesGagneesJoueur1++;
+			else if (bornes[i].getNumGagnant() == 2) compteurNbBornesGagneesJoueur2++;
+		}
+		if (compteurNbBornesGagneesJoueur1 >= 5) return 1; // joueur 1 a gagne
+		else if (compteurNbBornesGagneesJoueur2 >= 5) return 2; // joueur 2 a gagne
+		else return 0;
+	}
+	int Partie::quiGagneTroisBornesAdjacentes() {
+		// retourne 1 si joueur 1 a gagne, 2 si joueur 2 a gagne, et 0 si aucun joueur a gagne
+		for (int i = 0; i < bornes.size() - 2; i++) {
+			if (bornes[i].getNumGagnant() == bornes[i + 1].getNumGagnant()\
+				&& bornes[i + 1].getNumGagnant() == bornes[i + 2].getNumGagnant()) {
+				if (bornes[i].getNumGagnant() == 1) return 1;
+				else if (bornes[i].getNumGagnant() == 2) return 2;
+			}
+		}
+		return 0;
+	}
+
 	void Partie::gererCarte(int& indiceCurrentBorne, int& indiceCarte, int indiceJoueur) {
 		Joueur* joueurActuel = &joueur1;
 		if (indiceJoueur == 2) joueurActuel = &joueur2;
@@ -31,14 +90,14 @@ namespace SchottenTotten {
 		if (indiceCarte == -1) return;
 
 		const CarteClan* carte = dynamic_cast<const CarteClan*>(joueurActuel->getCarte(indiceCarte));
-		
+
 		std::cout << "\nVeuillez choisir une borne: ";
 		std::vector<int> bornesPasRemplieUnCote;
-		frontiere.getIndicesBornesPasRemplieUnCote(indiceJoueur, bornesPasRemplieUnCote);
+		getIndicesBornesPasRemplieUnCote(indiceJoueur, bornesPasRemplieUnCote);
 		if (bornesPasRemplieUnCote.empty()) return;
 		indiceCurrentBorne = joueurActuel->choisirConstrained(bornesPasRemplieUnCote);
 
-		frontiere.addCarteClan(joueurActuel->getNumJoueur(), indiceCurrentBorne, carte); //checkpoint2
+		bornes[indiceCurrentBorne].addCarteClan(joueurActuel->getNumJoueur(), carte); //checkpoint2
 		joueurActuel->removeCarte(indiceCarte);
 	}
 	void Partie::lancer() {
@@ -53,7 +112,7 @@ namespace SchottenTotten {
 		Joueur* joueurActuel = &joueur1;
 		int indiceJoueurActuel{ 1 };
 		while (true) {
-			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees()) {
+			if (quiGagneTroisBornesAdjacentes() || quiGagneCinqBornesDispersees()) {
 				break;
 			}
 			clear_screen();
@@ -62,7 +121,7 @@ namespace SchottenTotten {
 			std::cout << "\nC'EST LE TOUR DU JOUEUR " << indiceJoueurActuel << std::endl;
 			joueurActuel->printCartes();
 			gererCarte(indiceCurrentBorne, indiceCarte, indiceJoueurActuel);
-			if (frontiere.estBorneRemplie(indiceCurrentBorne) && frontiere.getNumGagnant(indiceCurrentBorne) == 0) {
+			if (bornes[indiceCurrentBorne].isComplete() && bornes[indiceCurrentBorne].getNumGagnant() == 0) {
 				// si borne complete, et qu'on a pas traite cette borne
 				quandBorneRemplie(indiceCurrentBorne);
 			}
@@ -97,7 +156,7 @@ namespace SchottenTotten {
 	}
 	void Partie::quandBorneRemplie(int indiceCurrentBorne) {
 		Joueur* gagnantBorne = nullptr;
-		int indiceJoueurGagnant = frontiere.getBorne(indiceCurrentBorne)->quiGagne();
+		int indiceJoueurGagnant = bornes[indiceCurrentBorne].quiGagne();
 		if (indiceJoueurGagnant == 1)  gagnantBorne = &joueur1;
 		else if (indiceJoueurGagnant == 2)  gagnantBorne = &joueur2;
 		if (gagnantBorne != nullptr) {
@@ -109,8 +168,8 @@ namespace SchottenTotten {
 		printAllBornes();
 		printInfoPioche();
 		std::cout << "\n==============================================================\n";
-		int troisBornesAdjacentes{ frontiere.quiGagneTroisBornesAdjacentes()};
-		int cinqBornesDispersees{ frontiere.quiGagneCinqBornesDispersees() };
+		int troisBornesAdjacentes{ quiGagneTroisBornesAdjacentes()};
+		int cinqBornesDispersees{ quiGagneCinqBornesDispersees() };
 		int gagnantFinal = (troisBornesAdjacentes > cinqBornesDispersees) ? troisBornesAdjacentes : cinqBornesDispersees;
 		if (gagnantFinal == 0) gagnantFinal = (joueur1.getScore() > joueur2.getScore()) ? 1 : 2;
 		std::cout << "Nombre de bornes gagnees: " << std::endl;
@@ -141,7 +200,7 @@ namespace SchottenTotten {
 			str += std::to_string(indiceCarte +1); // pour print "CARTE 1"
 			printLine(str, largeur);
 				for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
-					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << *frontiere.getCarte(1, indiceBorne, indiceCarte);
+					std::cout << std::setw(largeur) << std::left << std::setfill(separator) << *bornes[indiceBorne].getCarte(1, indiceCarte);
 				}
 				std::cout << std::endl;
 		}
@@ -149,10 +208,10 @@ namespace SchottenTotten {
 		printLine("=======", largeur);
 		// print "=======" pour separer les 2 joueurs, ou print le nom de joueur gagnant
 		for (int i = 0; i < 9; i++) { 
-			if (frontiere.estBorneRemplie(i)) {
-				if(frontiere.getNumGagnant(i)==1)
+			if (bornes[i].isComplete()) {
+				if(bornes[i].getNumGagnant()==1)
 					printLine("\033[48;5;14m\033[38;5;16mJOUER 1\033[0m   ", largeur);
-				else if (frontiere.getNumGagnant(i)==2) 
+				else if (bornes[i].getNumGagnant()==2)
 					printLine("\033[48;5;14m\033[38;5;16mJOUER 2\033[0m   ", largeur);
 			}
 			else printLine("=======", largeur); 
@@ -165,7 +224,7 @@ namespace SchottenTotten {
 			str += std::to_string(indiceCarte + 1); 
 			printLine(str, largeur);
 			for (int indiceBorne = 0; indiceBorne < 9; indiceBorne++) {
-				std::cout << std::setw(largeur) << std::left << std::setfill(separator) << *frontiere.getCarte(2, indiceBorne, indiceCarte);
+				std::cout << std::setw(largeur) << std::left << std::setfill(separator) << *bornes[indiceBorne].getCarte(2, indiceCarte);
 			}
 			std::cout << std::endl;
 		}

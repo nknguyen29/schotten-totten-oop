@@ -19,7 +19,7 @@ namespace SchottenTotten {
 		std::vector<int> listeBornesEvaluer;
 		int nb_manches{ 0 }; // pour debug uniquement
 		while (true) {
-			if (frontiere.quiGagneTroisBornesAdjacentes() || frontiere.quiGagneCinqBornesDispersees()) {
+			if (quiGagneTroisBornesAdjacentes() || quiGagneCinqBornesDispersees()) {
 				break;
 			}
 			clear_screen();
@@ -37,7 +37,7 @@ namespace SchottenTotten {
 			}
 
 			for (int i = 0; i < 9; i++) {
-				if (frontiere.estBorneRemplie(i) && frontiere.getNumGagnant(i) == 0) {
+				if (bornes[i].isComplete() && bornes[i].getNumGagnant() == 0) {
 					// si borne complete, et qu'on a pas traite cette borne
 					listeBornesEvaluer.push_back(i);
 				}
