@@ -14,15 +14,15 @@ namespace SchottenTotten {
 		int nombreDeCartesChaqueJoueur{ 6 }; 
 		PiocheClan piocheClan;
 		std::vector<Borne> bornes = std::vector<Borne>(9, Borne());
-		// Singleton:
-		static Partie* instanceUnique;
-		Partie() {};
-		Partie(const Partie&) = delete;
-		virtual ~Partie();
-		void operator=(const Partie&) = delete;
+		//// Singleton:
+		//static Partie* instanceUnique;
+		//Partie() {};
+		//Partie(const Partie&) = delete;
+		//virtual ~Partie();
+		//void operator=(const Partie&) = delete;
 	public:
-		static Partie& donneInstance();
-		static void libereInstance();
+		//static Partie& donneInstance();
+		//static void libereInstance();
 
 		void dealCartesClan();
 		void getIndicesBornesJoueesUnCote(int indiceJoueur, std::vector<int>& bornesJoueesUnCote);

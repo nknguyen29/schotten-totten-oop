@@ -4,18 +4,18 @@
 #include <string>
 
 namespace SchottenTotten {
-	// Singleton:
-	Partie* Partie::instanceUnique = nullptr;
-	Partie& Partie::donneInstance(){
-		if (instanceUnique == nullptr) instanceUnique = new Partie;
-		return *instanceUnique;
-	}
-	void Partie::libereInstance() {
-		delete instanceUnique;
-		instanceUnique = nullptr;
-	}
-	Partie::~Partie() {};
-	// end Singleton.
+	//// Singleton:
+	//Partie* Partie::instanceUnique = nullptr;
+	//Partie& Partie::donneInstance(){
+	//	if (instanceUnique == nullptr) instanceUnique = new Partie;
+	//	return *instanceUnique;
+	//}
+	//void Partie::libereInstance() {
+	//	delete instanceUnique;
+	//	instanceUnique = nullptr;
+	//}
+	//Partie::~Partie() {};
+	//// end Singleton.
 
 	void Partie::printInfoPioche() {
 		std::cout << "\nPioche de Cartes Clan : " << piocheClan.getNbCartes() << " cartes restantes.\n";

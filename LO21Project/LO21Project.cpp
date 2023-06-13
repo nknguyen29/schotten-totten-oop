@@ -25,13 +25,13 @@ int main()
     // Design pattern Template Method
     switch (choixVariante) {
     case 1:
-        partie = &Partie::donneInstance();
+        partie = new Partie();
         break;
     case 2:
-        partie = &PartieTactique::donneInstance();
+        partie = new PartieTactique();
         break;
     case 3:
-        partie = &PartieExperts::donneInstance();
+        partie = new PartieExperts();
         break;
     }
     if (stratJoueur1 == 1) partie->setStrategieJoueur(1, machine);
