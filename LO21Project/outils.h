@@ -16,7 +16,7 @@
     constexpr auto OPERATING_SYSTEM = "POSIX";
 #endif
 
-constexpr int TIME_AI_SLEEPS_MILLISECONDS = 0; 
+extern int TIME_AI_SLEEPS_MILLISECONDS; 
 // pour changer le nombre de milliseconds que l'IA attendra après avoir fait un choix.
 
 

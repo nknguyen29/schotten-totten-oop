@@ -6,6 +6,7 @@
 using namespace SchottenTotten;
 
 bool debug_mode = false;
+int TIME_AI_SLEEPS_MILLISECONDS = 200;
 int main()
 {
     Partie* partie = nullptr;
@@ -21,6 +22,15 @@ int main()
     int stratJoueur2{ 0 };
     stratJoueur1 = askUserInput<int>(0, 1,"Joueur 1 est un vrai joueur ou une IA? 0 pour Joueur, 1 pour IA: ");
     stratJoueur2 = askUserInput<int>(0, 1,"Joueur 2 est un vrai joueur ou une IA? 0 pour Joueur, 1 pour IA: ");
+    if (stratJoueur1 || stratJoueur2) {
+        std::cout << "\nChoisissez le temps d'attente de l'IA (l'IA attendra x millisecondes avant de repondre, \n";
+        std::cout << "choisissez 0 pour que l'IA reponde instantanement)\n";
+        TIME_AI_SLEEPS_MILLISECONDS = askUserInput<int>(0, 10000, "Temps d'attente de l'IA en millisecondes: ");
+        std::cout << "Veuillez noter que vous pouvez arreter une partie AI quand vous le souhaitez, il suffit de faire ctrl + c. \n";
+        std::cout << "Vous reprendrez alors le controle de l'IA et vous pourrez continuer a jouer manuellement.\n";
+        std::cout << "Pour cela, assurez-vous que vous executez ce programme a partir d'un fichier executable (ctrl + shift + b Visual Studio puis retrouver le fichier dans le dossier du projet)\n";
+    }
+    
     StrategieJoueur* machine = new StrategieRandom();
     // Design pattern Template Method
     switch (choixVariante) {
