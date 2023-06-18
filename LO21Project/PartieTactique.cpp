@@ -176,7 +176,6 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "||        Prenez une carte de VOTRE COTE       ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		joueurActuel.printCartes();
 		int indiceCarte{ joueurActuel.choisir(1, bornes[indiceBorneAuDebut].getNbCartesClan(indiceJoueur), "Choisissez une carte: ")};
 		--indiceCarte; //car carte commence par 0
 		const CarteClan* carte = bornes[indiceBorneAuDebut].getCarte(indiceJoueur, indiceCarte);
@@ -210,7 +209,6 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		joueurAdverse.printCartes();
 		int indiceCarte{ joueurActuel.choisir(1, bornes[indiceBorne].getNbCartesClan(indiceAdverse), "Choisissez une carte: ")
 	};
 		--indiceCarte; //car carte commence par 0
@@ -232,7 +230,6 @@ namespace SchottenTotten {
 		std::cout << "\n=================================================\n";
 		std::cout << "|| Prenez une carte du cote de VOTRE ADVERSAIRE ||";
 		std::cout << "\n=================================================\n" << std::endl;
-		joueurAdverse.printCartes();
 		int indiceCarte{ joueurActuel.choisir(1, bornes[indiceBorneAuDebut].getNbCartesClan(indiceAdverse), "Choisissez une carte: ")};
 		--indiceCarte; //car carte commence par 0
 		const CarteClan* carte = bornes[indiceBorneAuDebut].getCarte(indiceAdverse, indiceCarte);
