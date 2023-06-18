@@ -104,8 +104,10 @@ namespace SchottenTotten {
 		signal(SIGINT, signal_callback_handler); // handle ctrl + c
 		std::cout << "Vous avez choisi la variante par defaut\n";
 		suspendre();
+
 		piocheClan.melanger();
 		dealCartesClan();
+
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
 

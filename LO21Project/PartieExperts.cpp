@@ -7,11 +7,11 @@ namespace SchottenTotten {
 		std::cout << "Vous avez choisi la variante Experts. Vous ne pouvez revendiquer une Borne qu'au debut de votre tour.\n";
 		nombreDeCartesChaqueJoueur = 7;
 		suspendre();
-		if(debug_mode)
+
 		piocheClan.melanger();
 		piocheTactique.melanger();
-
 		dealCartesClan();
+
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
 		Joueur* joueurActuel = &joueur1;

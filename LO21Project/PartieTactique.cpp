@@ -354,8 +354,8 @@ namespace SchottenTotten {
 
 		piocheClan.melanger();
 		piocheTactique.melanger();
-
 		dealCartesClan();
+
 		int indiceCurrentBorne{ 0 };
 		int indiceCarte{ 0 };
 		Joueur* joueurActuel = &joueur1;
